@@ -1,11 +1,13 @@
 import { ArrowUpRight, CheckCircle, Heart, Sparkles } from "@sofronzz/sekar-ui";
 import { buttonVariants, cn } from "@sofronzz/sekar-ui";
 import { useLanguage } from "../../i18n";
+import { useLatestVersion } from "../../lib/releases";
 import { SITE, UI } from "../content";
 
 /** Section ajakan donasi/support proyek di landing page. */
 export function Donate() {
   const { pick } = useLanguage();
+  const version = useLatestVersion();
 
   const benefits = [UI.donateBenefit1, UI.donateBenefit2, UI.donateBenefit3];
 
@@ -42,7 +44,7 @@ export function Donate() {
           </span>
           <div className="min-w-0">
             <p className="font-display text-sm font-bold text-content">Sekar UI</p>
-            <p className="text-[11px] text-content-muted">MIT License · v{SITE.version}</p>
+            <p className="text-[11px] text-content-muted">MIT License · v{version}</p>
           </div>
           <Sparkles className="ml-auto h-4 w-4 text-accent-strong" />
         </div>

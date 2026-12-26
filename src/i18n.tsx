@@ -1204,6 +1204,60 @@ const messages = {
     id: "Token turunan aksen dihitung otomatis oleh SekarProvider dari satu warna primary.",
     en: "Derived accent tokens are automatically computed by SekarProvider from a single primary color.",
   },
+
+  // Docs home & releases
+  "docsHome.eyebrow": { id: "Dokumentasi", en: "Documentation" },
+  "docsHome.title": { id: "Sekar UI", en: "Sekar UI" },
+  "docsHome.subtitle": {
+    id: "Library UI admin dashboard React yang opinionated: palet cream + ink, satu aksen ungu, radius 10px, dan shadow pop yang tegas. Satu package berisi komponen, ikon, design tokens, font, dan CSS siap pakai.",
+    en: "An opinionated React admin dashboard UI library: cream + ink palette, a single purple accent, 10px radii, and hard pop shadows. One package ships components, icons, design tokens, fonts, and ready-to-use CSS.",
+  },
+  "docsHome.installLabel": { id: "Install package", en: "Install the package" },
+  "docsHome.getStarted": { id: "Mulai dari instalasi", en: "Start with installation" },
+  "docsHome.browseComponents": { id: "Jelajahi komponen", en: "Browse components" },
+  "docsHome.openPreview": { id: "Buka live preview", en: "Open live preview" },
+  "docsHome.statComponents": { id: "Komponen siap pakai", en: "Ready-made components" },
+  "docsHome.statIcons": { id: "Ikon SVG custom", en: "Custom SVG icons" },
+  "docsHome.statTokens": { id: "Design token --k-*", en: "--k-* design tokens" },
+  "docsHome.statReleases": { id: "Rilis di GitHub", en: "GitHub releases" },
+  "docsHome.mapTitle": { id: "Mulai dari mana", en: "Where to start" },
+  "docsHome.mapSubtitle": {
+    id: "Panduan per topik untuk memakai Sekar UI dari instalasi sampai theming.",
+    en: "Topic-by-topic guides for using Sekar UI from installation to theming.",
+  },
+  "docsHome.mapComponents": {
+    id: "Referensi seluruh komponen dengan preview interaktif dan contoh pemakaian.",
+    en: "Reference for every component with interactive previews and usage examples.",
+  },
+  "docsHome.quickStartTitle": { id: "Mulai dalam satu menit", en: "Start in one minute" },
+  "docsHome.latestTitle": { id: "Rilis terbaru", en: "Latest release" },
+  "docsHome.releasesLink": { id: "Lihat semua rilis", en: "View all releases" },
+  "docsHome.latestNote": {
+    id: "Riwayat rilis diambil otomatis dari GitHub Releases repositori Sekar UI.",
+    en: "Release history is fetched automatically from the Sekar UI GitHub Releases.",
+  },
+
+  // Releases page
+  "releases.title": { id: "Releases", en: "Releases" },
+  "releases.subtitle": {
+    id: "Riwayat rilis Sekar UI yang diambil otomatis dari GitHub Releases — fitur baru, perubahan, dan perbaikan di tiap versi.",
+    en: "Sekar UI release history fetched automatically from GitHub Releases — new features, changes, and fixes in every version.",
+  },
+  "releases.latest": { id: "Terbaru", en: "Latest" },
+  "releases.prerelease": { id: "Pre-release", en: "Pre-release" },
+  "releases.published": { id: "Dirilis {date}", en: "Published {date}" },
+  "releases.viewOnGithub": { id: "Lihat di GitHub", en: "View on GitHub" },
+  "releases.refresh": { id: "Muat ulang", en: "Refresh" },
+  "releases.refreshing": { id: "Memuat ulang…", en: "Refreshing…" },
+  "releases.error": {
+    id: "Gagal memuat rilis terbaru dari GitHub; menampilkan data tersimpan.",
+    en: "Couldn't load the latest releases from GitHub; showing cached data.",
+  },
+  "releases.note": {
+    id: "Catatan rilis bersumber dari GitHub dan ditulis dalam Bahasa Inggris.",
+    en: "Release notes are sourced from GitHub and written in English.",
+  },
+  "releases.empty": { id: "Belum ada rilis.", en: "No releases yet." },
 } satisfies Record<string, Localized>;
 
 /** Kunci pesan yang valid. */

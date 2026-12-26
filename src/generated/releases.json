@@ -1,0 +1,65 @@
+{
+  "fetchedAt": "2026-12-26T05:08:47.208Z",
+  "releases": [
+    {
+      "id": 497737078,
+      "tag": "v1.3.0",
+      "name": "v1.3.0",
+      "url": "https://github.com/sofronzz/sekar-ui/releases/tag/v1.3.0",
+      "publishedAt": "2026-12-25T21:22:20Z",
+      "prerelease": false,
+      "draft": false,
+      "body": "Stable release of the 1.3.0 line (supersedes `1.3.0-beta.1`).\n\n### Added\n\n- **DataTable — controlled & server-side data** — `sort` / `onSortChange` /\n  `manualSorting`, `page` / `onPageChange` / `pageSize` / `onPageSizeChange` /\n  `totalRows` / `manualPagination`, plus `search` / `onSearchChange` and\n  `filters` / `onFiltersChange` with `manualFiltering`. Controlled mode leaves\n  state ownership to the parent; manual modes render supplied rows without\n  re-sorting, re-slicing, or re-filtering locally. Uncontrolled client-side\n  behavior remains the default.\n- **Testing foundation** — Vitest + `@testing-library/react`,\n  `@testing-library/user-event`, and `@testing-library/jest-dom` with jsdom.\n- **Automated accessibility tests** — axe-core checks in jsdom for DataTable\n  states and representative components.\n- **Playwright browser accessibility suite** — real-browser keyboard,\n  focus-visibility, responsive, and axe checks against the built package CSS.\n\n### Changed\n\n- **DataTable generic types** — row generic constraint relaxed so both\n  `interface` and `type` row definitions work with `DataTable` and column\n  renderers infer the row type correctly.\n- **DataTable semantics & keyboard access** — native table semantics with\n  `scope=\"col\"` headers, sortable headers expose a native `button` with\n  `aria-sort`, clickable rows are keyboard activatable without overriding row\n  semantics, and selection controls are keyboard operable with per-row\n  accessible names.\n- **DataTable responsive overflow** — table wrapper scrolls horizontally on\n  narrow viewports so trailing columns and controls stay reachable.\n- **Keyboard focus visibility** — consistent\n  `focus-visible:ring-2 focus-visible:ring-accent-strong` ring with offset on\n  `Button`, `Tabs`, `NavigationItem`, `CodeBlock`, and `RichTextEditor`.\n- **`FileUpload` keyboard accessibility** — upload control is focusable with\n  an accessible name, activatable with Enter/Space and pointer, and disabled\n  state blocks keyboard activation and dropped files.\n- **Package metadata** — `repository` and `homepage` URLs now point to\n  `github.com/sofronzz/sekar-ui` and `sofronzz.github.io/sekar-docs`.\n"
+    },
+    {
+      "id": 497727181,
+      "tag": "v1.3.0-beta.1",
+      "name": "v1.3.0-beta.1",
+      "url": "https://github.com/sofronzz/sekar-ui/releases/tag/v1.3.0-beta.1",
+      "publishedAt": "2026-12-25T21:08:41Z",
+      "prerelease": true,
+      "draft": false,
+      "body": "### Added\n\n- **DataTable — controlled & server-side data** — `sort` / `onSortChange` /\n  `manualSorting`, `page` / `onPageChange` / `pageSize` / `onPageSizeChange` /\n  `totalRows` / `manualPagination`, plus `search` / `onSearchChange` and\n  `filters` / `onFiltersChange` with `manualFiltering`. Controlled mode leaves\n  state ownership to the parent; manual modes render supplied rows without\n  re-sorting, re-slicing, or re-filtering locally. Uncontrolled client-side\n  behavior remains the default.\n- **Testing foundation** — Vitest + `@testing-library/react`,\n  `@testing-library/user-event`, and `@testing-library/jest-dom` with jsdom.\n- **Automated accessibility tests** — axe-core checks in jsdom for DataTable\n  states and representative components.\n- **Playwright browser accessibility suite** — real-browser keyboard,\n  focus-visibility, responsive, and axe checks against the built package CSS.\n\n### Changed\n\n- **DataTable generic types** — row generic constraint relaxed so both\n  `interface` and `type` row definitions work with `DataTable` and column\n  renderers infer the row type correctly.\n- **DataTable semantics & keyboard access** — native table semantics with\n  `scope=\"col\"` headers, sortable headers expose a native `button` with\n  `aria-sort`, clickable rows are keyboard activatable without overriding row\n  semantics, and selection controls are keyboard operable with per-row\n  accessible names.\n- **DataTable responsive overflow** — table wrapper scrolls horizontally on\n  narrow viewports so trailing columns and controls stay reachable.\n- **Keyboard focus visibility** — consistent\n  `focus-visible:ring-2 focus-visible:ring-accent-strong` ring with offset on\n  `Button`, `Tabs`, `NavigationItem`, `CodeBlock`, and `RichTextEditor`.\n- **`FileUpload` keyboard accessibility** — upload control is focusable with\n  an accessible name, activatable with Enter/Space and pointer, and disabled\n  state blocks keyboard activation and dropped files.\n"
+    },
+    {
+      "id": 485141500,
+      "tag": "v1.2.0",
+      "name": "v1.2.0",
+      "url": "https://github.com/sofronzz/sekar-ui/releases/tag/v1.2.0",
+      "publishedAt": "2026-12-16T16:50:17Z",
+      "prerelease": false,
+      "draft": false,
+      "body": "### Added\r\n\r\n- **`Alert`** (`AlertTitle`, `AlertDescription`, `AlertAction`) — unified alert\r\n  with `variant`: `info`, `success`, `warning`, `danger`, compact props\r\n  (`title`, `description`, `action`, `onClose`, `closeLabel`), composable\r\n  children, and optional status icon. **Replaces `InformationAlert` and\r\n  `FeedbackBanner` (both removed).**\r\n- **`Accordion`** (`AccordionItem`, `AccordionTrigger`, `AccordionContent`)\r\n  — dependency-free single/multiple accordion with keyboard navigation and\r\n  controlled/uncontrolled API.\r\n- **`Collapsible`** (`CollapsibleTrigger`, `CollapsibleContent`) —\r\n  controlled/uncontrolled disclosure primitive.\r\n- **`Carousel`** (`CarouselContent`, `CarouselItem`, `CarouselPrevious`,\r\n  `CarouselNext`, `CarouselDots`) — native scroll-snap carousel with looping,\r\n  `controls` mode (`none` | `buttons` | `dots` | `both`), dot indicators, and\r\n  localized labels.\r\n- **`CodeBlock`** — code block with language label, built-in copy button, and\r\n  `panel`/`flat` variants.\r\n- New token `--k-color-border-subtle` (`border-border-subtle` in the Tailwind\r\n  preset).\r\n\r\n### Changed\r\n\r\n- **`Spinner`** redesigned to match Sekar styling (chunky ink outline ring,\r\n  accent arc, pixel block) with `label` and `tone` (`accent` | `current`) props\r\n  and reduced-motion support.\r\n\r\n### Removed\r\n\r\n- **Breaking:** `InformationAlert` and `FeedbackBanner` exports removed — use\r\n  `Alert` instead."
+    },
+    {
+      "id": 497727202,
+      "tag": "v1.1.0",
+      "name": "v1.1.0",
+      "url": "https://github.com/sofronzz/sekar-ui/releases/tag/v1.1.0",
+      "publishedAt": "2026-12-25T21:08:42Z",
+      "prerelease": false,
+      "draft": false,
+      "body": "### Added\n\n- **`RichTextEditor`** — dependency-free rich text editor with toolbar\n  (bold, italic, underline, strikethrough, H2/H3, lists, quote, code block,\n  link, clear formatting, undo/redo), controlled/uncontrolled API, and\n  paste HTML sanitization baseline (`sanitizeRichText`).\n- **`FileUpload`** — styled file upload input: dropzone + button, file list\n  (name, size, remove), `accept`, `maxSizeMb`, `maxFiles`, controlled /\n  uncontrolled, drag & drop, and localizable messages (`formatFileSize`,\n  `matchesAccept`).\n- **Prose & editor CSS** — `.k-prose` / `.k-editor-content` content styles plus\n  wrapper adapters for Quill (`.k-editor-quill`), TinyMCE\n  (`.k-editor-tinymce`), and Summernote (`.k-editor-summernote`).\n- **Theme accent auto-derivation** — `SekarProvider` / `themeToCssVars` now\n  derive `accentStrong`, `accentAlt`, `accentSoft`, `accentHover`,\n  `accentText` (contrast-aware), `ring`, and `switchOnBg` from `accent`.\n  Added `createSekarTheme`, `deriveAccentTokens`, and color helpers\n  (`parseColor`, `toHex`, `mixColor`, `luminance`, `contrastRatio`,\n  `contrastText`).\n- New theme keys: `accentHover`, `ring`, `switchOnBg`, `switchOffBg`,\n  `switchThumb`.\n- Updated **`SekarLogo`** to a full-color vector illustration of a Javanese\n  woman (sanggul, tusuk konde, melati, batik kawung kebaya).\n- New icons: `Bold`, `Italic`, `Underline`, `Strikethrough`, `List`,\n  `ListOrdered`, `Quote`, `Code`, `Undo`, `Redo`, `Heading2`, `Heading3`,\n  `RemoveFormatting`, `Image`, `Tag`.\n- Docs: `docs/rich-text-editor.md` (editor usage + Quill/TinyMCE/Summernote).\n"
+    },
+    {
+      "id": 497727229,
+      "tag": "v1.0.2",
+      "name": "v1.0.2",
+      "url": "https://github.com/sofronzz/sekar-ui/releases/tag/v1.0.2",
+      "publishedAt": "2026-12-25T21:08:44Z",
+      "prerelease": false,
+      "draft": false,
+      "body": "### Removed\n\n- Laravel Blade adapter (`laravel/`), Laravel docs, and the CSS sync script.\n  The repository is now focused solely on the React/JS library.\n"
+    },
+    {
+      "id": 497727253,
+      "tag": "v1.0.1",
+      "name": "v1.0.1",
+      "url": "https://github.com/sofronzz/sekar-ui/releases/tag/v1.0.1",
+      "publishedAt": "2026-12-25T21:08:45Z",
+      "prerelease": false,
+      "draft": false,
+      "body": "### Changed\n\n- Expanded README into full library documentation (installation, components,\n  DataTable example, icons, theming, Tailwind preset, Next.js notes, publish\n  instructions).\n- Added GitHub Actions publish workflow using npm Trusted Publishing\n  (OIDC, provenance) triggered by `v*` tags.\n"
+    }
+  ]
+}

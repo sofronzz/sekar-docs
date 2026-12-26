@@ -20,3 +20,8 @@ for (const target of ["react", "react/jsx-runtime"]) {
 // API browser yang belum lengkap di happy-dom.
 Object.defineProperty(window, "scrollTo", { value: () => undefined, writable: true });
 Element.prototype.scrollIntoView = () => undefined;
+
+// Test tidak boleh memanggil jaringan nyata (mis. GitHub Releases API).
+globalThis.fetch = (async () => {
+  throw new Error("fetch jaringan dinonaktifkan di test");
+}) as unknown as typeof fetch;

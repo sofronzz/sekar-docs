@@ -1181,8 +1181,8 @@ function AlertDemo() {
         variant="info"
         title={pick({ id: "Pembaruan tersedia", en: "Update available" })}
         description={pick({
-          id: "Versi 1.2.0 sudah siap dipasang di proyek kamu.",
-          en: "Version 1.2.0 is ready to install in your project.",
+          id: "Versi 1.3.0 sudah siap dipasang di proyek kamu.",
+          en: "Version 1.3.0 is ready to install in your project.",
         })}
       />
       <Alert
@@ -1640,8 +1640,8 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     name: "DataTable",
     group: "Data",
     description: {
-      id: "Tabel data: sorting, pencarian, filter kolom (manual/otomatis/kustom), seleksi baris, paginasi + pilih jumlah baris, sticky header, klik baris, loading.",
-      en: "Data table: sorting, search, column filters (manual/auto/custom), row selection, pagination + page size, sticky header, row click, loading.",
+      id: "Tabel data: sorting, pencarian, filter kolom (manual/otomatis/kustom), seleksi baris, paginasi + pilih jumlah baris, mode controlled & server-side, sticky header, klik baris, loading.",
+      en: "Data table: sorting, search, column filters (manual/auto/custom), row selection, pagination + page size, controlled & server-side modes, sticky header, row click, loading.",
     },
     demo: DataTableDemo,
   },

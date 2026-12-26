@@ -1,77 +1,74 @@
-# Plan: Tambah Komponen Baru di `@sofronzz/sekar-ui`
+# Plan: Ambil Releases Otomatis dari GitHub + Halaman Riwayat Releases
 
 ## 1. Ringkasan & Pendekatan Teknis
 
-Menambah 5 komponen ke library lokal `../sekar-ui/packages/react`, mengikuti konvensi yang sudah ada (TypeScript strict, `forwardRef`, `cn`, `cva`, `data-slot`, DocBlock Indonesia, tanpa dependency baru):
+**Bisa.** GitHub menyediakan REST API publik:
+`GET https://api.github.com/repos/sofronzz/sekar-ui/releases?per_page=...` (CORS terbuka, tanpa token).
 
-| Komponen | Inti API | Catatan desain |
-| --- | --- | --- |
-| **Alert** | `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction`; prop `variant?: "info" \| "success" \| "warning" \| "danger"` | Primitive alert komposisiala shadcn (judul/deskripsi/aksi bebas), `role="alert"`, memakai token & gaya panel Sekar (`k-panel-alt`, border kiri status). Berbeda dari `InformationAlert` (sudah ada, tetap dipertahankan) |
-| **Accordion** | `Accordion` (`type: "single" \| "multiple"`, `defaultValue`, `value`, `onValueChange`, `collapsible`), `AccordionItem` (`value`), `AccordionTrigger`, `AccordionContent` | Custom accessible tanpa dependency baru: `<button aria-expanded aria-controls>`, `role="region"`, navigasi keyboard ArrowUp/Down/Home/End antar trigger, animasi buka/tutup via CSS grid-rows, gaya `k-panel` + border antar item, chevron internal SVG |
-| **Collapsible** | `Collapsible` (`open`, `defaultOpen`, `onOpenChange`), `CollapsibleTrigger`, `CollapsibleContent` | Disclosure generik controlled/uncontrolled, `aria-expanded`/`aria-controls`, konten bisa diisi komponen Sekar apa pun |
-| **Carousel** | `Carousel` (root + context), `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `CarouselDots` (opsional indikator) | Native scroll-snap (`overflow-x-auto snap-x mandatory`) tanpa dependency; tombol prev/next memakai `Button` Sekar (ukuran ikon) dan disabled di ujung; dukung `labels` (aria prev/next) + `loop` sederhana (wrap ke ujung) opsional; cleanup listener `scroll`/`resize` |
-| **Code Block** | Sudah ada (`CodeBlock` + `CodeBlockProps`/`CodeBlockLabels` dari pekerjaan sebelumnya) | Tidak bikin ulang: register ke registry preview + docs agar muncul di halaman referensi, rapikan ekspor/dokumentasi library |
+Supaya tetap akurat *dan* tahan rate limit (60 request/jam per IP untuk request anonim), dipakai **hybrid 2 lapis**:
 
-**Preview app:** daftarkan kelima komponen ke `src/views/components/registry.tsx` (demo interaktif) & `src/views/components/usages.ts` (snippet) supaya otomatis muncul di `/preview/components`, `/docs/components`, dan halaman Components. Tidak ada perubahan styling custom — semua memakai komponen/token Sekar.
+1. **Build-time snapshot (sumber utama):** script `scripts/fetch-releases.mjs` memanggil GitHub API saat `bun run build` (dan di CI workflow deploy), lalu menulis snapshot terurut (terbaru di atas) ke `src/generated/releases.json`. Snapshot ini di-bundle ke app sehingga halaman releases langsung punya konten valid, indexable, dan bebas rate limit untuk pengunjung.
+2. **Runtime refresh (opsional, best-effort):** saat halaman Releases dibuka, browser fetch API GitHub dengan cache `sessionStorage` (TTL 30 menit). Kalau sukses dan ada versi lebih baru dari snapshot, tampilan di-update; kalau gagal / rate-limited / offline, tetap pakai snapshot. Tidak ada yang kosong/error.
 
-**Library docs:** tambah entri di `docs/components.md` dan `CHANGELOG.md` (versi `Unreleased`), plus bump versi package? Tidak publish — cukup changelog Unreleased agar user yang memutuskan bump.
+**Versi terbaru tidak di-hardcode lagi:** `SITE.version`, eyebrow hero, dan label "Baru di x.y.z" diambil dari release stabil terbaru di data releases (fallback ke snapshot kalau fetch gagal).
 
-**Trade-off:** Accordion/Collapsible/Carousel diimplementasikan custom (bukan menambah `@radix-ui/react-accordion`/`collapsible`/`carousel`) supaya dependency tetap ringan dan konsisten dengan Tabs/ToggleButton/Switch yang juga custom. Konsekuensinya kode aksesibilitas & animasi harus ditulis dan diuji manual.
+**Trade-off:** build gagal kalau tidak ada internet *dan* snapshot belum ada — diatasi dengan fallback: kalau script fetch gagal, build tetap jalan memakai `src/generated/releases.json` yang sudah ada (script exit 0 dengan warning), jadi CI tidak pernah merah karena GitHub down. Alternatif runtime-only (tanpa snapshot) ditolak karena bisa rate-limit/offline dan halaman kosong.
+
+**Rendering changelog:** body release dari GitHub berupa Markdown. Tidak menambah dependency baru — dibuat renderer Markdown ringan (heading, list, paragraf, inline code, bold, link, code block) yang merender ke elemen React (tanpa `dangerouslySetInnerHTML`, jadi aman dari XSS).
+
+**Pre-release/draft:** draft tidak dikembalikan API publik; release dengan `prerelease: true` tetap ditampilkan dengan badge "Pre-release" tapi tidak dipakai sebagai "versi terbaru" (latest stable = release `prerelease: false` pertama).
+
+**Package.json:** ditambah script `releases:sync-package` untuk membaca tag release stabil terbaru dan men-set dependency `@sofronzz/sekar-ui` di `package.json` ke versi itu (manual / bisa dipanggil di CI sebelum install). Tidak dijalankan otomatis saat `bun run build` agar lockfile tidak berubah diam-diam.
 
 ## 2. Daftar File Terdampak
 
-### A. Library `../sekar-ui`
-
-**Baru**
+### Baru
 
 | File | Tanggung jawab |
 | --- | --- |
-| `packages/react/src/components/alert/alert.tsx` | `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction`, tipe `AlertVariant` |
-| `packages/react/src/components/accordion/accordion.tsx` | Accordion single/multiple, context item, trigger/content, keyboard nav, animasi grid |
-| `packages/react/src/components/collapsible/collapsible.tsx` | Collapsible root/trigger/content controlled & uncontrolled |
-| `packages/react/src/components/carousel/carousel.tsx` | Carousel scroll-snap + prev/next + dots + labels + context |
+| `scripts/fetch-releases.mjs` | Fetch GitHub releases → normalisasi (`tag`, `name`, `publishedAt`, `prerelease`, `url`, `body`) → tulis `src/generated/releases.json`; exit 0 + warning bila gagal & snapshot lama ada |
+| `scripts/sync-sekar-version.mjs` | Ambil release stabil terbaru dari GitHub/npm, update dependency `@sofronzz/sekar-ui` di `package.json` |
+| `src/lib/releases.ts` | Tipe `ReleaseInfo`, `loadReleases()` (runtime fetch + cache + fallback snapshot), `useReleases()` hook, `getLatestStableVersion()` |
+| `src/site/docs/DocsReleasesPage.tsx` | Halaman `/docs/releases`: daftar release (versi, tanggal, badge latest/pre-release, link GitHub), body Markdown ter-render, loading/error state |
+| `src/site/docs/ReleaseMarkdown.tsx` | Renderer Markdown ringan → React elements |
+| `src/generated/releases.json` | Snapshot hasil script (di-generate, di-commit) |
 
-**Diubah**
-
-| File | Perubahan |
-| --- | --- |
-| `packages/react/src/index.ts` | Ekspor komponen & tipe baru (`Alert*`, `Accordion*`, `Collapsible*`, `Carousel*`) |
-| `docs/components.md` | Dokumentasi singkat API kelima komponen |
-| `CHANGELOG.md` | Bagian `Unreleased` → Added komponen baru |
-| `packages/ui/dist/*` | Hasil `bun run build` (tokens + tsup + CSS) agar preview memakai versi terbaru (symlink lokal) |
-
-### B. Preview `sekar-preview`
+### Diubah
 
 | File | Perubahan |
 | --- | --- |
-| `src/views/components/registry.tsx` | Tambah demo: `alert`, `accordion`, `collapsible`, `carousel`, `code-block` (grup sesuai kategori existing: Alert → Feedback; Accordion/Collapsible/Carousel/CodeBlock → Layout/Primitive) |
-| `src/views/components/usages.ts` | Snippet `COMPONENT_USAGE` untuk kelima komponen |
-| `src/i18n.tsx` (opsional) | Key label demo bila perlu (sebagian besar label teks demo bisa dwibahasa lewat `pick`) |
-| `src/App.smoke.test.tsx` | Tidak wajib berubah; opsional cek `/docs/components` memuat link komponen baru |
+| `src/App.tsx` | Route `docs/releases` (lazy load halaman) |
+| `src/site/content.ts` | Hapus hardcode versi (`SITE.version`, `HERO.eyebrow`, callout "Baru di") → pakai helper versi dinamis; tambah `DOC_NAV` entry `releases` di grup `guides` |
+| `src/site/docs/DocsPage.tsx` | Pastikan pager/section tetap jalan (releases jadi section statis di nav, bukan `DOC_SECTIONS`) |
+| `src/site/docs/DocsBreadcrumb.tsx` / `DocsPager.tsx` | Transisi dari/ke halaman releases |
+| `src/site/SiteLayout.tsx` | Link "Changelog/Releases" di navbar/footer (opsional, pakai `SITE.repoUrl + /releases`) |
+| `src/i18n.tsx` | Label baru (releases, latest, pre-release, published, error/retry, dll.) |
+| `package.json` | Script `releases:fetch`, `releases:sync-package`; build menjalankan fetch |
+| `.github/workflows/deploy.yml` | Jalankan `bun run releases:fetch` sebelum build |
+| `src/App.smoke.test.tsx` | Test route `/docs/releases` tampil dengan snapshot |
 
 ## 3. Langkah Eksekusi Detail (Bernomor)
 
-1. **Alert** — tulis `alert.tsx`: `alertVariants` (cva) untuk tone (border kiri warna status, `k-panel-alt`), `Alert` (`role="alert"`, `data-slot="alert"`), `AlertTitle`, `AlertDescription`, `AlertAction`; ikon status opsional internal (SVG inline, pola sama dengan InformationAlert/Select). Ekspor tipe `AlertVariant`.
-2. **Collapsible** — tulis `collapsible.tsx`: context `{ open, toggle, setOpen }`, `Collapsible` mendukung `open`/`defaultOpen`/`onOpenChange`, `CollapsibleTrigger` (`aria-expanded`, `aria-controls`, `type="button"`), `CollapsibleContent` dengan wrapper grid-rows untuk animasi halus + `id` dari `useId`, `hidden` ketika tertutup & tidak `forceMount` (`forceMount` opsional jika dibutuhkan Accordion). Tutup/buka merata juga saat `disabled` di trigger.
-3. **Accordion** — tulis `accordion.tsx` memakai ulang logika disclosure (bisa internal helper, tidak perlu export): root context `{ type, value: string[], toggle(value), collapsible }`, item context `{ value, open, triggerId, contentId }`; `AccordionItem` (`k-panel`/list item dengan border pemisah), `AccordionTrigger` (`font-display`, chevron inline berputar saat open, keyboard ArrowUp/Down/Home/End antar trigger), `AccordionContent` (`role="region"`, `aria-labelledby`, animasi grid). `type="single"` default `defaultValue?: string`; `type="multiple"` `defaultValue?: string[]`; callback `onValueChange(value: string | string[])` menyesuaikan tipe. Validasi `collapsible` untuk single (bila false, klik item aktif tidak menutup).
-4. **Carousel** — tulis `carousel.tsx`: context berisi `scrollRef`, `canPrev`, `canNext`, `scrollBy(dir)`, `scrollTo(index)`, jumlah item/`current` (dihitung dari posisi scroll). `Carousel` membungkus `role="region" aria-roledescription="carousel"`; `CarouselContent` = track `flex overflow-x-auto snap-x snap-mandatory` (sembunyikan scrollbar via utility library yang ditambahkan di `surface` bila perlu, mis. `.k-no-scrollbar`); `CarouselItem` = `shrink-0 snap-start basis-full` (bisa dioverride `basis-1/2`, dst.); `CarouselPrevious`/`CarouselNext` = `Button` Sekar ukuran ikon, aria-label dari prop `labels` (default English), disabled sesuai `canPrev/canNext` kecuali `loop`; `CarouselDots` = tombol indikator per item (butuh `count` via context item registration / `itemsCount` prop). Listener `scroll` (passive) + `ResizeObserver` (guard `typeof ResizeObserver !== "undefined"`) di-cleanup.
-5. **CodeBlock** — pastikan `CodeBlock` sudah ter-export dan build; tidak ada perubahan API kecuali perbaikan kecil bila ditemukan saat dipakai demo (mis. dukungan `forceMount` tidak relevan). Tambahkan dokumentasi di `docs/components.md`.
-6. **Ekspor & build library** — update `packages/react/src/index.ts`; jalankan `bun run typecheck`, `bun run test`, `bun run build` di root `../sekar-ui`; verifikasi `dist/index.d.ts` & `dist/index.js` memuat `Alert`, `Accordion`, `Collapsible`, `Carousel`, `CodeBlock`.
-7. **Registry preview** — tambah 5 entri di `COMPONENT_DOCS` beserta demo kecil yang memakai komponen Sekar (Button, Card, dll) dan state React; `usages.ts` snippet import+pakai.
-8. **Validasi preview** — `bun run typecheck`, `bun test`, `bun run build`; cek `/preview/components` dan `/docs/components` memuat komponen baru.
-9. **Dokumentasi library** — update `docs/components.md` & `CHANGELOG.md` (Unreleased).
+1. **Script fetch** — `scripts/fetch-releases.mjs`: `fetch("https://api.github.com/repos/sofronzz/sekar-ui/releases?per_page=30", { headers: { Accept: "application/vnd.github+json", "User-Agent": "sekar-preview-build" } })`, map field yang dibutuhkan, urut `publishedAt` desc, tulis JSON pretty. Jika `res.ok === false` / network error: baca snapshot lama, log warning, exit 0 (jika snapshot lama tak ada, exit 1).
+2. **Script sync versi** — `scripts/sync-sekar-version.mjs`: ambil release stabil terbaru (lewati `prerelease`/`draft`), parse `tag_name` (`v1.3.0` → `1.3.0`), tulis ulang dependency di `package.json` dengan caret, log hasil.
+3. **Library releases** — `src/lib/releases.ts`: import snapshot JSON; expose `useReleases()` dengan state `{ releases, source: "snapshot" | "live", loading, error, refresh }`. Runtime fetch dibungkus `AbortController` timeout (mis. 8s) + cache `sessionStorage` (`sekar:releases:v1`, TTL 30m). Fungsi murni `getLatestStableVersion(releases)` & `formatReleaseDate()` agar mudah dites.
+4. **Markdown renderer** — `ReleaseMarkdown.tsx`: parse per baris (heading `###`, bullet `- `, paragraf, code fence ```` ``` ````) + inline (`` `code` ``, `**bold**`, `[text](url)` dengan validasi protokol `http/https`) → React nodes.
+5. **Halaman releases** — `DocsReleasesPage.tsx`: header + tombol refresh/retry, list kartu per release (nama, tag, tanggal terformat sesuai locale `lang`, badge "Latest"/"Pre-release", link ke halaman GitHub release), body via `ReleaseMarkdown`. Pakai komponen Sekar (`Badge`, `Button`, `Card`, `ContentState`, `Skeleton`) dan gaya panel docs yang sama.
+6. **Versi dinamis** — di `content.ts` ubah `SITE.version`/`HERO.eyebrow`/callout agar menerima versi dari data releases; komponen yang memakainya (`SiteLayout`, `Donate`, `Hero`) membaca `useReleases()` (tetap punya fallback snapshot sehingga render pertama langsung benar). Callout "Baru di <latest>": judul dinamis dari versi terbaru, teksnya diambil dari ringkasan release (atau tetap teks manual dengan versi dinamis — dipilih: judul + versi dinamis, isi diambil dari body release terbaru bila tersedia).
+7. **Navigasi & route** — tambah entry `releases` di `DOC_NAV` (grup `guides`), route `/docs/releases` di `App.tsx` (lazy), pastikan `DocsBreadcrumb`/`DocsPager` menangani section non-`DOC_SECTIONS`.
+8. **i18n** — tambah key dwibahasa untuk seluruh label halaman.
+9. **Package & CI** — update script `package.json` (`releases:fetch`, `releases:sync-package`), jalankan fetch di `deploy.yml` sebelum `bun run build`, lalu commit snapshot `src/generated/releases.json` hasil generate.
+10. **Test & validasi** — tambah test untuk `getLatestStableVersion`, cache/fallback `loadReleases` (mock fetch), smoke test route `/docs/releases`; jalankan `bun run typecheck`, `bun test`, `bun run build`.
 
 ## 4. Analisis Risiko & Edge Case
 
-1. **Kontrolled vs uncontrolled** — semua komponen stateful (Accordion, Collapsible, Carousel minimal internal) harus benar saat `value`/`open` diisi dan tidak diisi; jangan update state internal bila terkontrol. Test manual/typecheck memastikan callback menerima tipe benar (single vs multiple).
-2. **Aksesibilitas** — trigger wajib `type="button"`, `aria-expanded`, `aria-controls`; content `role="region"` + `aria-labelledby`; Carousel `aria-roledescription="carousel"`, tombol punya `aria-label` dwibahasa via `labels`; pastikan urutan fokus & tidak menelan keyboard di luar komponen.
-3. **ID unik & SSR** — gunakan `React.useId()` untuk pasangan trigger/content; jangan akses `window`/`document` saat render (hanya effect) agar aman SSR/Next.js.
-4. **Animasi collapse** — pakai grid-template-rows `0fr/1fr` agar tinggi fleksibel; saat tertutup pastikan konten tidak bisa difokus (`hidden`/`inert` atau unmount) dan tidak ada layout shift. Hormati `prefers-reduced-motion` bila menambah transition.
-5. **Keyboard Accordion** — ArrowUp/Down/Home/End hanya di antara trigger pada satu root accordion; skip item disabled; fokus tidak bocor ke elemen lain.
-6. **Carousel scroll listener & resize** — `scroll` event cepat memicu re-render; batasi dengan state boolean `canPrev/canNext` (hanya update saat berubah) atau rAF. Guard `ResizeObserver` tidak tersedia (happy-dom/SSR). Bersihkan listener & observer saat unmount.
-7. **Loop/disabled tombol Carousel** — pembulatan `scrollLeft` desimal (zoom/DPR) bisa bikin `canNext` salah di ujung; gunakan toleransi ±1px.
-8. **Nama tipe bentrok** — `AlertTone` sudah dipakai `InformationAlert`; komponen `Alert` memakai `AlertVariant` agar tidak collision di entry `@sofronzz/sekar-ui`.
-9. **Ukuran bundle** — komponen tanpa dependency baru; pastikan tsup `treeshake` tetap jalan dan tidak ada import lintas file yang menarik seluruh package.
-10. **Regresi** — jangan mengubah `InformationAlert`/`FeedbackBanner`/`Tabs` yang sudah ada; `CodeBlock` sudah dipakai preview dengan varian default, jadi perubahan API hanya boleh aditif.
-11. **Registry preview sinkron** — id di `COMPONENT_DOCS` harus unik & punya entri `COMPONENT_USAGE` yang cocok; urutan/​grup mengikuti pola existing agar `group.*` i18n tetap valid (tidak menambah group baru tanpa key).
-12. **Test library** — belum ada test komponen di library (hanya color/provider); jangan menambah testing-library dependency yang tidak ada; validasi utama lewat `typecheck` + `build` + demo interaktif di preview.
+1. **Rate limit GitHub API (60/jam/IP anonim):** mitigated oleh snapshot build-time + cache `sessionStorage` + fallback diam-diam ke snapshot. Tanpa token tidak ada risiko bocor secret.
+2. **GitHub down / network CI gagal:** script fetch tidak boleh menggagalkan build; fallback ke snapshot lama + warning.
+3. **Release pre-release / draft / tag aneh:** draft sudah tidak muncul di API publik; filter `prerelease` untuk "latest stable"; parsing tag defensif (strip prefix `v`).
+4. **XSS dari Markdown GitHub:** tidak pakai `dangerouslySetInnerHTML`; link hanya diizinkan `http:`/`https:`; teks selalu di-escape oleh React.
+5. **Data tidak konsisten / versi mundur:** snapshot & live bisa beda; merge pakai perbandingan versi semver sederhana, live hanya menimpa bila lebih baru / date lebih baru.
+6. **SSR/hydration:** jangan akses `window`/`sessionStorage` di luar effect; render awal selalu dari snapshot JSON (deterministik).
+7. **Ukuran bundle:** snapshot di-commit & di-bundle; batasi `per_page` (mis. 30) dan body disimpan apa adanya (bisa beberapa KB–ratusan KB) — bila terlalu besar, pangkas body release lama atau simpan `per_page=15`.
+8. **Bahasa:** body release dari GitHub hanya Bahasa Inggris; UI label tetap dwibahasa, dan diberi catatan kecil bahwa isi release mengikuti sumber GitHub.
+9. **Bahasa routing hash:** `/docs/releases` tetap di bawah `HashRouter` yang sama, tidak perlu rule 404 server.
+10. **Build determinisme:** `bun.lock` tidak berubah otomatis (sync versi package manual/terpisah), sehingga build tetap reproducible.

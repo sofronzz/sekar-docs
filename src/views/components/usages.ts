@@ -312,6 +312,46 @@ const filters: DataTableFilter<Row>[] = [
   maxHeight={420}
   loading={loading}
   emptyMessage="Tidak ada data"
+/>
+
+// Mode controlled + server-side: state dipegang parent, baris dari API
+// tidak di-sort/slice/filter ulang oleh DataTable.
+const [sort, setSort] = React.useState<DataTableSort | null>(null);
+const [page, setPage] = React.useState(1);
+const [pageSize, setPageSize] = React.useState(10);
+const [search, setSearch] = React.useState("");
+const [filterValues, setFilterValues] = React.useState<DataTableFilterValues>({});
+
+<DataTable
+  columns={columns}
+  data={serverRows}
+  rowKey={(row) => row.id}
+  searchable
+  search={search}
+  onSearchChange={(value) => {
+    setSearch(value);
+    setPage(1);
+  }}
+  filters={filters}
+  filterValues={filterValues}
+  onFilterChange={(values) => {
+    setFilterValues(values);
+    setPage(1);
+  }}
+  sort={sort}
+  onSortChange={setSort}
+  page={page}
+  onPageChange={setPage}
+  pageSize={pageSize}
+  onPageSizeChange={(size) => {
+    setPageSize(size);
+    setPage(1);
+  }}
+  totalRows={total}
+  manualSorting
+  manualPagination
+  manualFiltering
+  loading={loading}
 />`,
 
   chart: `import {

@@ -25,14 +25,29 @@ describe("smoke test routing", () => {
     ).toBeTruthy();
   });
 
-  test("halaman docs getting started", async () => {
+  test("halaman docs home memperkenalkan Sekar UI", async () => {
     renderAt("#/docs");
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Introduction" }, { timeout: 5000 }),
+      await screen.findByRole("heading", { level: 1, name: /Sekar UI/ }, { timeout: 5000 }),
     ).toBeTruthy();
     expect(
       (await screen.findAllByRole("button", { name: "Design Tokens" }, { timeout: 5000 })).length,
     ).toBeGreaterThan(0);
+  });
+
+  test("halaman docs getting started", async () => {
+    renderAt("#/docs/getting-started");
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Introduction" }, { timeout: 5000 }),
+    ).toBeTruthy();
+  });
+
+  test("halaman docs releases menampilkan riwayat rilis", async () => {
+    renderAt("#/docs/releases");
+    expect(
+      await screen.findByRole("heading", { level: 1, name: /Releases/ }, { timeout: 5000 }),
+    ).toBeTruthy();
+    expect(await screen.findAllByText(/v1\.3\.0/)).toBeTruthy();
   });
 
   test("halaman docs section tokens", async () => {

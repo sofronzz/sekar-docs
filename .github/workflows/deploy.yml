@@ -23,6 +23,8 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
+      # Sinkronkan snapshot rilis dari GitHub Releases sebelum build app.
+      - run: bun run releases:fetch
       - run: bun run build
       - uses: actions/configure-pages@v5
         with:

@@ -14,6 +14,7 @@ import {
 } from "@sofronzz/sekar-ui";
 import { Scene } from "../components/Scene";
 import { useLanguage, type Localized } from "../i18n";
+import { useLatestVersion } from "../lib/releases";
 import { SITE, UI } from "./content";
 import { LanguageSwitch } from "./components/LanguageSwitch";
 
@@ -61,6 +62,7 @@ const NAV_ITEMS: Array<{
 function SiteNavbar() {
   const { pick } = useLanguage();
   const { pathname } = useLocation();
+  const version = useLatestVersion();
 
   return (
     <header className="k-panel sticky top-3 z-30 flex items-center gap-2 px-3 py-2 shadow-pop-md">
@@ -73,7 +75,7 @@ function SiteNavbar() {
           SEKAR UI
         </span>
         <Badge variant="accent" size="sm" className="hidden sm:inline-flex">
-          v{SITE.version}
+          v{version}
         </Badge>
       </Link>
 
@@ -160,6 +162,7 @@ function SiteNavbar() {
 /** Footer situs publik dengan tautan cepat. */
 function SiteFooter() {
   const { pick } = useLanguage();
+  const version = useLatestVersion();
   return (
     <footer className="k-panel mt-2 flex flex-col gap-4 p-4 md:flex-row md:items-start md:justify-between">
       <div className="flex max-w-md flex-col gap-1.5">
@@ -171,7 +174,7 @@ function SiteFooter() {
         </div>
         <p className="text-xs text-content-muted">{pick(UI.footerTagline)}</p>
         <p className="text-[11px] uppercase tracking-wider text-content-muted">
-          v{SITE.version} · MIT License · React 18+
+          v{version} · MIT License · React 18+
         </p>
       </div>
 
@@ -197,6 +200,12 @@ function SiteFooter() {
             className="text-sm text-content-muted transition-colors hover:text-content"
           >
             Theming
+          </Link>
+          <Link
+            to="/docs/releases"
+            className="text-sm text-content-muted transition-colors hover:text-content"
+          >
+            Releases
           </Link>
         </div>
         <div className="flex flex-col gap-1.5">
@@ -233,6 +242,14 @@ function SiteFooter() {
             className="text-sm text-content-muted transition-colors hover:text-content"
           >
             GitHub
+          </a>
+          <a
+            href={SITE.releasesUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-content-muted transition-colors hover:text-content"
+          >
+            GitHub Releases
           </a>
           <a
             href={SITE.npmUrl}

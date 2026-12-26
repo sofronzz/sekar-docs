@@ -15,6 +15,7 @@ import {
   type ChartPoint,
 } from "@sofronzz/sekar-ui";
 import { useLanguage } from "../../i18n";
+import { useLatestVersion } from "../../lib/releases";
 import { HERO, SITE, UI } from "../content";
 import { InstallCommand } from "../components/InstallCommand";
 
@@ -32,6 +33,7 @@ const BARS = [42, 68, 54, 82, 63, 91, 74];
  */
 export function Hero() {
   const { pick } = useLanguage();
+  const version = useLatestVersion();
 
   return (
     <section className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
@@ -39,7 +41,7 @@ export function Hero() {
         <div>
           <Badge variant="accent" size="sm" className="gap-1.5">
             <Sparkles className="h-3.5 w-3.5" />
-            {pick(HERO.eyebrow)}
+            {pick(HERO.eyebrow).replace(/v\d+\.\d+\.\d+\S*/, `v${version}`)}
           </Badge>
         </div>
 

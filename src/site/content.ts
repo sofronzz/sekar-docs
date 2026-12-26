@@ -1,17 +1,53 @@
 import type { Localized } from "../i18n";
 import type { ScreenshotKey } from "./screenshots";
+import {
+  RELEASES_SNAPSHOT,
+  SNAPSHOT_LATEST_VERSION,
+  getLatestStableRelease,
+  summarizeReleaseBody,
+} from "../lib/releases";
 
 /** Helper singleton untuk membuat teks dwibahasa. */
 const L = (id: string, en: string): Localized => ({ id, en });
+
+/** Versi stabil terbaru dari snapshot rilis GitHub (fallback build-time). */
+const LATEST_VERSION = SNAPSHOT_LATEST_VERSION;
+
+/** Rilis stabil terbaru (bila snapshot tersedia). */
+const LATEST_RELEASE = getLatestStableRelease(RELEASES_SNAPSHOT);
+
+/**
+ * Ringkasan dwibahasa untuk rilis terbaru. Dirancang per versi; bila versi
+ * baru belum punya ringkasan manual, dipakai paragraf pertama catatan rilis
+ * GitHub agar callout tetap ikut update otomatis.
+ */
+const RELEASE_HIGHLIGHTS: Record<string, Localized> = {
+  "1.3.0": L(
+    "DataTable kini mendukung mode controlled dan server-side (sort, page, pageSize, search, filter lewat props + callback, plus manualSorting / manualPagination / manualFiltering / totalRows). Aksesibilitas juga diperkuat: semantik tabel native + aria-sort, focus-visible ring konsisten, dan FileUpload bisa dioperasikan lewat keyboard.",
+    "DataTable now supports controlled and server-side modes (sort, page, pageSize, search, filter via props + callbacks, plus manualSorting / manualPagination / manualFiltering / totalRows). Accessibility is also strengthened: native table semantics + aria-sort, consistent focus-visible rings, and keyboard-operable FileUpload.",
+  ),
+};
+
+const LATEST_HIGHLIGHT: Localized = RELEASE_HIGHLIGHTS[LATEST_VERSION] ??
+  (() => {
+    const summary = LATEST_RELEASE ? summarizeReleaseBody(LATEST_RELEASE.body) : "";
+    return summary
+      ? L(summary, summary)
+      : L(
+          `Rilis ${LATEST_VERSION} sudah tersedia di GitHub Releases.`,
+          `Release ${LATEST_VERSION} is available on GitHub Releases.`,
+        );
+  })();
 
 /** Metadata package publik Sekar UI. */
 export const SITE = {
   name: "Sekar UI",
   packageName: "@sofronzz/sekar-ui",
-  version: "1.2.0",
+  version: LATEST_VERSION,
   installCommand: "bun add @sofronzz/sekar-ui",
   npmUrl: "https://www.npmjs.com/package/@sofronzz/sekar-ui",
-  repoUrl: "https://github.com/sofronz/sekar-ui",
+  repoUrl: "https://github.com/sofronzz/sekar-ui",
+  releasesUrl: "https://github.com/sofronzz/sekar-ui/releases",
   /** Link donasi utama (Ko-fi). */
   sponsorUrl: "https://ko-fi.com/sofronzz",
 } as const;
@@ -31,7 +67,10 @@ export const LIVE_PREVIEW_TABS: Array<{ id: string; route: string; label: Locali
 /* ============================ Landing ============================ */
 
 export const HERO = {
-  eyebrow: L("v1.2.0 · MIT License · React 18+", "v1.2.0 · MIT License · React 18+"),
+  eyebrow: L(
+    `v${LATEST_VERSION} · MIT License · React 18+`,
+    `v${LATEST_VERSION} · MIT License · React 18+`,
+  ),
   titleLead: L("Bangun admin dashboard", "Build polished admin"),
   titleHighlight: L("Sekar UI", "Sekar UI"),
   titleTail: L("tanpa ribet setup.", "dashboards without the setup."),
@@ -271,11 +310,8 @@ export const DOC_SECTIONS: DocSection[] = [
       {
         kind: "callout",
         tone: "info",
-        title: L("Baru di 1.2.0", "New in 1.2.0"),
-        text: L(
-          "Accordion, Alert (menggantikan InformationAlert & FeedbackBanner), Carousel dengan mode kontrol, Collapsible, dan CodeBlock. Spinner juga didesain ulang mengikuti gaya Sekar.",
-          "Accordion, Alert (replaces InformationAlert & FeedbackBanner), Carousel with control modes, Collapsible, and CodeBlock. Spinner was redesigned to match Sekar.",
-        ),
+        title: L(`Baru di ${LATEST_VERSION}`, `New in ${LATEST_VERSION}`),
+        text: LATEST_HIGHLIGHT,
       },
       { kind: "h2", text: L("Installation", "Installation") },
       {
@@ -655,15 +691,15 @@ export function ArticleBody() {
     id: "datatable",
     title: L("DataTable", "DataTable"),
     description: L(
-      "Komponen tabel data lengkap: sorting, pencarian global, filter kolom, seleksi baris, pagination, dan state loading/kosong.",
-      "The full-featured data table: sorting, global search, column filters, row selection, pagination, and loading/empty states.",
+      "Komponen tabel data lengkap: sorting, pencarian global, filter kolom, seleksi baris, pagination, mode controlled & server-side, dan state loading/kosong.",
+      "The full-featured data table: sorting, global search, column filters, row selection, pagination, controlled & server-side modes, and loading/empty states.",
     ),
     blocks: [
       {
         kind: "p",
         text: L(
-          "DataTable mendukung sorting client-side, pencarian global, filter kolom (opsi manual, opsi turunan otomatis, atau predikat match kustom), seleksi baris + bulk action (toolbarActions), pagination + pemilih ukuran halaman, sticky header (maxHeight), onRowClick, skeleton loading, empty state, dan label yang bisa dilokalkan.",
-          "DataTable supports client-side sorting, global search, column filters (manual options, auto-derived options, or custom match predicates), row selection + bulk actions (toolbarActions), pagination + page size selector, sticky header (maxHeight), onRowClick, loading skeleton, empty state, and localizable labels.",
+          "Mode bawaan (uncontrolled) mengurus state secara lokal: sorting client-side, pencarian global, filter kolom (opsi manual, opsi turunan otomatis, atau predikat match kustom), seleksi baris + bulk action (toolbarActions), pagination + pemilih ukuran halaman, sticky header (maxHeight), onRowClick, skeleton loading, empty state, dan label yang bisa dilokalkan.",
+          "The default (uncontrolled) mode owns state locally: client-side sorting, global search, column filters (manual options, auto-derived options, or custom match predicates), row selection + bulk actions (toolbarActions), pagination + page size selector, sticky header (maxHeight), onRowClick, loading skeleton, empty state, and localizable labels.",
         ),
       },
       {
@@ -700,6 +736,113 @@ export function UsersTable({ users }: { users: User[] }) {
     />
   );
 }`,
+      },
+      { kind: "h2", text: L("Mode controlled & server-side", "Controlled & server-side mode") },
+      {
+        kind: "p",
+        text: L(
+          "Untuk data dari API, pindahkan kepemilikan state ke parent lewat props controlled: sort/onSortChange, page/onPageChange, pageSize/onPageSizeChange, search/onSearchChange, dan filterValues/onFilterChange. Tambahkan manualSorting, manualPagination, dan/atau manualFiltering agar DataTable tidak mengurutkan, memotong, atau memfilter baris yang kamu kirim; totalRows dipakai untuk menghitung jumlah halaman di manualPagination.",
+          "For API-backed data, move state ownership to the parent via controlled props: sort/onSortChange, page/onPageChange, pageSize/onPageSizeChange, search/onSearchChange, and filterValues/onFilterChange. Add manualSorting, manualPagination, and/or manualFiltering so DataTable does not sort, slice, or filter the rows you supply; totalRows is used to compute the page count in manualPagination.",
+        ),
+      },
+      {
+        kind: "table",
+        head: [L("Prop", "Prop"), L("Fungsi", "Purpose")],
+        rows: [
+          [
+            L("sort / onSortChange / defaultSort", "sort / onSortChange / defaultSort"),
+            L(
+              "Sort controlled (termasuk null = tanpa sort) atau callback perubahan sort",
+              "Controlled sort (including null = unsorted) or sort-change callback",
+            ),
+          ],
+          [
+            L("page / onPageChange", "page / onPageChange"),
+            L("Halaman aktif 1-based untuk pagination controlled", "1-based active page for controlled pagination"),
+          ],
+          [
+            L("pageSize / onPageSizeChange", "pageSize / onPageSizeChange"),
+            L(
+              "Ukuran halaman; menyediakan onPageSizeChange membuat pageSize controlled",
+              "Page size; providing onPageSizeChange makes pageSize controlled",
+            ),
+          ],
+          [
+            L("search / onSearchChange", "search / onSearchChange"),
+            L("Nilai pencarian controlled dan callback perubahannya", "Controlled search value and change callback"),
+          ],
+          [
+            L("filterValues / onFilterChange", "filterValues / onFilterChange"),
+            L(
+              "Nilai filter per kolom (Record<key, string | undefined>) dan callback perubahannya",
+              "Per-column filter values (Record<key, string | undefined>) and change callback",
+            ),
+          ],
+          [
+            L("manualSorting / manualPagination / manualFiltering", "manualSorting / manualPagination / manualFiltering"),
+            L(
+              "Lewati sort/slice/filter lokal; baris dianggap sudah diproses server",
+              "Skip local sort/slice/filter; rows are assumed to be server-processed",
+            ),
+          ],
+          [
+            L("totalRows", "totalRows"),
+            L("Total baris seluruh halaman untuk menghitung jumlah halaman server-side", "Total rows across all pages to compute server-side page count"),
+          ],
+        ],
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import { DataTable, type DataTableSort, type DataTableFilterValues } from "@sofronzz/sekar-ui";
+
+const [sort, setSort] = React.useState<DataTableSort | null>(null);
+const [page, setPage] = React.useState(1);
+const [pageSize, setPageSize] = React.useState(10);
+const [search, setSearch] = React.useState("");
+const [filterValues, setFilterValues] = React.useState<DataTableFilterValues>({});
+
+// data sudah difilter, diurutkan, dan dipotong oleh server
+<DataTable
+  columns={columns}
+  data={rows}
+  rowKey={(row) => row.id}
+  searchable
+  search={search}
+  onSearchChange={(value) => {
+    setSearch(value);
+    setPage(1);
+  }}
+  filters={filters}
+  filterValues={filterValues}
+  onFilterChange={(values) => {
+    setFilterValues(values);
+    setPage(1);
+  }}
+  sort={sort}
+  onSortChange={setSort}
+  page={page}
+  onPageChange={setPage}
+  pageSize={pageSize}
+  onPageSizeChange={(size) => {
+    setPageSize(size);
+    setPage(1);
+  }}
+  totalRows={total}
+  manualSorting
+  manualPagination
+  manualFiltering
+  loading={isFetching}
+/>`,
+      },
+      {
+        kind: "callout",
+        tone: "warning",
+        title: L("Reset halaman saat filter berubah", "Reset page when filters change"),
+        text: L(
+          "Di mode pagination controlled, reset page ke 1 setiap kali search, filterValues, atau pageSize berubah agar tidak landing di halaman kosong.",
+          "In controlled pagination mode, reset page to 1 whenever search, filterValues, or pageSize changes so you never land on an empty page.",
+        ),
       },
       { kind: "h2", text: L("Preview interaktif", "Interactive preview") },
       {
@@ -792,6 +935,24 @@ export const DOCS_COMPONENTS_ITEM = {
   ),
 } as const;
 
+/** Halaman intro dokumentasi (docs home). */
+export const DOCS_OVERVIEW_ITEM = {
+  id: "overview",
+  to: "/docs",
+  title: L("Overview", "Overview"),
+} as const;
+
+/** Halaman riwayat rilis yang diambil dari GitHub Releases. */
+export const DOCS_RELEASES_ITEM = {
+  id: "releases",
+  to: "/docs/releases",
+  title: L("Releases", "Releases"),
+  description: L(
+    "Riwayat rilis Sekar UI yang diambil otomatis dari GitHub Releases.",
+    "Sekar UI release history fetched automatically from GitHub Releases.",
+  ),
+} as const;
+
 /** Kelompok navigasi sidebar docs. */
 export type DocNavGroupId = "start" | "guides" | "reference";
 
@@ -812,13 +973,20 @@ export interface DocNavEntry {
 
 /** Daftar navigasi sidebar docs (urutan tampil, juga dipakai prev/next). */
 export const DOC_NAV: DocNavEntry[] = [
-  { id: "getting-started", to: "/docs", title: DOC_SECTIONS[0]!.title, group: "start" },
+  { id: "overview", to: "/docs", title: DOCS_OVERVIEW_ITEM.title, group: "start" },
+  {
+    id: "getting-started",
+    to: "/docs/getting-started",
+    title: DOC_SECTIONS[0]!.title,
+    group: "start",
+  },
   ...DOC_SECTIONS.slice(1).map((section) => ({
     id: section.id,
     to: `/docs/${section.id}`,
     title: section.title,
     group: "guides" as const,
   })),
+  { id: "releases", to: "/docs/releases", title: DOCS_RELEASES_ITEM.title, group: "guides" },
   { id: "components", to: "/docs/components", title: DOCS_COMPONENTS_ITEM.title, group: "reference" },
 ];
 

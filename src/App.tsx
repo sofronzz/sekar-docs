@@ -6,12 +6,18 @@ import { LandingPage } from "./site/LandingPage";
 import { LegacyOrNotFound, SiteLayout } from "./site/SiteLayout";
 import { DocsLayout, DocsLoading } from "./site/docs/DocsLayout";
 import { DocsPage } from "./site/docs/DocsPage";
+import { DocsHome } from "./site/docs/DocsHome";
 
 const Shell = React.lazy(() =>
   import("./dashboard/Shell").then((module) => ({ default: module.Shell })),
 );
 const DocsComponents = React.lazy(() =>
   import("./site/docs/DocsComponents").then((module) => ({ default: module.DocsComponents })),
+);
+const DocsReleasesPage = React.lazy(() =>
+  import("./site/docs/DocsReleasesPage").then((module) => ({
+    default: module.DocsReleasesPage,
+  })),
 );
 
 /** Fallback loading sederhana saat chunk dashboard/docs dimuat. */
@@ -48,12 +54,20 @@ export function App() {
               <Route element={<SiteLayout />}>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/docs" element={<DocsLayout />}>
-                  <Route index element={<DocsPage />} />
+                  <Route index element={<DocsHome />} />
                   <Route
                     path="components"
                     element={
                       <React.Suspense fallback={<DocsLoading />}>
                         <DocsComponents />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="releases"
+                    element={
+                      <React.Suspense fallback={<DocsLoading />}>
+                        <DocsReleasesPage />
                       </React.Suspense>
                     }
                   />
