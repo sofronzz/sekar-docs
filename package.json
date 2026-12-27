@@ -4,15 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/fetch-releases.mjs && vite build",
+    "build": "node scripts/generate-component-api.mjs && node scripts/fetch-releases.mjs && vite build",
     "preview": "vite preview",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "generate:api": "node scripts/generate-component-api.mjs",
     "releases:fetch": "node scripts/fetch-releases.mjs",
     "releases:sync-package": "node scripts/sync-sekar-version.mjs"
   },
   "dependencies": {
-    "@sofronzz/sekar-ui": "^1.3.0",
+    "@sofronzz/sekar-ui": "^1.4.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.7"

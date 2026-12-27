@@ -64,12 +64,20 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
           <h3 className="font-display text-base font-bold text-content">{doc.name}</h3>
           <p className="text-sm text-content-muted">{pick(doc.description)}</p>
         </div>
-        <Link
-          to={`/preview/components/${doc.id}`}
-          className="shrink-0 font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent"
-        >
-          {pick(UI.openInPreview)} →
-        </Link>
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <Link
+            to={`/docs/components/${doc.id}`}
+            className="font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent"
+          >
+            {pick(UI.docsDetailViewProps)} →
+          </Link>
+          <Link
+            to={`/preview/components/${doc.id}`}
+            className="font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent"
+          >
+            {pick(UI.openInPreview)} →
+          </Link>
+        </div>
       </div>
 
       {usage ? (

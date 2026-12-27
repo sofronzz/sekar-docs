@@ -4,11 +4,6 @@ import { useLanguage } from "../../i18n";
 import { COMPONENT_DOCS_SORTED } from "../../views/components/registry";
 import { DOC_NAV, DOC_NAV_GROUPS, type DocNavEntry } from "../content";
 
-/** Id anchor artikel komponen di halaman referensi. */
-function componentAnchorId(id: string): string {
-  return `docs-component-${id}`;
-}
-
 /** Apakah item nav docs sedang aktif untuk pathname saat ini. */
 function isNavActive(item: DocNavEntry, pathname: string): boolean {
   return item.to === "/docs" ? pathname === "/docs" : pathname === item.to;
@@ -24,7 +19,7 @@ function isNavActive(item: DocNavEntry, pathname: string): boolean {
 export function DocsSidebar() {
   const { pick } = useLanguage();
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   return (
     <>
@@ -43,18 +38,15 @@ export function DocsSidebar() {
                   {item.id === "components" ? (
                     <div className="ml-3 flex flex-col gap-1 border-l-2 border-border pl-2">
                       {COMPONENT_DOCS_SORTED.map((doc) => {
-                        const anchor = componentAnchorId(doc.id);
-                        const active =
-                          pathname === "/docs/components" && hash === `#${anchor}`;
+                        const to = `/docs/components/${doc.id}`;
+                        const active = pathname === to;
                         return (
                           <NavigationItem
                             key={doc.id}
                             label={doc.name}
                             active={active}
                             className="h-8 px-2 font-sans text-xs"
-                            onClick={() =>
-                              navigate({ pathname: item.to, hash: `#${anchor}` })
-                            }
+                            onClick={() => navigate(to)}
                           />
                         );
                       })}
@@ -62,7 +54,10 @@ export function DocsSidebar() {
                   ) : (
                     <NavigationItem
                       label={pick(item.title)}
-                      active={isNavActive(item, pathname)}
+                      active={
+                        isNavActive(item, pathname) ||
+                        (item.id === "components" && pathname.startsWith("/docs/components/"))
+                      }
                       className="h-9"
                       onClick={() => navigate(item.to)}
                     />

@@ -19,6 +19,11 @@ const DocsReleasesPage = React.lazy(() =>
     default: module.DocsReleasesPage,
   })),
 );
+const ComponentDetailPage = React.lazy(() =>
+  import("./site/docs/ComponentDetailPage").then((module) => ({
+    default: module.ComponentDetailPage,
+  })),
+);
 
 /** Fallback loading sederhana saat chunk dashboard/docs dimuat. */
 function LoadingScreen() {
@@ -60,6 +65,14 @@ export function App() {
                     element={
                       <React.Suspense fallback={<DocsLoading />}>
                         <DocsComponents />
+                      </React.Suspense>
+                    }
+                  />
+                  <Route
+                    path="components/:componentId"
+                    element={
+                      <React.Suspense fallback={<DocsLoading />}>
+                        <ComponentDetailPage />
                       </React.Suspense>
                     }
                   />

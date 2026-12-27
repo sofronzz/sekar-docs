@@ -1,0 +1,4871 @@
+{
+  "generatedFrom": "@sofronzz/sekar-ui",
+  "version": "1.4.0",
+  "components": {
+    "Accordion": {
+      "propsType": "AccordionProps",
+      "variants": null
+    },
+    "AccordionContent": {
+      "propsType": "AccordionContentProps",
+      "variants": null
+    },
+    "AccordionItem": {
+      "propsType": "AccordionItemProps",
+      "variants": null
+    },
+    "AccordionTrigger": {
+      "propsType": "AccordionTriggerProps",
+      "variants": null
+    },
+    "Alert": {
+      "propsType": "AlertProps",
+      "variants": "alertVariants"
+    },
+    "AlertCircle": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "AlertTriangle": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "AreaChart": {
+      "propsType": "AreaChartProps",
+      "variants": null
+    },
+    "ArrowLeftRight": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "ArrowUpRight": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Avatar": {
+      "propsType": "AvatarProps",
+      "variants": null
+    },
+    "AvatarGroup": {
+      "propsType": "AvatarGroupProps",
+      "variants": null
+    },
+    "Badge": {
+      "propsType": "BadgeProps",
+      "variants": "badgeVariants"
+    },
+    "BarChart": {
+      "propsType": "BarChartProps",
+      "variants": null
+    },
+    "BarChart3": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Bell": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Bold": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "BreadcrumbLink": {
+      "propsType": "BreadcrumbLinkProps",
+      "variants": null
+    },
+    "Button": {
+      "propsType": "ButtonProps",
+      "variants": "buttonVariants"
+    },
+    "Calendar": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Card": {
+      "propsType": "CardProps",
+      "variants": null
+    },
+    "CardContent": {
+      "propsType": "CardContentProps",
+      "variants": null
+    },
+    "CardDescription": {
+      "propsType": "CardDescriptionProps",
+      "variants": null
+    },
+    "CardFooter": {
+      "propsType": "CardFooterProps",
+      "variants": null
+    },
+    "CardHeader": {
+      "propsType": "CardHeaderProps",
+      "variants": null
+    },
+    "CardTitle": {
+      "propsType": "CardTitleProps",
+      "variants": null
+    },
+    "Carousel": {
+      "propsType": "CarouselProps",
+      "variants": null
+    },
+    "CarouselContent": {
+      "propsType": "CarouselContentProps",
+      "variants": null
+    },
+    "CarouselDots": {
+      "propsType": "CarouselDotsProps",
+      "variants": null
+    },
+    "CarouselItem": {
+      "propsType": "CarouselItemProps",
+      "variants": null
+    },
+    "CarouselNext": {
+      "propsType": "CarouselButtonProps",
+      "variants": null
+    },
+    "CarouselPrevious": {
+      "propsType": "CarouselButtonProps",
+      "variants": null
+    },
+    "Check": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "CheckCircle": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Checkbox": {
+      "propsType": "CheckboxProps",
+      "variants": null
+    },
+    "ChevronDown": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "ChevronLeft": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "ChevronRight": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "ChevronUp": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Clock": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Code": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "CodeBlock": {
+      "propsType": "CodeBlockProps",
+      "variants": "codeBlockVariants"
+    },
+    "Collapsible": {
+      "propsType": "CollapsibleProps",
+      "variants": null
+    },
+    "CollapsibleContent": {
+      "propsType": "CollapsibleContentProps",
+      "variants": null
+    },
+    "CollapsibleTrigger": {
+      "propsType": "CollapsibleTriggerProps",
+      "variants": null
+    },
+    "Combobox": {
+      "propsType": "ComboboxProps",
+      "variants": null
+    },
+    "CommandPalette": {
+      "propsType": "CommandPaletteProps",
+      "variants": null
+    },
+    "ContentState": {
+      "propsType": "ContentStateProps",
+      "variants": null
+    },
+    "Copy": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "CreditCard": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "DataTable": {
+      "propsType": "DataTableProps",
+      "variants": null
+    },
+    "DateCalendar": {
+      "propsType": "CalendarProps",
+      "variants": null
+    },
+    "DateInput": {
+      "propsType": "DateInputProps",
+      "variants": null
+    },
+    "DateRangePicker": {
+      "propsType": "DateRangePickerProps",
+      "variants": null
+    },
+    "DescriptionItem": {
+      "propsType": "DescriptionItemProps",
+      "variants": null
+    },
+    "DescriptionList": {
+      "propsType": "DescriptionListProps",
+      "variants": null
+    },
+    "DialogContent": {
+      "propsType": "DialogContentProps",
+      "variants": null
+    },
+    "DonutChart": {
+      "propsType": "DonutChartProps",
+      "variants": null
+    },
+    "Download": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Edit": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Eye": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "FileText": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "FileUpload": {
+      "propsType": "FileUploadProps",
+      "variants": null
+    },
+    "Filter": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Globe": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Grid": {
+      "propsType": "GridProps",
+      "variants": null
+    },
+    "GridItem": {
+      "propsType": "GridItemProps",
+      "variants": null
+    },
+    "Heading2": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Heading3": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Heart": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Home": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "HorizontalBarChart": {
+      "propsType": "HorizontalBarChartProps",
+      "variants": null
+    },
+    "Image": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Info": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Input": {
+      "propsType": "InputProps",
+      "variants": null
+    },
+    "Italic": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Label": {
+      "propsType": "LabelProps",
+      "variants": null
+    },
+    "Layers": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "LayoutDashboard": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "LineChart": {
+      "propsType": "LineChartProps",
+      "variants": null
+    },
+    "LinkIcon": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "List": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "ListOrdered": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Lock": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "LogOut": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Mail": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Menu": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "MetricCard": {
+      "propsType": "MetricCardProps",
+      "variants": null
+    },
+    "Minus": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Moon": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "MoreHorizontal": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "NavigationItem": {
+      "propsType": "NavigationItemProps",
+      "variants": null
+    },
+    "Package": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Pagination": {
+      "propsType": "PaginationProps",
+      "variants": null
+    },
+    "Percent": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Plus": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Progress": {
+      "propsType": "ProgressProps",
+      "variants": null
+    },
+    "Quote": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Receipt": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Redo": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Refresh": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "RemoveFormatting": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "ResizableHandle": {
+      "propsType": "ResizableHandleProps",
+      "variants": null
+    },
+    "ResizablePanel": {
+      "propsType": "ResizablePanelProps",
+      "variants": null
+    },
+    "ResizablePanelGroup": {
+      "propsType": "ResizablePanelGroupProps",
+      "variants": null
+    },
+    "RichTextEditor": {
+      "propsType": "RichTextEditorProps",
+      "variants": null
+    },
+    "ScrollArea": {
+      "propsType": "ScrollAreaProps",
+      "variants": null
+    },
+    "Search": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "SearchField": {
+      "propsType": "SearchFieldProps",
+      "variants": null
+    },
+    "SekarLocaleProvider": {
+      "propsType": "SekarLocaleProviderProps",
+      "variants": null
+    },
+    "SekarLogo": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "SekarProvider": {
+      "propsType": "SekarProviderProps",
+      "variants": null
+    },
+    "Separator": {
+      "propsType": "SeparatorProps",
+      "variants": null
+    },
+    "Settings": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "SheetContent": {
+      "propsType": "SheetContentProps",
+      "variants": "sheetVariants"
+    },
+    "Skeleton": {
+      "propsType": "SkeletonProps",
+      "variants": null
+    },
+    "Slider": {
+      "propsType": "SliderProps",
+      "variants": null
+    },
+    "Sparkles": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Sparkline": {
+      "propsType": "SparklineProps",
+      "variants": null
+    },
+    "StackedBarChart": {
+      "propsType": "StackedBarChartProps",
+      "variants": null
+    },
+    "Star": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Strikethrough": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Sun": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Switch": {
+      "propsType": "SwitchProps",
+      "variants": null
+    },
+    "Tabs": {
+      "propsType": "TabsProps",
+      "variants": null
+    },
+    "TabsContent": {
+      "propsType": "TabsContentProps",
+      "variants": null
+    },
+    "TabsList": {
+      "propsType": "TabsListProps",
+      "variants": null
+    },
+    "TabsTrigger": {
+      "propsType": "TabsTriggerProps",
+      "variants": null
+    },
+    "Tag": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Textarea": {
+      "propsType": "TextareaProps",
+      "variants": null
+    },
+    "TimeInput": {
+      "propsType": "TimeInputProps",
+      "variants": null
+    },
+    "Timeline": {
+      "propsType": "TimelineProps",
+      "variants": null
+    },
+    "TimelineItem": {
+      "propsType": "TimelineItemProps",
+      "variants": null
+    },
+    "ToastProvider": {
+      "propsType": "ToastProviderProps",
+      "variants": null
+    },
+    "Toggle": {
+      "propsType": "ToggleButtonProps",
+      "variants": null
+    },
+    "ToggleButton": {
+      "propsType": "ToggleButtonProps",
+      "variants": null
+    },
+    "Trash": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "TreeView": {
+      "propsType": "TreeViewProps",
+      "variants": null
+    },
+    "TrendingDown": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "TrendingUp": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Underline": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Undo": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Upload": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Users": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "Wallet": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "X": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "XCircle": {
+      "propsType": "IconProps",
+      "variants": null
+    },
+    "contrastRatio": {
+      "propsType": "Rgb",
+      "variants": null
+    },
+    "contrastText": {
+      "propsType": "Rgb",
+      "variants": null
+    },
+    "getThemeInitScript": {
+      "propsType": "ThemeInitScriptOptions",
+      "variants": null
+    },
+    "luminance": {
+      "propsType": "Rgb",
+      "variants": null
+    },
+    "mixColor": {
+      "propsType": "Rgb",
+      "variants": null
+    },
+    "themeToCssText": {
+      "propsType": "SekarTheme",
+      "variants": null
+    },
+    "themeToCssVars": {
+      "propsType": "SekarTheme",
+      "variants": null
+    },
+    "toHex": {
+      "propsType": "Rgb",
+      "variants": null
+    }
+  },
+  "interfaces": {
+    "ButtonProps": {
+      "description": "",
+      "extends": [
+        "React.ButtonHTMLAttributes<HTMLButtonElement>",
+        "VariantProps<typeof buttonVariants>"
+      ],
+      "props": [],
+      "variants": "buttonVariants"
+    },
+    "InputProps": {
+      "description": "",
+      "extends": [
+        "React.InputHTMLAttributes<HTMLInputElement>"
+      ],
+      "props": []
+    },
+    "DateInputProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"value\" | \"defaultValue\" | \"onChange\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "ISO date value `yyyy-mm-dd` (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "Initial value when uncontrolled."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Callback when a date is selected (ISO `yyyy-mm-dd`)."
+        }
+      ]
+    },
+    "TimeInputProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"value\" | \"defaultValue\" | \"onChange\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Time value `HH:mm` (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "Initial value when uncontrolled."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Callback when a time is selected (`HH:mm`)."
+        }
+      ]
+    },
+    "ComboboxOption": {
+      "description": "One option for Combobox.",
+      "extends": [],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "ComboboxProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "optional": false,
+          "description": "Selectable options."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Selected value (controlled)."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Callback when an option is selected."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Input placeholder."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "optional": true,
+          "description": "Message shown when the search returns no options."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Class name for the wrapper."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable the input."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": "Input id (for Label)."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Form field name (submits the selected value through a hidden input)."
+        },
+        {
+          "name": "\"aria-label\"",
+          "type": "string",
+          "optional": true,
+          "description": "Accessibility label."
+        },
+        {
+          "name": "\"aria-labelledby\"",
+          "type": "string",
+          "optional": true,
+          "description": "Id of the element that labels the input."
+        },
+        {
+          "name": "\"aria-describedby\"",
+          "type": "string",
+          "optional": true,
+          "description": "Id of the element that describes the input."
+        },
+        {
+          "name": "\"aria-invalid\"",
+          "type": "boolean | \"true\" | \"false\"",
+          "optional": true,
+          "description": "Marks the input as invalid."
+        },
+        {
+          "name": "\"aria-required\"",
+          "type": "boolean | \"true\" | \"false\"",
+          "optional": true,
+          "description": "Marks the input as required."
+        },
+        {
+          "name": "onBlur",
+          "type": "React.FocusEventHandler<HTMLInputElement>",
+          "optional": true,
+          "description": "Fired when the input loses focus."
+        }
+      ]
+    },
+    "SearchFieldProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\">"
+      ],
+      "props": [
+        {
+          "name": "shortcut",
+          "type": "string",
+          "optional": true,
+          "description": "Shortcut text on the right (e.g. \"⌘K\")."
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "optional": true,
+          "description": "Extra class name for the wrapper."
+        }
+      ]
+    },
+    "TextareaProps": {
+      "description": "",
+      "extends": [
+        "React.TextareaHTMLAttributes<HTMLTextAreaElement>"
+      ],
+      "props": []
+    },
+    "LabelProps": {
+      "description": "",
+      "extends": [
+        "React.LabelHTMLAttributes<HTMLLabelElement>"
+      ],
+      "props": []
+    },
+    "CardProps": {
+      "description": "Card container in the pixel-panel style.",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "CardHeaderProps": {
+      "description": "Card header props.",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "CardTitleProps": {
+      "description": "Card title props.",
+      "extends": [
+        "React.HTMLAttributes<HTMLHeadingElement>"
+      ],
+      "props": []
+    },
+    "CardDescriptionProps": {
+      "description": "Card description props.",
+      "extends": [
+        "React.HTMLAttributes<HTMLParagraphElement>"
+      ],
+      "props": []
+    },
+    "CardContentProps": {
+      "description": "Card content props.",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "CardFooterProps": {
+      "description": "Card footer props.",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "BadgeProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLSpanElement>",
+        "VariantProps<typeof badgeVariants>"
+      ],
+      "props": [],
+      "variants": "badgeVariants"
+    },
+    "CodeBlockLabels": {
+      "description": "Text labels for the copy button in `CodeBlock` (optional, for localization).",
+      "extends": [],
+      "props": [
+        {
+          "name": "copy",
+          "type": "string",
+          "optional": true,
+          "description": "Copy button label. Default: `\"Copy\"`."
+        },
+        {
+          "name": "copied",
+          "type": "string",
+          "optional": true,
+          "description": "Status label after copying. Default: `\"Copied!\"`."
+        },
+        {
+          "name": "copyAria",
+          "type": "string",
+          "optional": true,
+          "description": "`aria-label` of the copy button. Default: `\"Copy to clipboard\"`."
+        }
+      ]
+    },
+    "CodeBlockProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">",
+        "VariantProps<typeof codeBlockVariants>"
+      ],
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "optional": false,
+          "description": "Code rendered as-is (no syntax highlighting)."
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "optional": true,
+          "description": "Language label in the header, e.g. `\"tsx\"` or `\"sh\"`. Default: `\"tsx\"`."
+        },
+        {
+          "name": "labels",
+          "type": "CodeBlockLabels",
+          "optional": true,
+          "description": "Copy button label for localization (optional)."
+        }
+      ],
+      "variants": "codeBlockVariants"
+    },
+    "AlertProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
+        "VariantProps<typeof alertVariants>"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Short alert title (optional; you can also use `AlertTitle`)."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Short alert description (optional; you can also use `AlertDescription`)."
+        },
+        {
+          "name": "action",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Action slot on the right side of the alert (e.g. a button)."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "description": "When set, shows a close button on the right side."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "optional": true,
+          "description": "`aria-label` of the close button. Default: `\"Close\"`."
+        },
+        {
+          "name": "icon",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show a status icon on the left. Default: `true`."
+        }
+      ],
+      "variants": "alertVariants"
+    },
+    "AccordionBaseProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\">"
+      ],
+      "props": [
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "optional": true,
+          "description": "Allow all items to collapse when the active item is clicked (single mode). Default: `true`."
+        }
+      ]
+    },
+    "AccordionSingleProps": {
+      "description": "",
+      "extends": [
+        "AccordionBaseProps"
+      ],
+      "props": [
+        {
+          "name": "type",
+          "type": "\"single\"",
+          "optional": false,
+          "description": "Only one item may be open at a time (or all collapsed)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Active item value (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "Initial active item value (uncontrolled)."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Callback fired when the active item changes; `\"\"` means all collapsed."
+        }
+      ]
+    },
+    "AccordionMultipleProps": {
+      "description": "",
+      "extends": [
+        "AccordionBaseProps"
+      ],
+      "props": [
+        {
+          "name": "type",
+          "type": "\"multiple\"",
+          "optional": false,
+          "description": "Multiple items may be open at once."
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "optional": true,
+          "description": "List of active item values (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "optional": true,
+          "description": "Initial list of active item values (uncontrolled)."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "optional": true,
+          "description": "Callback fired when the active item list changes."
+        }
+      ]
+    },
+    "AccordionProps": {
+      "description": "",
+      "extends": [],
+      "props": [],
+      "type": "AccordionSingleProps | AccordionMultipleProps"
+    },
+    "AccordionItemProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": "Unique value for the item within an accordion."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable this item."
+        }
+      ]
+    },
+    "AccordionTriggerProps": {
+      "description": "",
+      "extends": [
+        "React.ButtonHTMLAttributes<HTMLButtonElement>"
+      ],
+      "props": []
+    },
+    "AccordionContentProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keep content rendered when closed (e.g. for exit animations)."
+        }
+      ]
+    },
+    "CollapsibleProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\">"
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": "Callback fired when the open state changes."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable open/close."
+        }
+      ]
+    },
+    "CollapsibleTriggerProps": {
+      "description": "",
+      "extends": [
+        "React.ButtonHTMLAttributes<HTMLButtonElement>"
+      ],
+      "props": []
+    },
+    "CollapsibleContentProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keep content rendered when closed (e.g. for exit animations)."
+        }
+      ]
+    },
+    "CarouselLabels": {
+      "description": "Accessibility labels for Carousel controls (optional, for localization).",
+      "extends": [],
+      "props": [
+        {
+          "name": "previous",
+          "type": "string",
+          "optional": true,
+          "description": "`aria-label` of the previous button. Default: `\"Previous slide\"`."
+        },
+        {
+          "name": "next",
+          "type": "string",
+          "optional": true,
+          "description": "`aria-label` of the next button. Default: `\"Next slide\"`."
+        },
+        {
+          "name": "goTo",
+          "type": "string",
+          "optional": true,
+          "description": "`aria-label` prefix of slide indicators. Default: `\"Go to slide\"`."
+        }
+      ]
+    },
+    "CarouselProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true,
+          "description": "Wrap navigation at the ends of the list. Default: `false`."
+        },
+        {
+          "name": "labels",
+          "type": "CarouselLabels",
+          "optional": true,
+          "description": "Accessibility labels for buttons & indicators."
+        },
+        {
+          "name": "controls",
+          "type": "CarouselControls",
+          "optional": true,
+          "description": "Built-in navigation controls: `\"none\"` (swipe/scroll only), `\"buttons\"` (prev/next), `\"dots\"` (indicators), or `\"both\"`. Default: `\"none\"`. Controls can also be composed manually using `CarouselPrevious`, `CarouselNext`, and `CarouselDots`."
+        }
+      ]
+    },
+    "CarouselContentProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "CarouselItemProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "CarouselButtonProps": {
+      "description": "",
+      "extends": [
+        "React.ButtonHTMLAttributes<HTMLButtonElement>"
+      ],
+      "props": []
+    },
+    "CarouselDotsProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "SeparatorProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "SpinnerProps": {
+      "description": "",
+      "extends": [
+        "React.SVGProps<SVGSVGElement>"
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Spinner side length in px. Default: 16."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "`aria-label` status for screen readers. Default: `\"Loading\"`."
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"current\"",
+          "optional": true,
+          "description": "Active arc color: `\"accent\"` (Sekar purple) or `\"current\"` (follows `color`). Default: `\"accent\"`."
+        }
+      ]
+    },
+    "SkeletonProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "ToggleButtonProps": {
+      "description": "",
+      "extends": [
+        "React.ButtonHTMLAttributes<HTMLButtonElement>"
+      ],
+      "props": [
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultPressed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial value when uncontrolled."
+        },
+        {
+          "name": "onPressedChange",
+          "type": "(pressed: boolean) => void",
+          "optional": true,
+          "description": "Callback when the state changes."
+        }
+      ]
+    },
+    "SwitchProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\" | \"type\">"
+      ],
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial value when uncontrolled."
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "description": "Callback when the state changes."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Form field name. When provided, a hidden input submits the value while on (using `value`, default `\"on\"`)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Submitted value when on. Default `\"on\"`."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "description": "Marks the switch as required for form validation."
+        }
+      ]
+    },
+    "TabsProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Active tab (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "Initial tab when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Callback when the tab changes."
+        },
+        {
+          "name": "orientation",
+          "type": "TabsOrientation",
+          "optional": true,
+          "description": "Keyboard/navigation orientation. Default `\"horizontal\"`."
+        }
+      ]
+    },
+    "TabsListProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": []
+    },
+    "TabsTriggerProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"value\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": "Tab value for this trigger."
+        }
+      ]
+    },
+    "TabsContentProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": "Tab value that shows this content."
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keep the panel mounted (hidden + inert) when its tab is inactive."
+        }
+      ]
+    },
+    "DescriptionListProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDListElement>"
+      ],
+      "props": []
+    },
+    "DescriptionItemProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": "Label / term on the left side."
+        }
+      ]
+    },
+    "TimelineProps": {
+      "description": "",
+      "extends": [
+        "React.OlHTMLAttributes<HTMLOListElement>"
+      ],
+      "props": []
+    },
+    "TimelineItemProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.LiHTMLAttributes<HTMLLIElement>, \"title\">"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": "Event title."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Optional description."
+        },
+        {
+          "name": "time",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Time / timestamp to the right of the title."
+        },
+        {
+          "name": "tone",
+          "type": "TimelineTone",
+          "optional": true,
+          "description": "Dot color."
+        }
+      ]
+    },
+    "DialogContentProps": {
+      "description": "",
+      "extends": [
+        "React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>"
+      ],
+      "props": [
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the built-in close button. Default: \"Close\"."
+        },
+        {
+          "name": "hideClose",
+          "type": "boolean",
+          "optional": true,
+          "description": "Hide the built-in close button."
+        }
+      ]
+    },
+    "SheetContentProps": {
+      "description": "",
+      "extends": [
+        "React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>",
+        "VariantProps<typeof sheetVariants>"
+      ],
+      "props": [
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the built-in close button. Default: \"Close\"."
+        },
+        {
+          "name": "hideClose",
+          "type": "boolean",
+          "optional": true,
+          "description": "Hide the built-in close button."
+        }
+      ],
+      "variants": "sheetVariants"
+    },
+    "ToastOptions": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"success\" | \"danger\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "Display duration (ms). Defaults to 4000. Use `0` to keep it until dismissed."
+        }
+      ]
+    },
+    "ToastMessages": {
+      "description": "Localizable strings for the toast stack.",
+      "extends": [],
+      "props": [
+        {
+          "name": "notifications",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the toast region. Default: \"Notifications\"."
+        },
+        {
+          "name": "dismiss",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label of the dismiss button. Default: \"Dismiss notification\"."
+        }
+      ]
+    },
+    "ToastContextValue": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "toast",
+          "type": "(options: ToastOptions) => void",
+          "optional": false,
+          "description": "Show a toast."
+        }
+      ]
+    },
+    "ToastProviderProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "maxToasts",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum toasts kept on screen at once. Default: 5."
+        },
+        {
+          "name": "messages",
+          "type": "ToastMessages",
+          "optional": true,
+          "description": "Localizable strings."
+        }
+      ]
+    },
+    "DataTableColumn": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false,
+          "description": "Unique column key (used for sorting and React keys)."
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "optional": false,
+          "description": "Column header text."
+        },
+        {
+          "name": "accessor",
+          "type": "(row: T) => string | number",
+          "optional": true,
+          "description": "Extract a value for sorting and default cell text."
+        },
+        {
+          "name": "render",
+          "type": "(row: T) => React.ReactNode",
+          "optional": true,
+          "description": "Custom cell renderer."
+        },
+        {
+          "name": "sortable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether the column can be sorted. Defaults to true."
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\" | \"right\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Hide the column from the global search."
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "optional": true,
+          "description": "Column width (e.g. \"160px\" or \"20%\")."
+        },
+        {
+          "name": "sticky",
+          "type": "\"left\" | \"right\"",
+          "optional": true,
+          "description": "Pin this column to the left or right edge during horizontal scrolling."
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether this column can be resized. Defaults to true when `resizableColumns` is on."
+        }
+      ]
+    },
+    "DataTableSort": {
+      "description": "Active sort column and direction.",
+      "extends": [],
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false,
+          "description": "Key of the sorted column."
+        },
+        {
+          "name": "dir",
+          "type": "\"asc\" | \"desc\"",
+          "optional": false,
+          "description": "Sort direction."
+        }
+      ]
+    },
+    "DataTableFilter": {
+      "description": "Filter definition based on the unique values of a single column.",
+      "extends": [],
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "optional": false,
+          "description": "Key of the filtered column."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Filter label (column name)."
+        },
+        {
+          "name": "options",
+          "type": "string[]",
+          "optional": true,
+          "description": "Option list. When omitted, options are derived automatically from the column's unique values in the supplied data."
+        },
+        {
+          "name": "match",
+          "type": "(row: T, value: string) => boolean",
+          "optional": true,
+          "description": "Custom predicate that replaces equality matching. Useful for range, prefix, or specially parsed filters."
+        }
+      ]
+    },
+    "DataTableLabels": {
+      "description": "Localizable internal DataTable text.",
+      "extends": [],
+      "props": [
+        {
+          "name": "all",
+          "type": "(label: string) => string",
+          "optional": true,
+          "description": "Label for the \"all\" option in filter dropdowns."
+        },
+        {
+          "name": "filterAria",
+          "type": "(label: string) => string",
+          "optional": true,
+          "description": "aria-label for the filter trigger."
+        },
+        {
+          "name": "resetFilters",
+          "type": "string",
+          "optional": true,
+          "description": "Text of the reset-filters button."
+        },
+        {
+          "name": "searchAria",
+          "type": "string",
+          "optional": true,
+          "description": "aria-label for the search field."
+        },
+        {
+          "name": "selectAll",
+          "type": "string",
+          "optional": true,
+          "description": "aria-label for the header checkbox."
+        },
+        {
+          "name": "selectRow",
+          "type": "string",
+          "optional": true,
+          "description": "aria-label for a row checkbox."
+        },
+        {
+          "name": "showing",
+          "type": "(from: number, to: number, total: number) => string",
+          "optional": true,
+          "description": "Format for the row-range summary in the footer."
+        },
+        {
+          "name": "zeroData",
+          "type": "string",
+          "optional": true,
+          "description": "Text shown when there is no data in the footer."
+        },
+        {
+          "name": "rows",
+          "type": "string",
+          "optional": true,
+          "description": "Label before the page-size dropdown."
+        },
+        {
+          "name": "pageSizeAria",
+          "type": "string",
+          "optional": true,
+          "description": "aria-label for the page-size dropdown."
+        },
+        {
+          "name": "columns",
+          "type": "string",
+          "optional": true,
+          "description": "Label/aria-label for the column visibility menu button."
+        },
+        {
+          "name": "resizeColumn",
+          "type": "(label: string) => string",
+          "optional": true,
+          "description": "aria-label prefix for a column resize handle."
+        },
+        {
+          "name": "expandRow",
+          "type": "string",
+          "optional": true,
+          "description": "aria-label for the expand-row button."
+        },
+        {
+          "name": "collapseRow",
+          "type": "string",
+          "optional": true,
+          "description": "aria-label for the collapse-row button."
+        }
+      ]
+    },
+    "DataTableProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "columns",
+          "type": "DataTableColumn<T>[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "data",
+          "type": "T[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyState",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Custom node for the empty state (replaces `emptyMessage`)."
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show a global search field in the toolbar."
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": "Search placeholder."
+        },
+        {
+          "name": "filters",
+          "type": "DataTableFilter<T>[]",
+          "optional": true,
+          "description": "Per-column (dropdown) filters in the toolbar."
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled search value. When provided (including an empty string), the component does not mutate its internal search state."
+        },
+        {
+          "name": "onSearchChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Called when the search value changes (controlled and uncontrolled modes)."
+        },
+        {
+          "name": "filterValues",
+          "type": "DataTableFilterValues",
+          "optional": true,
+          "description": "Controlled per-column filter values. When provided, the component does not mutate its internal filter state. In controlled pagination mode the parent should reset `page` whenever the filter values change."
+        },
+        {
+          "name": "onFilterChange",
+          "type": "(values: DataTableFilterValues) => void",
+          "optional": true,
+          "description": "Called when the filter values change (controlled and uncontrolled modes)."
+        },
+        {
+          "name": "manualFiltering",
+          "type": "boolean",
+          "optional": true,
+          "description": "Skip local filtering and search; rows are assumed to be filtered by the server."
+        },
+        {
+          "name": "toolbarActions",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Extra action slot on the right side of the toolbar (e.g. an add button)."
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render row-selection checkboxes."
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(rows: T[]) => void",
+          "optional": true,
+          "description": "Callback when the selected rows change."
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "optional": true,
+          "description": "Page size. In controlled page-size mode (`onPageSizeChange` provided), this value is the active page size."
+        },
+        {
+          "name": "defaultPageSize",
+          "type": "number",
+          "optional": true,
+          "description": "Initial page size when page-size selection is uncontrolled."
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "optional": true,
+          "description": "Page-size options selectable in the footer."
+        },
+        {
+          "name": "sort",
+          "type": "DataTableSort | null",
+          "optional": true,
+          "description": "Controlled sort state. When provided (including `null` for unsorted), the component never mutates its internal sort state."
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: DataTableSort | null) => void",
+          "optional": true,
+          "description": "Called with the next sort state when the user activates a sortable header (both controlled and uncontrolled modes)."
+        },
+        {
+          "name": "defaultSort",
+          "type": "DataTableSort",
+          "optional": true,
+          "description": "Initial column sort when sorting is uncontrolled."
+        },
+        {
+          "name": "sorts",
+          "type": "DataTableSort[]",
+          "optional": true,
+          "description": "Controlled multi-sort state (ordered list of sorts). Takes precedence over `sort` when provided."
+        },
+        {
+          "name": "onSortsChange",
+          "type": "(sorts: DataTableSort[]) => void",
+          "optional": true,
+          "description": "Called with the next ordered sort list."
+        },
+        {
+          "name": "defaultSorts",
+          "type": "DataTableSort[]",
+          "optional": true,
+          "description": "Initial multi-sort list when sorting is uncontrolled."
+        },
+        {
+          "name": "multiSort",
+          "type": "boolean",
+          "optional": true,
+          "description": "Enable multi-sort (shift-click adds/toggles a column in the sort list)."
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "optional": true,
+          "description": "Active page (1-based) when pagination is controlled."
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "optional": true,
+          "description": "Called when the user changes page."
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "(pageSize: number) => void",
+          "optional": true,
+          "description": "Called when the user picks a rows-per-page value. When provided, `pageSize` is treated as controlled and the component does not mutate its internal page size."
+        },
+        {
+          "name": "totalRows",
+          "type": "number",
+          "optional": true,
+          "description": "Total rows across all pages. Used to compute the page count in `manualPagination` mode (defaults to the number of supplied rows)."
+        },
+        {
+          "name": "manualSorting",
+          "type": "boolean",
+          "optional": true,
+          "description": "Skip local sorting; rows are assumed to be sorted by the server."
+        },
+        {
+          "name": "manualPagination",
+          "type": "boolean",
+          "optional": true,
+          "description": "Skip local page slicing; rows are assumed to already be the active page from the server. The page count is derived from `totalRows`."
+        },
+        {
+          "name": "onRowClick",
+          "type": "(row: T) => void",
+          "optional": true,
+          "description": "Callback when a row is clicked."
+        },
+        {
+          "name": "rowClassName",
+          "type": "(row: T) => string | undefined",
+          "optional": true,
+          "description": "Extra class name per row."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show a skeleton while data is loading."
+        },
+        {
+          "name": "loadingRows",
+          "type": "number",
+          "optional": true,
+          "description": "Number of skeleton rows while loading (default: pageSize or 3)."
+        },
+        {
+          "name": "maxHeight",
+          "type": "string | number",
+          "optional": true,
+          "description": "Limit the table height (vertical scroll inside the panel)."
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keep the header visible while the table scrolls. Requires `maxHeight` to create the internal scroll container; without it the header does not stick."
+        },
+        {
+          "name": "caption",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Accessible caption (rendered visually hidden)."
+        },
+        {
+          "name": "\"aria-label\"",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the table when no `caption` is provided."
+        },
+        {
+          "name": "columnVisibility",
+          "type": "DataTableColumnVisibility",
+          "optional": true,
+          "description": "Controlled column visibility map (`false` hides a column)."
+        },
+        {
+          "name": "defaultColumnVisibility",
+          "type": "DataTableColumnVisibility",
+          "optional": true,
+          "description": "Initial column visibility when uncontrolled."
+        },
+        {
+          "name": "onColumnVisibilityChange",
+          "type": "(visibility: DataTableColumnVisibility) => void",
+          "optional": true,
+          "description": "Called when column visibility changes."
+        },
+        {
+          "name": "columnVisibilityMenu",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show a column visibility menu in the toolbar."
+        },
+        {
+          "name": "columnOrder",
+          "type": "string[]",
+          "optional": true,
+          "description": "Controlled column order (column keys)."
+        },
+        {
+          "name": "defaultColumnOrder",
+          "type": "string[]",
+          "optional": true,
+          "description": "Initial column order when uncontrolled."
+        },
+        {
+          "name": "onColumnOrderChange",
+          "type": "(order: string[]) => void",
+          "optional": true,
+          "description": "Called when the column order changes."
+        },
+        {
+          "name": "reorderableColumns",
+          "type": "boolean",
+          "optional": true,
+          "description": "Enable column reordering (drag header or Alt+ArrowLeft/ArrowRight while the header button is focused)."
+        },
+        {
+          "name": "resizableColumns",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show resize handles on column headers (pointer drag or ArrowLeft/Right)."
+        },
+        {
+          "name": "columnWidths",
+          "type": "DataTableColumnWidths",
+          "optional": true,
+          "description": "Controlled column widths in pixels."
+        },
+        {
+          "name": "defaultColumnWidths",
+          "type": "DataTableColumnWidths",
+          "optional": true,
+          "description": "Initial column widths in pixels when uncontrolled."
+        },
+        {
+          "name": "onColumnWidthsChange",
+          "type": "(widths: DataTableColumnWidths) => void",
+          "optional": true,
+          "description": "Called when a column is resized."
+        },
+        {
+          "name": "renderExpandedRow",
+          "type": "(row: T) => React.ReactNode",
+          "optional": true,
+          "description": "Render an expandable detail row below each row."
+        },
+        {
+          "name": "expandedRowKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": "Controlled expanded row keys."
+        },
+        {
+          "name": "defaultExpandedRowKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": "Initial expanded row keys when uncontrolled."
+        },
+        {
+          "name": "onExpandedRowChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": "Called when the expanded rows change."
+        },
+        {
+          "name": "virtualized",
+          "type": "boolean",
+          "optional": true,
+          "description": "Enable simple windowing for large row sets. Requires `maxHeight` to create the scroll container; works on the currently paginated/supplied rows."
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "optional": true,
+          "description": "Estimated row height in px for virtualization. Default 44."
+        },
+        {
+          "name": "overscan",
+          "type": "number",
+          "optional": true,
+          "description": "Extra rows rendered above/below the viewport when virtualized. Default 5."
+        },
+        {
+          "name": "labels",
+          "type": "DataTableLabels",
+          "optional": true,
+          "description": "Localizable internal text (defaults are in English)."
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T, index: number) => string",
+          "optional": true,
+          "description": "Unique row key for selection (defaults to the row index)."
+        }
+      ]
+    },
+    "CheckboxProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"onChange\" | \"type\">"
+      ],
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial value when uncontrolled."
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "optional": true,
+          "description": "Half-checked state (for \"select all\")."
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "description": "Callback when the state changes."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Form field name. When provided, a hidden input submits the value while checked (using `value`, default `\"on\"`)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Submitted value when checked. Default `\"on\"`."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "description": "Marks the checkbox as required for form validation."
+        }
+      ]
+    },
+    "ChartPoint": {
+      "description": "A single data point: label + value.",
+      "extends": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "ChartSeries": {
+      "description": "One series for LineChart.",
+      "extends": [],
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "data",
+          "type": "ChartPoint[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "AreaChartProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "data",
+          "type": "ChartPoint[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showDots",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name / description for the chart."
+        },
+        {
+          "name": "maxAxisLabels",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of X-axis labels before thinning. Default 8."
+        }
+      ]
+    },
+    "LineChartProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "series",
+          "type": "ChartSeries[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showDots",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name / description for the chart."
+        },
+        {
+          "name": "maxAxisLabels",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of X-axis labels before thinning. Default 8."
+        }
+      ]
+    },
+    "BarChartProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "data",
+          "type": "ChartPoint[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showValues",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name / description for the chart."
+        },
+        {
+          "name": "maxAxisLabels",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of X-axis labels before thinning. Default 8."
+        }
+      ]
+    },
+    "HorizontalBarChartProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "data",
+          "type": "ChartPoint[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name / description for the chart."
+        }
+      ]
+    },
+    "StackSegment": {
+      "description": "One segment in a stacked bar.",
+      "extends": [],
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "StackDatum": {
+      "description": "One bar (label + collection of segments).",
+      "extends": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "segments",
+          "type": "StackSegment[]",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "StackedBarChartProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "data",
+          "type": "StackDatum[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name / description for the chart."
+        },
+        {
+          "name": "maxAxisLabels",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of X-axis labels before thinning. Default 8."
+        }
+      ]
+    },
+    "DonutChartProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "data",
+          "type": "ChartPoint[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Size of each side (px)."
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "optional": true,
+          "description": "Ring thickness (px)."
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "centerLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Center label (below the total value)."
+        },
+        {
+          "name": "hideLegend",
+          "type": "boolean",
+          "optional": true,
+          "description": "Hide the legend."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name / description for the chart."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "BCP-47 locale used to format the total. Default `en-US`."
+        }
+      ]
+    },
+    "SparklineProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "data",
+          "type": "ChartPoint[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name / description for the chart."
+        }
+      ]
+    },
+    "SekarCalendarMessages": {
+      "description": "Calendar data used by date/time components.",
+      "extends": [],
+      "props": [
+        {
+          "name": "months",
+          "type": "readonly string[]",
+          "optional": false,
+          "description": "Full month names, January..December."
+        },
+        {
+          "name": "weekdaysShort",
+          "type": "readonly string[]",
+          "optional": false,
+          "description": "Short weekday names, Sunday..Saturday (0..6)."
+        },
+        {
+          "name": "weekdaysLong",
+          "type": "readonly string[]",
+          "optional": false,
+          "description": "Long weekday names, Sunday..Saturday (0..6)."
+        },
+        {
+          "name": "firstDayOfWeek",
+          "type": "number",
+          "optional": false,
+          "description": "First day of the week (0 = Sunday, 1 = Monday, …)."
+        },
+        {
+          "name": "timeFormat",
+          "type": "\"12h\" | \"24h\"",
+          "optional": false,
+          "description": "Preferred clock format."
+        }
+      ]
+    },
+    "SekarDataTableMessages": {
+      "description": "DataTable localized strings (placeholders: `{label}` etc. are functions).",
+      "extends": [],
+      "props": [
+        {
+          "name": "noData",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "resetFilters",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "selectAll",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "selectRow",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "showing",
+          "type": "(from: number, to: number, total: number) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "zeroData",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "rows",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pageSizeAria",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "searchAria",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "all",
+          "type": "(label: string) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "filterAria",
+          "type": "(label: string) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "resizeColumn",
+          "type": "(label: string) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "expandRow",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "collapseRow",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "SekarRichTextMessages": {
+      "description": "RichTextEditor localized toolbar/panel strings.",
+      "extends": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "toolbar",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "bold",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "italic",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "underline",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "strikethrough",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "heading2",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "heading3",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "bulletList",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "numberedList",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "quote",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "codeBlock",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "insertLink",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "clearFormatting",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "undo",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "redo",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "linkUrl",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "apply",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "cancel",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "invalidUrl",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "SekarFileUploadMessages": {
+      "description": "FileUpload localized strings (placeholders: `{name}`, `{max}`, `{maxFiles}`).",
+      "extends": [],
+      "props": [
+        {
+          "name": "dropzone",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "button",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "remove",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tooLarge",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "invalidType",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "maxFiles",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "fileBadge",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "SekarChartMessages": {
+      "description": "Chart default labels.",
+      "extends": [],
+      "props": [
+        {
+          "name": "area",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "line",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "bar",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "horizontalBar",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "stackedBar",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "donut",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "sparkline",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "total",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "SekarMessages": {
+      "description": "Full message catalog for one locale.",
+      "extends": [],
+      "props": [
+        {
+          "name": "common",
+          "type": "{ close: string; loading: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "breadcrumb",
+          "type": "{ label: string; more: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "avatar",
+          "type": "{ more: (count: number) => string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "commandPalette",
+          "type": "{ label: string; placeholder: string; empty: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "treeView",
+          "type": "{ label: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "resizable",
+          "type": "{ handle: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "calendar",
+          "type": "SekarCalendarMessages",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "combobox",
+          "type": "{ placeholder: string; empty: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "dateInput",
+          "type": "{ placeholder: string; dialog: string; previousMonth: string; nextMonth: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "timeInput",
+          "type": "{ placeholder: string; dialog: string; hour: string; minute: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pagination",
+          "type": "{ navigation: string; previous: string; next: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "toast",
+          "type": "{ notifications: string; dismiss: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "dataTable",
+          "type": "SekarDataTableMessages",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "richTextEditor",
+          "type": "SekarRichTextMessages",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "fileUpload",
+          "type": "SekarFileUploadMessages",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "chart",
+          "type": "SekarChartMessages",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "carousel",
+          "type": "{ previous: string; next: string; goTo: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tabs",
+          "type": "{ label: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "metricCard",
+          "type": "{ up: string; down: string; }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "codeBlock",
+          "type": "{ copy: string; copied: string; copyAria: string; }",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "SekarDateHelpers": {
+      "description": "Date formatting helpers bound to a locale.",
+      "extends": [],
+      "props": [
+        {
+          "name": "formatDate",
+          "type": "(value: Date | string | number, options?: Intl.DateTimeFormatOptions) => string",
+          "optional": false,
+          "description": "Format a date (default short numeric `dd/mm/yyyy` style)."
+        },
+        {
+          "name": "formatDateTime",
+          "type": "(value: Date | string | number, options?: Intl.DateTimeFormatOptions) => string",
+          "optional": false,
+          "description": "Format date + time (default medium date + short time)."
+        },
+        {
+          "name": "formatTime",
+          "type": "(value: Date | string | number, options?: Intl.DateTimeFormatOptions) => string",
+          "optional": false,
+          "description": "Format time (default 2-digit hour/minute per locale clock)."
+        },
+        {
+          "name": "formatRelativeTime",
+          "type": "(value: number, unit: Intl.RelativeTimeFormatUnit, options?: Intl.RelativeTimeFormatOptions) => string",
+          "optional": false,
+          "description": "Format a relative time value, e.g. `formatRelativeTime(-2, \"day\")`."
+        },
+        {
+          "name": "firstDayOfWeek",
+          "type": "number",
+          "optional": false,
+          "description": "First day of the week (0 = Sunday, 1 = Monday, …)."
+        },
+        {
+          "name": "months",
+          "type": "readonly string[]",
+          "optional": false,
+          "description": "Full month names, January..December."
+        },
+        {
+          "name": "weekdaysShort",
+          "type": "readonly string[]",
+          "optional": false,
+          "description": "Short weekday names, Sunday..Saturday."
+        },
+        {
+          "name": "weekdaysLong",
+          "type": "readonly string[]",
+          "optional": false,
+          "description": "Long weekday names, Sunday..Saturday."
+        },
+        {
+          "name": "timeFormat",
+          "type": "\"12h\" | \"24h\"",
+          "optional": false,
+          "description": "Preferred clock format."
+        }
+      ]
+    },
+    "SekarNumberHelpers": {
+      "description": "Number formatting helpers bound to a locale.",
+      "extends": [],
+      "props": [
+        {
+          "name": "formatNumber",
+          "type": "(value: number, options?: Intl.NumberFormatOptions) => string",
+          "optional": false,
+          "description": "Format a number with locale separators."
+        },
+        {
+          "name": "formatCurrency",
+          "type": "(value: number, currency: string, options?: Intl.NumberFormatOptions) => string",
+          "optional": false,
+          "description": "Format a currency amount."
+        },
+        {
+          "name": "formatPercent",
+          "type": "(value: number, options?: Intl.NumberFormatOptions) => string",
+          "optional": false,
+          "description": "Format a fraction as a percentage (`0.25` → `25%`)."
+        },
+        {
+          "name": "formatCompact",
+          "type": "(value: number, options?: Intl.NumberFormatOptions) => string",
+          "optional": false,
+          "description": "Format a number in compact notation (`1200` → `1.2K`)."
+        }
+      ]
+    },
+    "SekarLocaleContextValue": {
+      "description": "Resolved locale context value.",
+      "extends": [],
+      "props": [
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": false,
+          "description": "BCP-47 locale tag (e.g. `en-US`, `id-ID`)."
+        },
+        {
+          "name": "dir",
+          "type": "SekarDirection",
+          "optional": false,
+          "description": "Text direction."
+        },
+        {
+          "name": "messages",
+          "type": "SekarMessages",
+          "optional": false,
+          "description": "Resolved message catalog."
+        },
+        {
+          "name": "date",
+          "type": "SekarDateHelpers",
+          "optional": false,
+          "description": "Date/time formatting helpers."
+        },
+        {
+          "name": "number",
+          "type": "SekarNumberHelpers",
+          "optional": false,
+          "description": "Number/currency formatting helpers."
+        }
+      ]
+    },
+    "SekarLocaleProviderProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "locale",
+          "type": "SekarLocale",
+          "optional": true,
+          "description": "Locale tag (e.g. `\"en-US\"`, `\"id-ID\"`). Default `\"en-US\"`."
+        },
+        {
+          "name": "messages",
+          "type": "DeepPartial<SekarMessages>",
+          "optional": true,
+          "description": "Partial message overrides merged onto the locale catalog."
+        },
+        {
+          "name": "dir",
+          "type": "SekarDirection",
+          "optional": true,
+          "description": "Text direction; defaults based on the language (RTL for ar/he/fa/ur/…)."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "GridProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "cols",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Base column count (1–12). Defaults to 1."
+        },
+        {
+          "name": "sm",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Column count at the `sm` breakpoint and up."
+        },
+        {
+          "name": "md",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Column count at the `md` breakpoint and up."
+        },
+        {
+          "name": "lg",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Column count at the `lg` breakpoint and up."
+        },
+        {
+          "name": "xl",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Column count at the `xl` breakpoint and up."
+        },
+        {
+          "name": "gap",
+          "type": "GridGap",
+          "optional": true,
+          "description": "Gap between cells. Defaults to `md` (12px)."
+        }
+      ]
+    },
+    "GridItemProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "span",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Number of columns this item spans (1–12). Defaults to 1."
+        },
+        {
+          "name": "sm",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Span at the `sm` breakpoint and up."
+        },
+        {
+          "name": "md",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Span at the `md` breakpoint and up."
+        },
+        {
+          "name": "lg",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Span at the `lg` breakpoint and up."
+        },
+        {
+          "name": "xl",
+          "type": "GridCols",
+          "optional": true,
+          "description": "Span at the `xl` breakpoint and up."
+        }
+      ]
+    },
+    "MetricCardProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Metric label (e.g. \"Total Revenue\")."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": "Main value, already formatted (e.g. \"$125,400,000\")."
+        },
+        {
+          "name": "trend",
+          "type": "string",
+          "optional": true,
+          "description": "Change text (e.g. \"12.5%\")."
+        },
+        {
+          "name": "trendDirection",
+          "type": "\"up\" | \"down\"",
+          "optional": true,
+          "description": "Trend direction; determines the pill color."
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Icon in the top-left corner."
+        },
+        {
+          "name": "sparkline",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Small sparkline/chart slot in the bottom-right corner."
+        }
+      ]
+    },
+    "ContentStateProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">"
+      ],
+      "props": [
+        {
+          "name": "state",
+          "type": "ContentStateKind",
+          "optional": false,
+          "description": "Kind of state to display."
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": "Main title (text or rich node)."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Additional description (text or rich node)."
+        },
+        {
+          "name": "action",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Action slot (e.g. a retry button)."
+        }
+      ]
+    },
+    "ProgressProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": "Current value."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum value. Defaults to 100."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the percentage label on the right."
+        }
+      ]
+    },
+    "PaginationLabels": {
+      "description": "Localizable labels for `Pagination`.",
+      "extends": [],
+      "props": [
+        {
+          "name": "navigation",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the navigation landmark. Default: `\"Pagination\"`."
+        },
+        {
+          "name": "previous",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label of the previous button. Default: `\"Previous page\"`."
+        },
+        {
+          "name": "next",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label of the next button. Default: `\"Next page\"`."
+        }
+      ]
+    },
+    "PaginationProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLElement>"
+      ],
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "optional": false,
+          "description": "Active page (1-based)."
+        },
+        {
+          "name": "totalPages",
+          "type": "number",
+          "optional": false,
+          "description": "Total number of pages."
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "optional": false,
+          "description": "Callback when the page changes."
+        },
+        {
+          "name": "siblings",
+          "type": "number",
+          "optional": true,
+          "description": "Number of page buttons around the active page."
+        },
+        {
+          "name": "labels",
+          "type": "PaginationLabels",
+          "optional": true,
+          "description": "Localizable labels."
+        }
+      ]
+    },
+    "NavigationItemProps": {
+      "description": "",
+      "extends": [
+        "React.ButtonHTMLAttributes<HTMLButtonElement>"
+      ],
+      "props": [
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Icon on the left."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Menu label."
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": true,
+          "description": "Active state (the page is currently open)."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render the single child element (e.g. a router link) instead of a button. The child receives the item's className, data attributes, and aria-current."
+        }
+      ]
+    },
+    "RichTextEditorProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Content HTML (controlled mode)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "Initial HTML when uncontrolled."
+        },
+        {
+          "name": "onChange",
+          "type": "(html: string) => void",
+          "optional": true,
+          "description": "Callback fired when content changes (receives HTML)."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Placeholder text when content is empty."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable the editor & toolbar."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": "Read-only mode (toolbar hidden)."
+        },
+        {
+          "name": "minHeight",
+          "type": "number | string",
+          "optional": true,
+          "description": "Minimum content area height (px or CSS length). Default 180."
+        },
+        {
+          "name": "sanitize",
+          "type": "boolean",
+          "optional": true,
+          "description": "Sanitize externally supplied HTML (`value` / `defaultValue`) and dropped content before it enters the editor. Defaults to `true`. Set to `false` only when you fully trust the HTML source."
+        }
+      ]
+    },
+    "FileUploadMessages": {
+      "description": "Localizable messages for `FileUpload` (placeholders: `{name}`, `{max}`, `{maxFiles}`).",
+      "extends": [],
+      "props": [
+        {
+          "name": "dropzone",
+          "type": "string",
+          "optional": true,
+          "description": "Dropzone heading text. Default: \"Drag & drop files here or\"."
+        },
+        {
+          "name": "button",
+          "type": "string",
+          "optional": true,
+          "description": "Button label on the dropzone. Default: \"Choose file\"."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "description": "Helper text under the heading. Default: \"Click or drag files to upload\"."
+        },
+        {
+          "name": "remove",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the remove-file button."
+        },
+        {
+          "name": "tooLarge",
+          "type": "string",
+          "optional": true,
+          "description": "Message when a file is too large."
+        },
+        {
+          "name": "invalidType",
+          "type": "string",
+          "optional": true,
+          "description": "Message when a file type does not match `accept`."
+        },
+        {
+          "name": "maxFiles",
+          "type": "string",
+          "optional": true,
+          "description": "Message when the file count limit is exceeded."
+        },
+        {
+          "name": "fileBadge",
+          "type": "string",
+          "optional": true,
+          "description": "Badge text shown when a file has no extension. Default: \"FILE\"."
+        }
+      ]
+    },
+    "FileUploadProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "File[]",
+          "optional": true,
+          "description": "Controlled file list."
+        },
+        {
+          "name": "defaultValue",
+          "type": "File[]",
+          "optional": true,
+          "description": "Initial file list when uncontrolled."
+        },
+        {
+          "name": "onChange",
+          "type": "(files: File[]) => void",
+          "optional": true,
+          "description": "Callback fired when the file list changes."
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "optional": true,
+          "description": "File type filter (same format as the `accept` attribute, e.g. `image/*,.pdf`)."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "description": "Allow more than one file. Default `false`."
+        },
+        {
+          "name": "maxSizeMb",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum size per file in MB."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of files."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable the dropzone & input."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Main dropzone heading (overrides the `dropzone` message)."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "description": "Helper text (overrides the `hint` message)."
+        },
+        {
+          "name": "buttonLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Choose-file button label (overrides the `button` message)."
+        },
+        {
+          "name": "messages",
+          "type": "FileUploadMessages",
+          "optional": true,
+          "description": "Localized/bilingual strings for internal messages."
+        },
+        {
+          "name": "showFileList",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the selected file list. Default `true`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "`name` attribute for the file input (useful for native form submission)."
+        },
+        {
+          "name": "onValidationError",
+          "type": "(errors: string[]) => void",
+          "optional": true,
+          "description": "Called with the validation error messages whenever they change."
+        }
+      ]
+    },
+    "AvatarProps": {
+      "description": "",
+      "extends": [
+        "Omit<React.HTMLAttributes<HTMLSpanElement>, \"children\">"
+      ],
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "Image URL. Falls back to initials when missing or failing to load."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "optional": true,
+          "description": "Alternative text for the image (also used for initials when `name` is absent)."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Display name used to derive fallback initials."
+        },
+        {
+          "name": "fallback",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Custom fallback content instead of initials."
+        },
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "optional": true,
+          "description": "Size preset. Inherits from `AvatarGroup` when omitted."
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"square\"",
+          "optional": true,
+          "description": "Shape of the avatar frame. Default `\"circle\"`."
+        },
+        {
+          "name": "status",
+          "type": "AvatarStatus",
+          "optional": true,
+          "description": "Optional presence indicator."
+        },
+        {
+          "name": "onImageError",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when the image fails to load."
+        }
+      ]
+    },
+    "AvatarGroupProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of visible avatars before collapsing into `+N`. Default `4`."
+        },
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "optional": true,
+          "description": "Size applied to every avatar in the group. Default `\"md\"`."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "BreadcrumbLinkProps": {
+      "description": "",
+      "extends": [
+        "React.AnchorHTMLAttributes<HTMLAnchorElement>"
+      ],
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render the single child element (e.g. a router link) instead of an `<a>`. The child receives the link's className and data attributes."
+        }
+      ]
+    },
+    "SliderProps": {
+      "description": "",
+      "extends": [
+        "React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>"
+      ],
+      "props": []
+    },
+    "ScrollAreaProps": {
+      "description": "",
+      "extends": [
+        "React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\" | \"both\"",
+          "optional": true,
+          "description": "Which scrollbars are rendered. Default `\"vertical\"`."
+        },
+        {
+          "name": "viewportClassName",
+          "type": "string",
+          "optional": true,
+          "description": "Extra classes for the inner viewport."
+        },
+        {
+          "name": "viewportProps",
+          "type": "React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Viewport>",
+          "optional": true,
+          "description": "Props forwarded to the inner viewport."
+        }
+      ]
+    },
+    "CalendarRange": {
+      "description": "A selected date range (ISO `yyyy-mm-dd`).",
+      "extends": [],
+      "props": [
+        {
+          "name": "start",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "CalendarProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Selected ISO date (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "Initial selected ISO date (uncontrolled)."
+        },
+        {
+          "name": "onChange",
+          "type": "(iso: string) => void",
+          "optional": true,
+          "description": "Called with the ISO date when a day is selected."
+        },
+        {
+          "name": "month",
+          "type": "string",
+          "optional": true,
+          "description": "Visible month as an ISO date (controlled; any day of the month)."
+        },
+        {
+          "name": "defaultMonth",
+          "type": "string",
+          "optional": true,
+          "description": "Initial visible month (uncontrolled)."
+        },
+        {
+          "name": "onMonthChange",
+          "type": "(monthISO: string) => void",
+          "optional": true,
+          "description": "Called with the first day of the visible month (`yyyy-mm-01`)."
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "optional": true,
+          "description": "Earliest selectable ISO date."
+        },
+        {
+          "name": "max",
+          "type": "string",
+          "optional": true,
+          "description": "Latest selectable ISO date."
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "(iso: string) => boolean",
+          "optional": true,
+          "description": "Predicate for disabling individual days."
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "number",
+          "optional": true,
+          "description": "First day of the week (0 = Sunday … 6 = Saturday). Defaults to locale."
+        },
+        {
+          "name": "showOutsideDays",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show days from adjacent months. Default `true`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable the whole calendar."
+        },
+        {
+          "name": "range",
+          "type": "CalendarRange",
+          "optional": true,
+          "description": "Visual range highlight (used by DateRangePicker)."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the calendar grid."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "DateRangePickerProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "value",
+          "type": "DateRange",
+          "optional": true,
+          "description": "Selected range (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "DateRange",
+          "optional": true,
+          "description": "Initial range (uncontrolled)."
+        },
+        {
+          "name": "onChange",
+          "type": "(range: DateRange) => void",
+          "optional": true,
+          "description": "Called when the range changes."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Placeholder when no date is selected."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable the control."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Form field name; emits `${name}-start` and `${name}-end` hidden inputs."
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "optional": true,
+          "description": "Earliest selectable ISO date."
+        },
+        {
+          "name": "max",
+          "type": "string",
+          "optional": true,
+          "description": "Latest selectable ISO date."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the trigger. When omitted the trigger's visible value (or placeholder) becomes its accessible name."
+        },
+        {
+          "name": "dialogLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the popover dialog."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "CommandPaletteItem": {
+      "description": "One selectable command in the palette.",
+      "extends": [],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": "Unique identifier."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Primary label shown and matched by default filtering."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "Optional secondary text."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "optional": true,
+          "description": "Optional group heading."
+        },
+        {
+          "name": "keywords",
+          "type": "string[]",
+          "optional": true,
+          "description": "Extra words used for matching."
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Leading icon."
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "optional": true,
+          "description": "Shortcut hint shown on the right (e.g. `⌘K`)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable selection."
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "optional": true,
+          "description": "Per-item selection handler."
+        }
+      ]
+    },
+    "CommandPaletteProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": "Called when the open state changes."
+        },
+        {
+          "name": "items",
+          "type": "CommandPaletteItem[]",
+          "optional": false,
+          "description": "Available commands."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Search input placeholder."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "optional": true,
+          "description": "Shown when no commands match."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the dialog and input."
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: CommandPaletteItem) => void",
+          "optional": true,
+          "description": "Called for every selection (in addition to the item's own `onSelect`)."
+        },
+        {
+          "name": "filter",
+          "type": "(item: CommandPaletteItem, query: string) => boolean",
+          "optional": true,
+          "description": "Custom filter predicate; defaults to case-insensitive label/keyword matching."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "ResizablePanelGroupProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "ResizableOrientation",
+          "optional": true,
+          "description": "Layout direction of the panels. Default `\"horizontal\"`."
+        },
+        {
+          "name": "onLayout",
+          "type": "(sizes: number[]) => void",
+          "optional": true,
+          "description": "Called with the new percentage sizes whenever they change."
+        }
+      ]
+    },
+    "ResizablePanelProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "defaultSize",
+          "type": "number",
+          "optional": true,
+          "description": "Initial size in percent (or relative weight when sizes do not sum to 100)."
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "optional": true,
+          "description": "Minimum size in percent. Default `0`."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum size in percent. Default `100`."
+        }
+      ]
+    },
+    "ResizableHandleProps": {
+      "description": "",
+      "extends": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "Keyboard resize step in percent. Default `5`."
+        },
+        {
+          "name": "withHandle",
+          "type": "boolean",
+          "optional": true,
+          "description": "Render a visible grip indicator. Default `false`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable dragging and keyboard resizing."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the separator."
+        }
+      ]
+    },
+    "TreeViewItem": {
+      "description": "A node in a `TreeView`.",
+      "extends": [],
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": "Unique identifier."
+        },
+        {
+          "name": "label",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": "Visible label."
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Optional leading icon."
+        },
+        {
+          "name": "children",
+          "type": "TreeViewItem[]",
+          "optional": true,
+          "description": "Child nodes."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disable selection/expansion."
+        }
+      ]
+    },
+    "TreeViewProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "TreeViewItem[]",
+          "optional": false,
+          "description": "Root items."
+        },
+        {
+          "name": "expandedIds",
+          "type": "string[]",
+          "optional": true,
+          "description": "Expanded node ids (controlled)."
+        },
+        {
+          "name": "defaultExpandedIds",
+          "type": "string[]",
+          "optional": true,
+          "description": "Initially expanded node ids (uncontrolled)."
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expandedIds: string[]) => void",
+          "optional": true,
+          "description": "Called whenever the expanded set changes."
+        },
+        {
+          "name": "selectedId",
+          "type": "string",
+          "optional": true,
+          "description": "Selected node id (controlled)."
+        },
+        {
+          "name": "defaultSelectedId",
+          "type": "string",
+          "optional": true,
+          "description": "Initially selected node id (uncontrolled)."
+        },
+        {
+          "name": "onSelect",
+          "type": "(id: string, item: TreeViewItem) => void",
+          "optional": true,
+          "description": "Called when a node is selected."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the tree."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "IconProps": {
+      "description": "Standard Sekar icon props — compatible with `<svg>`.",
+      "extends": [
+        "Omit<React.SVGProps<SVGSVGElement>, \"children\">"
+      ],
+      "props": []
+    },
+    "Rgb": {
+      "description": "RGB color with 0–255 channels.",
+      "extends": [],
+      "props": [
+        {
+          "name": "r",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "g",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "DerivedAccentTokens": {
+      "description": "Derived accent tokens computed from the primary color.",
+      "extends": [],
+      "props": [
+        {
+          "name": "accentStrong",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "accentAlt",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "accentSoft",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "accentHover",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "accentText",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "ring",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "switchOnBg",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    },
+    "DeriveAccentOptions": {
+      "description": "Context options for accent token derivation.",
+      "extends": [],
+      "props": [
+        {
+          "name": "background",
+          "type": "string",
+          "optional": true,
+          "description": "Page background; used to build `accentSoft`. Default from the light/dark palette."
+        },
+        {
+          "name": "ink",
+          "type": "string",
+          "optional": true,
+          "description": "Dark text color for contrast. Default from the light/dark palette."
+        },
+        {
+          "name": "mode",
+          "type": "\"light\" | \"dark\"",
+          "optional": true,
+          "description": "Theme mode used when selecting default background/ink. Default `light`."
+        }
+      ]
+    },
+    "SekarTheme": {
+      "description": "Theme tokens that users can override. Every value is mapped to `--k-*` CSS variables on `:root` (or a local scope), so Sekar components follow automatically without changing any class names. When `accent` is provided, the derived tokens (`accentStrong`, `accentAlt`, `accentSoft`, `accentHover`, `accentText`, `ring`, `switchOnBg`) are computed automatically unless explicitly overridden. Dark mode uses the dark semantic palette for contrast/background derivation.",
+      "extends": [],
+      "props": [
+        {
+          "name": "fontDisplay",
+          "type": "string",
+          "optional": true,
+          "description": "Font for headings/display (default: Fredoka)."
+        },
+        {
+          "name": "fontBody",
+          "type": "string",
+          "optional": true,
+          "description": "Font for body/UI (default: Plus Jakarta Sans Variable)."
+        },
+        {
+          "name": "fontMono",
+          "type": "string",
+          "optional": true,
+          "description": "Monospace font."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Main accent color (primary)."
+        },
+        {
+          "name": "accentStrong",
+          "type": "string",
+          "optional": true,
+          "description": "Lighter accent color (hover/highlight)."
+        },
+        {
+          "name": "accentAlt",
+          "type": "string",
+          "optional": true,
+          "description": "Accent color used as text on soft backgrounds."
+        },
+        {
+          "name": "accentSoft",
+          "type": "string",
+          "optional": true,
+          "description": "Soft background for the accent."
+        },
+        {
+          "name": "accentText",
+          "type": "string",
+          "optional": true,
+          "description": "Text color on a solid accent."
+        },
+        {
+          "name": "accentHover",
+          "type": "string",
+          "optional": true,
+          "description": "Accent color on hover (derived from `accent` by default)."
+        },
+        {
+          "name": "ring",
+          "type": "string",
+          "optional": true,
+          "description": "Focus ring color (default `accent`)."
+        },
+        {
+          "name": "switchOnBg",
+          "type": "string",
+          "optional": true,
+          "description": "Switch background when on (default `accent`)."
+        },
+        {
+          "name": "switchOffBg",
+          "type": "string",
+          "optional": true,
+          "description": "Switch background when off."
+        },
+        {
+          "name": "switchThumb",
+          "type": "string",
+          "optional": true,
+          "description": "Switch thumb color."
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "optional": true,
+          "description": "Page background."
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "optional": true,
+          "description": "Primary panel/card color."
+        },
+        {
+          "name": "surfaceAlt",
+          "type": "string",
+          "optional": true,
+          "description": "Secondary panel color."
+        },
+        {
+          "name": "surfaceInset",
+          "type": "string",
+          "optional": true,
+          "description": "Inset area color."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "optional": true,
+          "description": "Primary text color."
+        },
+        {
+          "name": "textMuted",
+          "type": "string",
+          "optional": true,
+          "description": "Muted text color."
+        },
+        {
+          "name": "border",
+          "type": "string",
+          "optional": true,
+          "description": "Border color."
+        },
+        {
+          "name": "borderStrong",
+          "type": "string",
+          "optional": true,
+          "description": "Strong/ink border color."
+        },
+        {
+          "name": "borderSubtle",
+          "type": "string",
+          "optional": true,
+          "description": "Subtle border color."
+        },
+        {
+          "name": "shadow",
+          "type": "string",
+          "optional": true,
+          "description": "Pop shadow color."
+        },
+        {
+          "name": "stateHover",
+          "type": "string",
+          "optional": true,
+          "description": "Interactive hover surface."
+        },
+        {
+          "name": "stateActive",
+          "type": "string",
+          "optional": true,
+          "description": "Interactive active/pressed surface."
+        },
+        {
+          "name": "stateSelected",
+          "type": "string",
+          "optional": true,
+          "description": "Selected item surface."
+        },
+        {
+          "name": "overlayBackdrop",
+          "type": "string",
+          "optional": true,
+          "description": "Modal overlay backdrop color."
+        },
+        {
+          "name": "lav",
+          "type": "string",
+          "optional": true,
+          "description": "Decorative lavender accent."
+        },
+        {
+          "name": "pink",
+          "type": "string",
+          "optional": true,
+          "description": "Decorative pink accent."
+        },
+        {
+          "name": "gold",
+          "type": "string",
+          "optional": true,
+          "description": "Decorative gold accent."
+        },
+        {
+          "name": "success",
+          "type": "string",
+          "optional": true,
+          "description": "Success tone."
+        },
+        {
+          "name": "successSoft",
+          "type": "string",
+          "optional": true,
+          "description": "Success soft background."
+        },
+        {
+          "name": "successText",
+          "type": "string",
+          "optional": true,
+          "description": "Success text on soft background."
+        },
+        {
+          "name": "warning",
+          "type": "string",
+          "optional": true,
+          "description": "Warning tone."
+        },
+        {
+          "name": "warningSoft",
+          "type": "string",
+          "optional": true,
+          "description": "Warning soft background."
+        },
+        {
+          "name": "warningText",
+          "type": "string",
+          "optional": true,
+          "description": "Warning text on soft background."
+        },
+        {
+          "name": "danger",
+          "type": "string",
+          "optional": true,
+          "description": "Danger tone."
+        },
+        {
+          "name": "dangerSoft",
+          "type": "string",
+          "optional": true,
+          "description": "Danger soft background."
+        },
+        {
+          "name": "dangerText",
+          "type": "string",
+          "optional": true,
+          "description": "Danger text on soft background."
+        },
+        {
+          "name": "info",
+          "type": "string",
+          "optional": true,
+          "description": "Info tone."
+        },
+        {
+          "name": "infoSoft",
+          "type": "string",
+          "optional": true,
+          "description": "Info soft background."
+        },
+        {
+          "name": "infoText",
+          "type": "string",
+          "optional": true,
+          "description": "Info text on soft background."
+        },
+        {
+          "name": "radius",
+          "type": "number | string",
+          "optional": true,
+          "description": "Global radius (number in px or CSS length)."
+        }
+      ]
+    },
+    "ThemeCssOptions": {
+      "description": "Options for theme-to-CSS conversion.",
+      "extends": [],
+      "props": [
+        {
+          "name": "mode",
+          "type": "SekarThemeMode",
+          "optional": true,
+          "description": "Mode used for default background/ink when deriving accent tokens."
+        }
+      ]
+    },
+    "ThemeInitScriptOptions": {
+      "description": "Build an inline script that restores the persisted theme mode before paint. Put the result in a `<script>` tag in the document head (before the body renders) to avoid theme flashes when using `mode=\"system\"`/dark persistence. The script reads `localStorage[storageKey]` and sets the theme attribute on `<html>` when the stored value is `light`, `dark`, or `system`.",
+      "extends": [],
+      "props": [
+        {
+          "name": "storageKey",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultMode",
+          "type": "SekarThemeMode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "attribute",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ]
+    },
+    "SekarProviderProps": {
+      "description": "",
+      "extends": [],
+      "props": [
+        {
+          "name": "theme",
+          "type": "SekarTheme",
+          "optional": true,
+          "description": "Theme overrides (accent, surfaces, fonts, radius, semantic colors)."
+        },
+        {
+          "name": "mode",
+          "type": "SekarThemeMode",
+          "optional": true,
+          "description": "Color mode. `system` follows `prefers-color-scheme`. When omitted the provider leaves the document mode untouched (the default Sekar light palette applies)."
+        },
+        {
+          "name": "scope",
+          "type": "\"document\" | \"local\"",
+          "optional": true,
+          "description": "`document` (default) applies CSS variables on `document.documentElement`. `local` renders an inline-scoped wrapper with `display: contents`, useful for nested themes or islands — and SSR-rendered with no flash."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": ""
+        }
+      ]
+    }
+  },
+  "variants": {
+    "buttonVariants": {
+      "variant": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
+      ],
+      "size": [
+        "sm",
+        "md",
+        "lg",
+        "icon"
+      ]
+    },
+    "badgeVariants": {
+      "variant": [
+        "danger",
+        "error",
+        "neutral",
+        "accent",
+        "success",
+        "warning",
+        "info",
+        "pending"
+      ],
+      "size": [
+        "sm",
+        "md"
+      ]
+    },
+    "codeBlockVariants": {
+      "variant": [
+        "flat",
+        "panel"
+      ]
+    },
+    "alertVariants": {
+      "variant": [
+        "danger",
+        "success",
+        "warning",
+        "info"
+      ]
+    },
+    "sheetVariants": {}
+  }
+}

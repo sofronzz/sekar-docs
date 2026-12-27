@@ -5,6 +5,40 @@ import {
   AccordionItem,
   AccordionTrigger,
   Alert,
+  Avatar,
+  AvatarGroup,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  CommandPalette,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+  DateCalendar,
+  DateRangePicker,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  RadioGroup,
+  RadioGroupItem,
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+  ScrollArea,
+  Slider,
+  TreeView,
   AlertAction,
   AlertDescription,
   AlertTitle,
@@ -93,6 +127,7 @@ import {
   TooltipContent,
   TooltipTrigger,
   useToast,
+  type CommandPaletteItem,
   type DataTableColumn,
   type DataTableFilter,
 } from "@sofronzz/sekar-ui";
@@ -1341,6 +1376,246 @@ export function SaveButton() {
   );
 }
 
+/* ============================ Phase 7 demos ============================ */
+
+function AvatarDemo() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <Avatar name="Ayu Lestari" size="lg" status="online" />
+      <Avatar name="Budi Santoso" size="lg" />
+      <Avatar name="Citra Dewi" size="lg" shape="square" />
+      <AvatarGroup max={3} size="md">
+        <Avatar name="Ayu Lestari" />
+        <Avatar name="Budi Santoso" />
+        <Avatar name="Citra Dewi" />
+        <Avatar name="Dedi Kurnia" />
+        <Avatar name="Eka Putri" />
+      </AvatarGroup>
+    </div>
+  );
+}
+
+function BreadcrumbDemo() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#/docs/components/breadcrumb">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#/docs/components/breadcrumb">Projects</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Detail</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+function RadioGroupDemo() {
+  const [plan, setPlan] = React.useState("pro");
+  return (
+    <div className="flex flex-col gap-3">
+      <RadioGroup value={plan} onValueChange={setPlan} aria-label="Paket" className="gap-2">
+        {[
+          { value: "basic", label: "Basic" },
+          { value: "pro", label: "Pro" },
+          { value: "enterprise", label: "Enterprise" },
+        ].map((option) => (
+          <label key={option.value} className="flex items-center gap-2 text-sm text-content">
+            <RadioGroupItem value={option.value} />
+            {option.label}
+          </label>
+        ))}
+      </RadioGroup>
+      <p className="text-xs text-content-muted">Terpilih: {plan}</p>
+    </div>
+  );
+}
+
+function SliderDemo() {
+  const [value, setValue] = React.useState([40]);
+  return (
+    <div className="flex max-w-sm flex-col gap-3">
+      <Slider value={value} onValueChange={setValue} max={100} step={5} aria-label="Volume" />
+      <p className="text-xs text-content-muted">Volume: {value[0]}%</p>
+    </div>
+  );
+}
+
+function PopoverDemo() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline">Buka popover</Button>
+      </PopoverTrigger>
+      <PopoverContent aria-label="Info akun">
+        <p className="font-display text-sm font-bold text-content">Detail akun</p>
+        <p className="mt-1 text-xs text-content-muted">Konten popover dengan panel Sekar.</p>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function HoverCardDemo() {
+  return (
+    <HoverCard openDelay={150}>
+      <HoverCardTrigger href="#/docs/components/hover-card">@sekar</HoverCardTrigger>
+      <HoverCardContent aria-label="Profil" className="w-64">
+        <p className="font-display text-sm font-bold text-content">Sekar UI</p>
+        <p className="mt-1 text-xs text-content-muted">Design system React dengan komponen aksesibel.</p>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+
+function ScrollAreaDemo() {
+  return (
+    <ScrollArea className="k-panel-inset h-40 w-full max-w-sm rounded-md" viewportClassName="p-3">
+      <div className="flex flex-col gap-2 text-sm text-content">
+        {Array.from({ length: 12 }, (_, index) => (
+          <p key={index}>Baris {index + 1} — konten dapat di-scroll.</p>
+        ))}
+      </div>
+    </ScrollArea>
+  );
+}
+
+function ContextMenuDemo() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger asChild>
+        <div className="k-panel-alt flex h-28 w-full max-w-sm items-center justify-center rounded-md border-dashed text-sm text-content-muted">
+          Klik kanan di area ini
+        </div>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>Salin</ContextMenuItem>
+        <ContextMenuItem>Tempel</ContextMenuItem>
+        <ContextMenuItem>Hapus</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+
+function MenubarDemo() {
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Proyek baru</MenubarItem>
+          <MenubarItem>Buka…</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>Edit</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Undo</MenubarItem>
+          <MenubarItem>Redo</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
+}
+
+function DateCalendarDemo() {
+  const [value, setValue] = React.useState("2024-01-15");
+  return (
+    <div className="flex flex-wrap items-start gap-4">
+      <div className="k-panel rounded-md p-2">
+        <DateCalendar defaultValue={value} defaultMonth="2024-01-01" onChange={setValue} />
+      </div>
+      <p className="text-xs text-content-muted">Tanggal: {value}</p>
+    </div>
+  );
+}
+
+function DateRangePickerDemo() {
+  const [range, setRange] = React.useState<{ start?: string; end?: string }>({
+    start: "2024-01-10",
+    end: "2024-01-18",
+  });
+  return (
+    <div className="flex max-w-sm flex-col gap-2">
+      <DateRangePicker defaultValue={range} onChange={setRange} />
+      <p className="text-xs text-content-muted">
+        {range.start ?? "—"} → {range.end ?? "—"}
+      </p>
+    </div>
+  );
+}
+
+const PALETTE_ITEMS: CommandPaletteItem[] = [
+  { id: "new", label: "Proyek baru", group: "Proyek", shortcut: "⌘N" },
+  { id: "open", label: "Buka proyek", group: "Proyek", shortcut: "⌘O" },
+  { id: "settings", label: "Buka pengaturan", group: "Aplikasi", keywords: ["preferensi"] },
+];
+
+function CommandPaletteDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [selected, setSelected] = React.useState("");
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button onClick={() => setOpen(true)}>Buka command palette</Button>
+      <CommandPalette
+        open={open}
+        onOpenChange={setOpen}
+        items={PALETTE_ITEMS}
+        onSelect={(item) => setSelected(item.label)}
+      />
+      <p className="text-xs text-content-muted">Terakhir: {selected || "—"}</p>
+    </div>
+  );
+}
+
+function ResizableDemo() {
+  return (
+    <div className="h-36 w-full max-w-md">
+      <ResizablePanelGroup className="k-panel rounded-md">
+        <ResizablePanel defaultSize={40} minSize={20}>
+          <div className="p-3 text-sm text-content">Panel kiri</div>
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize={60} minSize={20}>
+          <div className="p-3 text-sm text-content">Panel kanan</div>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  );
+}
+
+const TREE_ITEMS = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "components", label: "components", children: [{ id: "button", label: "button.tsx" }] },
+      { id: "index", label: "index.ts" },
+    ],
+  },
+  { id: "readme", label: "README.md" },
+];
+
+function TreeViewDemo() {
+  const [selected, setSelected] = React.useState("button");
+  return (
+    <div className="flex flex-col gap-2">
+      <TreeView
+        items={TREE_ITEMS}
+        defaultExpandedIds={["src", "components"]}
+        defaultSelectedId={selected}
+        onSelect={setSelected}
+        ariaLabel="File proyek"
+      />
+      <p className="text-xs text-content-muted">Terpilih: {selected}</p>
+    </div>
+  );
+}
+
 /* ============================ Registry ============================ */
 
 /** Daftar seluruh komponen yang punya halaman preview. */
@@ -1711,6 +1986,146 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       en: "Code block with language label and built-in copy button.",
     },
     demo: CodeBlockDemo,
+  },
+  {
+    id: "avatar",
+    name: "Avatar",
+    group: "Primitive",
+    description: {
+      id: "Avatar dengan fallback inisial, status, ukuran, dan AvatarGroup yang meringkas overflow.",
+      en: "Avatar with initials fallback, status, sizes, and a collapsing AvatarGroup.",
+    },
+    demo: AvatarDemo,
+  },
+  {
+    id: "breadcrumb",
+    name: "Breadcrumb",
+    group: "Layout",
+    description: {
+      id: "Navigasi breadcrumb aksesibel dengan aria-current dan separator dekoratif.",
+      en: "Accessible breadcrumb navigation with aria-current and decorative separators.",
+    },
+    demo: BreadcrumbDemo,
+  },
+  {
+    id: "radio-group",
+    name: "RadioGroup",
+    group: "Kontrol",
+    description: {
+      id: "Grup radio dengan navigasi arrow dan dukungan form native.",
+      en: "Radio group with arrow-key navigation and native form support.",
+    },
+    demo: RadioGroupDemo,
+  },
+  {
+    id: "slider",
+    name: "Slider",
+    group: "Kontrol",
+    description: {
+      id: "Slider satu nilai atau rentang dengan dukungan keyboard.",
+      en: "Single-value or range slider with keyboard support.",
+    },
+    demo: SliderDemo,
+  },
+  {
+    id: "popover",
+    name: "Popover",
+    group: "Overlay",
+    description: {
+      id: "Panel popover berbasis portal dengan fokus terkelola.",
+      en: "Portal-based popover panel with managed focus.",
+    },
+    demo: PopoverDemo,
+  },
+  {
+    id: "hover-card",
+    name: "HoverCard",
+    group: "Overlay",
+    description: {
+      id: "Kartu pratinjau saat hover atau fokus keyboard.",
+      en: "Preview card on hover or keyboard focus.",
+    },
+    demo: HoverCardDemo,
+  },
+  {
+    id: "scroll-area",
+    name: "ScrollArea",
+    group: "Layout",
+    description: {
+      id: "Kontainer scroll dengan scrollbar kustom Sekar.",
+      en: "Scroll container with custom Sekar scrollbars.",
+    },
+    demo: ScrollAreaDemo,
+  },
+  {
+    id: "context-menu",
+    name: "ContextMenu",
+    group: "Overlay",
+    description: {
+      id: "Menu klik kanan lengkap dengan item, submenu, dan radio/checkbox item.",
+      en: "Right-click menu with items, submenus, and radio/checkbox items.",
+    },
+    demo: ContextMenuDemo,
+  },
+  {
+    id: "menubar",
+    name: "Menubar",
+    group: "Overlay",
+    description: {
+      id: "Baris menu aplikasi (File/Edit/…) dengan navigasi keyboard penuh.",
+      en: "Application menu bar (File/Edit/…) with full keyboard navigation.",
+    },
+    demo: MenubarDemo,
+  },
+  {
+    id: "date-calendar",
+    name: "DateCalendar",
+    group: "Kontrol",
+    description: {
+      id: "Kalender bulan penuh dengan pola ARIA datepicker dan locale-aware.",
+      en: "Full month calendar with the ARIA datepicker pattern and locale awareness.",
+    },
+    demo: DateCalendarDemo,
+  },
+  {
+    id: "date-range-picker",
+    name: "DateRangePicker",
+    group: "Kontrol",
+    description: {
+      id: "Pemilih rentang tanggal dengan dua kalender dalam popover.",
+      en: "Date range picker with two calendars inside a popover.",
+    },
+    demo: DateRangePickerDemo,
+  },
+  {
+    id: "command-palette",
+    name: "CommandPalette",
+    group: "Overlay",
+    description: {
+      id: "Palet perintah dialog dengan pencarian, grup, dan navigasi keyboard.",
+      en: "Dialog command palette with search, groups, and keyboard navigation.",
+    },
+    demo: CommandPaletteDemo,
+  },
+  {
+    id: "resizable",
+    name: "Resizable",
+    group: "Layout",
+    description: {
+      id: "Panel yang bisa diubah ukurannya lewat pointer maupun keyboard.",
+      en: "Resizable panels controlled by pointer or keyboard.",
+    },
+    demo: ResizableDemo,
+  },
+  {
+    id: "tree-view",
+    name: "TreeView",
+    group: "Data",
+    description: {
+      id: "Tree view dengan pola WAI-ARIA tree: expand/collapse dan roving tabindex.",
+      en: "Tree view following the WAI-ARIA tree pattern: expand/collapse and roving tabindex.",
+    },
+    demo: TreeViewDemo,
   },
 ];
 

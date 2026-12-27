@@ -639,4 +639,201 @@ const [city, setCity] = React.useState("jakarta");
 />
 
 // variant="flat" untuk gaya border tipis tanpa shadow pop`,
+
+  avatar: `import { Avatar, AvatarGroup } from "@sofronzz/sekar-ui";
+
+<Avatar src="/avatars/ayu.png" alt="Ayu Lestari" size="lg" status="online" />
+<Avatar name="Budi Santoso" size="lg" />
+<Avatar name="Citra Dewi" shape="square" />
+
+<AvatarGroup max={3} size="md">
+  <Avatar name="Ayu Lestari" />
+  <Avatar name="Budi Santoso" />
+  <Avatar name="Citra Dewi" />
+  <Avatar name="Dedi Kurnia" />
+</AvatarGroup>
+
+// size: "xs" | "sm" | "md" | "lg" | "xl"
+// shape: "circle" | "square"; status: "online" | "offline" | "away" | "busy"`,
+
+  breadcrumb: `import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from "@sofronzz/sekar-ui";
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Detail</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+
+// Router link: <BreadcrumbLink asChild><Link to="/">Home</Link></BreadcrumbLink>`,
+
+  "radio-group": `import { RadioGroup, RadioGroupItem } from "@sofronzz/sekar-ui";
+
+<RadioGroup defaultValue="pro" onValueChange={setPlan} aria-label="Paket">
+  <label className="flex items-center gap-2">
+    <RadioGroupItem value="basic" /> Basic
+  </label>
+  <label className="flex items-center gap-2">
+    <RadioGroupItem value="pro" /> Pro
+  </label>
+</RadioGroup>
+
+// Mendukung name/required untuk form native dan navigasi ArrowUp/Down.`,
+
+  slider: `import { Slider } from "@sofronzz/sekar-ui";
+
+<Slider defaultValue={[40]} max={100} step={5} onValueChange={setValue} aria-label="Volume" />
+
+// Rentang dengan dua thumb:
+<Slider defaultValue={[20, 80]} max={100} aria-label="Rentang harga" />
+
+// Selalu beri aria-label / aria-labelledby — diteruskan ke setiap thumb.`,
+
+  popover: `import { Popover, PopoverTrigger, PopoverContent } from "@sofronzz/sekar-ui";
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Buka popover</Button>
+  </PopoverTrigger>
+  <PopoverContent aria-label="Detail akun">
+    <p className="text-sm">Konten popover.</p>
+  </PopoverContent>
+</Popover>
+
+// Beri accessible name pada PopoverContent (aria-label / aria-labelledby).`,
+
+  "hover-card": `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@sofronzz/sekar-ui";
+
+<HoverCard openDelay={150}>
+  <HoverCardTrigger href="/users/ayu">@ayu</HoverCardTrigger>
+  <HoverCardContent aria-label="Profil Ayu">
+    <p className="font-display font-bold">Ayu Lestari</p>
+    <p className="text-xs text-content-muted">Admin · Jakarta</p>
+  </HoverCardContent>
+</HoverCard>`,
+
+  "scroll-area": `import { ScrollArea } from "@sofronzz/sekar-ui";
+
+<ScrollArea className="h-40 w-full">
+  <div className="p-3">Konten panjang…</div>
+</ScrollArea>
+
+// orientation: "vertical" (default) | "horizontal" | "both"
+// Primitif low-level juga diekspor: ScrollAreaViewport, ScrollAreaScrollbar, ScrollAreaThumb`,
+
+  "context-menu": `import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+} from "@sofronzz/sekar-ui";
+
+<ContextMenu>
+  <ContextMenuTrigger asChild>
+    <div className="k-panel-alt p-6 text-sm">Klik kanan di sini</div>
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem onSelect={copy}>Salin</ContextMenuItem>
+    <ContextMenuItem onSelect={remove}>Hapus</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>`,
+
+  menubar: `import {
+  Menubar,
+  MenubarMenu,
+  MenubarTrigger,
+  MenubarContent,
+  MenubarItem,
+} from "@sofronzz/sekar-ui";
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Proyek baru</MenubarItem>
+      <MenubarItem>Buka…</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>`,
+
+  "date-calendar": `import { DateCalendar } from "@sofronzz/sekar-ui";
+
+<DateCalendar
+  defaultValue="2024-01-15"
+  defaultMonth="2024-01-01"
+  onChange={setValue}
+  min="2024-01-05"
+  max="2024-02-20"
+/>
+
+// Props: value/defaultValue/onChange, month/defaultMonth/onMonthChange,
+// min, max, isDateDisabled, weekStartsOn, showOutsideDays, range`,
+
+  "date-range-picker": `import { DateRangePicker } from "@sofronzz/sekar-ui";
+
+<DateRangePicker
+  defaultValue={{ start: "2024-01-10", end: "2024-01-18" }}
+  onChange={(range) => console.log(range)}
+  name="period"
+/>
+
+// Saat name="period", submit input hidden period-start dan period-end.`,
+
+  "command-palette": `import { CommandPalette } from "@sofronzz/sekar-ui";
+
+const items = [
+  { id: "new", label: "Proyek baru", group: "Proyek", shortcut: "⌘N" },
+  { id: "settings", label: "Buka pengaturan", group: "Aplikasi", keywords: ["preferensi"] },
+];
+
+<CommandPalette
+  open={open}
+  onOpenChange={setOpen}
+  items={items}
+  onSelect={(item) => run(item.id)}
+/>
+
+// Navigasi: ArrowUp/Down, Home/End, Enter untuk memilih, Escape menutup.`,
+
+  resizable: `import {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+} from "@sofronzz/sekar-ui";
+
+<ResizablePanelGroup orientation="horizontal" className="h-64">
+  <ResizablePanel defaultSize={40} minSize={20}>Panel kiri</ResizablePanel>
+  <ResizableHandle withHandle />
+  <ResizablePanel defaultSize={60} minSize={20}>Panel kanan</ResizablePanel>
+</ResizablePanelGroup>
+
+// orientation: "horizontal" | "vertical"; handle bisa di-resize via keyboard Arrow keys.`,
+
+  "tree-view": `import { TreeView } from "@sofronzz/sekar-ui";
+
+<TreeView
+  items={[
+    {
+      id: "src",
+      label: "src",
+      children: [{ id: "button", label: "button.tsx" }],
+    },
+  ]}
+  defaultExpandedIds={["src"]}
+  onSelect={(id) => console.log(id)}
+/>
+
+// Keyboard: ArrowUp/Down, ArrowRight (expand/masuk), ArrowLeft (collapse/parent), Home/End, Enter/Space.`,
 };

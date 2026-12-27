@@ -22,6 +22,10 @@ const LATEST_RELEASE = getLatestStableRelease(RELEASES_SNAPSHOT);
  * GitHub agar callout tetap ikut update otomatis.
  */
 const RELEASE_HIGHLIGHTS: Record<string, Localized> = {
+  "1.4.0": L(
+    "Rilis besar: 14 komponen baru (Avatar, Breadcrumb, RadioGroup, Slider, Popover, HoverCard, ScrollArea, ContextMenu, Menubar, DateCalendar, DateRangePicker, CommandPalette, Resizable, TreeView), tema dark/system, localization en-US/id-ID, DataTable multi-sort/kolom/virtualization, chart yang lebih aksesibel, tree-shaking ~30 kB, serta quality gate lengkap (SSR, axe, multi-browser, visual regression).",
+    "A big release: 14 new components (Avatar, Breadcrumb, RadioGroup, Slider, Popover, HoverCard, ScrollArea, ContextMenu, Menubar, DateCalendar, DateRangePicker, CommandPalette, Resizable, TreeView), dark/system themes, en-US/id-ID localization, DataTable multi-sort/columns/virtualization, more accessible charts, tree-shaking ~30 kB, and complete quality gates (SSR, axe, multi-browser, visual regression).",
+  ),
   "1.3.0": L(
     "DataTable kini mendukung mode controlled dan server-side (sort, page, pageSize, search, filter lewat props + callback, plus manualSorting / manualPagination / manualFiltering / totalRows). Aksesibilitas juga diperkuat: semantik tabel native + aria-sort, focus-visible ring konsisten, dan FileUpload bisa dioperasikan lewat keyboard.",
     "DataTable now supports controlled and server-side modes (sort, page, pageSize, search, filter via props + callbacks, plus manualSorting / manualPagination / manualFiltering / totalRows). Accessibility is also strengthened: native table semantics + aria-sort, consistent focus-visible rings, and keyboard-operable FileUpload.",
@@ -922,6 +926,433 @@ export default function DashboardPage() {
       },
     ],
   },
+  {
+    id: "vite",
+    title: L("Vite", "Vite"),
+    description: L(
+      "Integrasi Vite cukup dengan import stylesheet di entry aplikasi; tidak perlu konfigurasi Tailwind.",
+      "Vite integration only needs a stylesheet import in the app entry; no Tailwind configuration required.",
+    ),
+    blocks: [
+      {
+        kind: "p",
+        text: L(
+          "Install package, import CSS di main.tsx, lalu render aplikasi.",
+          "Install the package, import the CSS in main.tsx, then render the app.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `// src/main.tsx
+import "@sofronzz/sekar-ui/styles.css";
+import { createRoot } from "react-dom/client";
+import { App } from "./App";
+
+createRoot(document.getElementById("root")!).render(<App />);`,
+      },
+      {
+        kind: "p",
+        text: L(
+          "Jika memakai plugin Tailwind sendiri dan ingin memperluas utility, daftarkan preset Sekar di tailwind.config.",
+          "If you run your own Tailwind setup and want to extend utilities, register the Sekar preset in tailwind.config.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "js",
+        code: `// tailwind.config.js
+import preset from "@sofronzz/sekar-ui/tailwind-preset";
+
+export default {
+  presets: [preset],
+  content: [
+    "./src/**/*.{ts,tsx}",
+    "./node_modules/@sofronzz/sekar-ui/dist/**/*.js",
+  ],
+};`,
+      },
+      {
+        kind: "list",
+        items: [
+          L(
+            "Import \"@sofronzz/sekar-ui/styles.css\" untuk bundle lengkap (font, token, base, utility).",
+            "Import \"@sofronzz/sekar-ui/styles.css\" for the full bundle (fonts, tokens, base, utilities).",
+          ),
+          L(
+            "Atau pakai entry split: tokens.css, base.css, utilities.css.",
+            "Or use the split entries: tokens.css, base.css, utilities.css.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    id: "dark-mode",
+    title: L("Dark Mode", "Dark Mode"),
+    description: L(
+      "Mode light, dark, dan system tersedia lewat SekarProvider atau atribut data-sekar-theme.",
+      "Light, dark, and system modes are available via SekarProvider or the data-sekar-theme attribute.",
+    ),
+    blocks: [
+      {
+        kind: "p",
+        text: L(
+          "Bungkus aplikasi dengan SekarProvider dan pilih mode. Mode system mengikuti prefers-color-scheme.",
+          "Wrap the app with SekarProvider and pick a mode. System mode follows prefers-color-scheme.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import { SekarProvider } from "@sofronzz/sekar-ui";
+
+<SekarProvider mode="system">
+  <App />
+</SekarProvider>
+
+// mode: "light" | "dark" | "system"`,
+      },
+      {
+        kind: "p",
+        text: L(
+          "Untuk mencegah flash saat SSR, emit skrip init dari getThemeInitScript di <head>.",
+          "To prevent a flash during SSR, emit the init script from getThemeInitScript in <head>.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import { getThemeInitScript } from "@sofronzz/sekar-ui";
+
+const script = getThemeInitScript({ storageKey: "sekar-theme", defaultMode: "system" });
+
+// app/layout.tsx (Next.js)
+<head>
+  <script dangerouslySetInnerHTML={{ __html: script }} />
+</head>`,
+      },
+      {
+        kind: "list",
+        items: [
+          L(
+            "Atribut manual: <html data-sekar-theme=\"dark\"> atau \"system\".",
+            "Manual attribute: <html data-sekar-theme=\"dark\"> or \"system\".",
+          ),
+          L(
+            "Semua nama variabel --k-* dipertahankan; dark mode hanya menimpa token semantik warna.",
+            "All --k-* variable names are preserved; dark mode only overrides semantic color tokens.",
+          ),
+          L(
+            "Gunakan scope=\"local\" pada SekarProvider untuk tema terisolasi di subtree tertentu.",
+            "Use scope=\"local\" on SekarProvider for an isolated theme on a subtree.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    id: "localization",
+    title: L("Localization", "Localization"),
+    description: L(
+      "Katalog locale bawaan en-US dan id-ID, format Intl, serta override pesan per aplikasi.",
+      "Built-in en-US and id-ID locale catalogs, Intl formatting, and per-app message overrides.",
+    ),
+    blocks: [
+      {
+        kind: "p",
+        text: L(
+          "Bungkus aplikasi dengan SekarLocaleProvider. Komponen memakai locale untuk tanggal, angka, persentase, dan teks internal.",
+          "Wrap your app with SekarLocaleProvider. Components use the locale for dates, numbers, percentages, and internal text.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import { SekarLocaleProvider } from "@sofronzz/sekar-ui";
+
+<SekarLocaleProvider
+  locale="id-ID"
+  messages={{ common: { close: "Tutup dialog" } }}
+>
+  <App />
+</SekarLocaleProvider>`,
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import { useSekarLocale } from "@sofronzz/sekar-ui";
+
+function Price({ amount }: { amount: number }) {
+  const { number, date, locale, dir, messages } = useSekarLocale();
+  return (
+    <p dir={dir}>
+      {number.formatCurrency(amount, "IDR")} · {date.formatDate(new Date())}
+    </p>
+  );
+}`,
+      },
+      {
+        kind: "table",
+        head: [L("Kemampuan", "Capability"), L("Contoh", "Example")],
+        rows: [
+          [L("Locale bawaan", "Built-in locales"), L("en-US, id-ID", "en-US, id-ID")],
+          [L("Format angka/uang", "Number/currency"), L("formatNumber, formatCurrency, formatPercent, formatCompact", "formatNumber, formatCurrency, formatPercent, formatCompact")],
+          [L("Format tanggal", "Date formatting"), L("formatDate, formatDateTime, formatTime, formatRelativeTime", "formatDate, formatDateTime, formatTime, formatRelativeTime")],
+          [L("Arah teks", "Text direction"), L("dir otomatis RTL untuk ar/he/fa/ur", "dir auto RTL for ar/he/fa/ur")],
+        ],
+      },
+    ],
+  },
+  {
+    id: "accessibility",
+    title: L("Accessibility", "Accessibility"),
+    description: L(
+      "Komitmen aksesibilitas Sekar: keyboard, fokus, ARIA, reduced motion, dan pengujian axe.",
+      "Sekar's accessibility commitments: keyboard, focus, ARIA, reduced motion, and axe testing.",
+    ),
+    blocks: [
+      {
+        kind: "list",
+        items: [
+          L(
+            "Semua komponen interaktif dapat dioperasikan penuh dengan keyboard dan memiliki focus-visible ring.",
+            "Every interactive component is fully keyboard operable with a focus-visible ring.",
+          ),
+          L(
+            "Overlay (Dialog, Sheet, Popover, DropdownMenu, ContextMenu, CommandPalette) mengelola fokus, trap saat perlu, dan mengembalikan fokus ke trigger.",
+            "Overlays (Dialog, Sheet, Popover, DropdownMenu, ContextMenu, CommandPalette) manage focus, trap when needed, and restore focus to the trigger.",
+          ),
+          L(
+            "Chart menyediakan ringkasan data dan navigasi Arrow/Home/End untuk inspeksi nilai.",
+            "Charts provide a data summary and Arrow/Home/End navigation to inspect values.",
+          ),
+          L(
+            "Animasi menghormati prefers-reduced-motion lewat utility motion-reduce dan CSS override.",
+            "Animations respect prefers-reduced-motion via motion-reduce utilities and CSS overrides.",
+          ),
+        ],
+      },
+      {
+        kind: "callout",
+        tone: "info",
+        title: L("Label aksesibel", "Accessible names"),
+        text: L(
+          "Selalu berikan aria-label, aria-labelledby, atau <label> yang terhubung untuk trigger, input, slider, dan popover. Library menyediakan label lokal bawaan untuk teks internal.",
+          "Always provide aria-label, aria-labelledby, or an associated <label> for triggers, inputs, sliders, and popovers. The library supplies localized built-in labels for internal text.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import { Slider, Popover, PopoverTrigger, PopoverContent, Button } from "@sofronzz/sekar-ui";
+
+<Slider defaultValue={[40]} aria-label="Volume" />
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button>Detail</Button>
+  </PopoverTrigger>
+  <PopoverContent aria-label="Detail akun">…</PopoverContent>
+</Popover>`,
+      },
+    ],
+  },
+  {
+    id: "composition",
+    title: L("Composition", "Composition"),
+    description: L(
+      "Pola komposisi: bagian-bagian komponen, asChild untuk router link, dan className untuk kustomisasi.",
+      "Composition patterns: component parts, asChild for router links, and className customization.",
+    ),
+    blocks: [
+      {
+        kind: "p",
+        text: L(
+          "Komponen kompleks diekspor sebagai beberapa bagian (root, trigger, content) yang dirangkai sesuai kebutuhan.",
+          "Complex components are exported as parts (root, trigger, content) composed as needed.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@sofronzz/sekar-ui";
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Aksi</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent align="end">
+    <DropdownMenuItem onSelect={handleEdit}>Edit</DropdownMenuItem>
+    <DropdownMenuItem onSelect={handleDelete}>Hapus</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+      },
+      {
+        kind: "list",
+        items: [
+          L(
+            "NavigationItem, BreadcrumbLink, PopoverTrigger, dan trigger lain mendukung asChild agar dapat merender router Link tanpa kehilangan gaya.",
+            "NavigationItem, BreadcrumbLink, PopoverTrigger, and other triggers support asChild so they can render a router Link without losing styles.",
+          ),
+          L(
+            "Semua komponen meneruskan className dan atribut HTML native; gunakan cn() untuk merge class aman.",
+            "All components forward className and native HTML attributes; use cn() for safe class merging.",
+          ),
+          L(
+            "Komposisi lintas komponen diperbolehkan selama pemilik landmark/heading jelas (mis. Card berisi DataTable).",
+            "Cross-component composition is allowed as long as landmark/heading ownership is clear (e.g. Card containing a DataTable).",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    id: "migration",
+    title: L("Migration", "Migration"),
+    description: L(
+      "Panduan migrasi ke 1.4.x: komponen baru, perubahan API, dan catatan kompatibilitas.",
+      "Upgrade guide to 1.4.x: new components, API changes, and compatibility notes.",
+    ),
+    blocks: [
+      {
+        kind: "h2",
+        text: L("Dari 1.3.x ke 1.4.x", "From 1.3.x to 1.4.x"),
+      },
+      {
+        kind: "p",
+        text: L(
+          "1.4.0 bersifat aditif dan kompatibel mundur. Tidak ada breaking change untuk pemakaian komponen yang sudah ada.",
+          "1.4.0 is additive and backward compatible. There are no breaking changes for existing component usage.",
+        ),
+      },
+      {
+        kind: "list",
+        items: [
+          L(
+            "Komponen baru: Avatar/AvatarGroup, Breadcrumb, RadioGroup, Slider, Popover, HoverCard, ScrollArea, ContextMenu, Menubar, DateCalendar, DateRangePicker, CommandPalette, Resizable, TreeView.",
+            "New components: Avatar/AvatarGroup, Breadcrumb, RadioGroup, Slider, Popover, HoverCard, ScrollArea, ContextMenu, Menubar, DateCalendar, DateRangePicker, CommandPalette, Resizable, TreeView.",
+          ),
+          L(
+            "Kalender diekspor sebagai DateCalendar agar tidak bentrok dengan ikon Calendar yang sudah ada.",
+            "The calendar is exported as DateCalendar so it does not collide with the existing Calendar icon.",
+          ),
+          L(
+            "DataTable mendapat multi-sort, visibilitas/urutan/resize kolom, row expansion, sticky columns, dan virtualization opsional (butuh maxHeight).",
+            "DataTable gained multi-sort, column visibility/ordering/resizing, row expansion, sticky columns, and optional virtualization (requires maxHeight).",
+          ),
+          L(
+            "Chart mendapat format locale, maxAxisLabels, clamping tooltip, memoized geometry, dan data-slot.",
+            "Charts gained locale formatting, maxAxisLabels, tooltip clamping, memoized geometry, and data-slot.",
+          ),
+          L(
+            "CSS entry split baru (tokens.css, base.css, utilities.css) bersifat aditif; styles.css tetap bundle default.",
+            "The new split CSS entries (tokens.css, base.css, utilities.css) are additive; styles.css remains the default bundle.",
+          ),
+          L(
+            "Dependency internal @radix-ui/react-slot yang tidak terpakai dihapus; tidak memengaruhi API publik.",
+            "The unused internal @radix-ui/react-slot dependency was removed; public API is unaffected.",
+          ),
+        ],
+      },
+      {
+        kind: "callout",
+        tone: "info",
+        title: L("Tree-shaking", "Tree-shaking"),
+        text: L(
+          "Sejak 1.4.0, import satu komponen hanya menarik chunk komponen tersebut dan dependensinya (Button-only ~30 kB, 10 kB gzip).",
+          "Since 1.4.0, importing a single component only pulls that component and its dependencies (Button-only ~30 kB, 10 kB gzip).",
+        ),
+      },
+    ],
+  },
+  {
+    id: "troubleshooting",
+    title: L("Troubleshooting", "Troubleshooting"),
+    description: L(
+      "Solusi cepat untuk masalah umum saat integrasi: CSS, SSR, font, ikon, dan aksesibilitas.",
+      "Quick fixes for common integration issues: CSS, SSR, fonts, icons, and accessibility.",
+    ),
+    blocks: [
+      {
+        kind: "h2",
+        text: L("Komponen tampak tanpa gaya", "Components appear unstyled"),
+      },
+      {
+        kind: "list",
+        items: [
+          L(
+            "Pastikan \"@sofronzz/sekar-ui/styles.css\" di-import sekali di entry aplikasi / root layout.",
+            "Make sure \"@sofronzz/sekar-ui/styles.css\" is imported once in the app entry / root layout.",
+          ),
+          L(
+            "Jika Tailwind sendiri aktif, tambahkan ./node_modules/@sofronzz/sekar-ui/dist/**/*.js ke content atau gunakan preset.",
+            "If you run your own Tailwind, add ./node_modules/@sofronzz/sekar-ui/dist/**/*.js to content or use the preset.",
+          ),
+        ],
+      },
+      {
+        kind: "h2",
+        text: L("Flash tema saat SSR", "Theme flash during SSR"),
+      },
+      {
+        kind: "p",
+        text: L(
+          "Gunakan getThemeInitScript di <head> dan pilih mode system/light/dark pada SekarProvider.",
+          "Use getThemeInitScript in <head> and pick system/light/dark on SekarProvider.",
+        ),
+      },
+      {
+        kind: "h2",
+        text: L("Calendar bukan komponen", "Calendar is not a component"),
+      },
+      {
+        kind: "p",
+        text: L(
+          "Nama Calendar adalah ikon. Import DateCalendar untuk komponen kalender.",
+          "The Calendar name is an icon. Import DateCalendar for the calendar component.",
+        ),
+      },
+      {
+        kind: "h2",
+        text: L("DataTable virtualization tidak bekerja", "DataTable virtualization is not working"),
+      },
+      {
+        kind: "p",
+        text: L(
+          "Virtualization membutuhkan prop maxHeight agar container punya tinggi scroll; tanpa itu tabel merender semua baris.",
+          "Virtualization requires the maxHeight prop so the container has a scroll height; otherwise the table renders all rows.",
+        ),
+      },
+      {
+        kind: "h2",
+        text: L("Font berubah setelah override", "Fonts changed after override"),
+      },
+      {
+        kind: "p",
+        text: L(
+          "Jika mengganti --k-font-display / --k-font-sans, font bawaan tidak diunduh lagi — muat font pengganti sendiri.",
+          "If you replace --k-font-display / --k-font-sans, bundled fonts are no longer downloaded — load your replacement fonts yourself.",
+        ),
+      },
+      {
+        kind: "h2",
+        text: L("Atribut aria hilang pada trigger", "Missing aria attributes on triggers"),
+      },
+      {
+        kind: "p",
+        text: L(
+          "Saat memakai asChild, pastikan child adalah satu elemen yang meneruskan props (mis. <a>, Link, atau Button) dan tidak menimpa aria-*.",
+          "When using asChild, make sure the child is a single prop-forwarding element (e.g. <a>, Link, or Button) and does not override aria-*.",
+        ),
+      },
+    ],
+  },
 ];
 
 /** Section virtual yang dirender sebagai referensi komponen live. */
@@ -1093,4 +1524,31 @@ export const UI = {
   noComponents: L("Tidak ada komponen yang cocok.", "No matching components."),
   openInPreview: L("Coba di preview", "Try in preview"),
   languageAria: L("Ganti bahasa", "Switch language"),
+  docsDetailBack: L("← Semua komponen", "← All components"),
+  docsDetailInstall: L("Instalasi & import", "Install & import"),
+  docsDetailPlayground: L("Playground interaktif", "Interactive playground"),
+  docsDetailVariants: L("Varian", "Variants"),
+  docsDetailSizes: L("Ukuran", "Sizes"),
+  docsDetailStates: L("State", "States"),
+  docsDetailProps: L("Referensi API", "API reference"),
+  docsDetailPropsEmpty: L(
+    "Komponen ini menerima atribut HTML native tanpa prop tambahan.",
+    "This component accepts native HTML attributes without extra props.",
+  ),
+  docsDetailProp: L("Prop", "Prop"),
+  docsDetailType: L("Tipe", "Type"),
+  docsDetailDesc: L("Deskripsi", "Description"),
+  docsDetailExtends: L("Menerima juga:", "Also accepts:"),
+  docsDetailAccessibility: L("Aksesibilitas", "Accessibility"),
+  docsDetailResponsive: L("Perilaku responsif", "Responsive behavior"),
+  docsDetailReset: L("Reset", "Reset"),
+  docsDetailRequired: L("wajib", "required"),
+  docsDetailOptional: L("opsional", "optional"),
+  docsDetailPlaygroundTitle: L("Atur props", "Tune props"),
+  docsDetailGeneratedCode: L("Kode hasil playground", "Generated code"),
+  docsDetailNoPlayground: L(
+    "Playground interaktif belum tersedia untuk komponen ini; gunakan preview dan contoh kode di atas.",
+    "An interactive playground is not available for this component yet; use the preview and code example above.",
+  ),
+  docsDetailViewProps: L("Lihat dokumentasi", "Read docs"),
 } as const;
