@@ -40,16 +40,16 @@ const currency = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 0,
 });
 
-/** Format rupiah tanpa desimal. */
+/** Format rupiah without decimals. */
 function money(value: number): string {
   return currency.format(value);
 }
 
-/** Label tanggal singkat untuk sumbu chart. */
+/** Short date label for chart axes. */
 function dayLabel(offsetFromEnd: number, days: number, lang: Language): string {
   const base = new Date(Date.UTC(2026, 11, 11));
   base.setUTCDate(base.getUTCDate() - (days - 1 - offsetFromEnd));
-  // Untuk periode panjang, pakai angka hari saja agar sumbu tidak sesak.
+  // For long periods, use only the day number to keep the axis uncluttered.
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
     day: "2-digit",
     ...(days <= 14 ? { month: "short" as const } : {}),
@@ -57,10 +57,10 @@ function dayLabel(offsetFromEnd: number, days: number, lang: Language): string {
 }
 
 /**
- * Halaman Analytics.
+ * Analytics page.
  *
- * Ringkasan performa dengan pemilih periode, tren pendapatan vs target,
- * distribusi trafik, funnel konversi, pendapatan kategori, dan produk terlaris.
+ * Performance overview with a period selector, revenue vs target trend,
+ * traffic distribution, conversion funnel, category revenue, and top products.
  */
 export function Analytics() {
   const { lang, t } = useLanguage();
@@ -108,7 +108,7 @@ export function Analytics() {
 
   const categoryData = categoryRevenue.map((item) => ({
     label: t(`products.category.${item.category}` as MessageKey),
-    // Tampilkan dalam juta rupiah agar label nilai tetap ringkas.
+    // Show in millions of rupiah so value labels stay concise.
     value: Math.round(item.value / 1_000_000),
   }));
 

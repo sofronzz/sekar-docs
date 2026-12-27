@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
-import { FileText, Home, Layers, Menu, SekarLogo } from "@sofronzz/sekar-ui";
+import { Clock, FileText, Home, Layers, Menu, Package, SekarLogo } from "@sofronzz/sekar-ui";
 import {
   Badge,
   DropdownMenu,
@@ -18,7 +18,7 @@ import { useLatestVersion } from "../lib/releases";
 import { SITE, UI } from "./content";
 import { LanguageSwitch } from "./components/LanguageSwitch";
 
-/** Prefix route dashboard lama yang diarahkan ulang ke `/preview`. */
+/** Old dashboard route prefixes redirected to `/preview`. */
 const LEGACY_PREFIXES = [
   "transactions",
   "users",
@@ -31,7 +31,7 @@ const LEGACY_PREFIXES = [
   "mail",
 ];
 
-/** Navigasi utama situs publik. */
+/** Primary navigation for the public site. */
 const NAV_ITEMS: Array<{
   to: string;
   label: Localized;
@@ -48,7 +48,18 @@ const NAV_ITEMS: Array<{
     to: "/docs",
     label: UI.navDocs,
     icon: FileText,
-    match: (pathname) => pathname === "/docs" || pathname.startsWith("/docs/"),
+    match: (pathname) =>
+      pathname === "/docs" ||
+      (pathname.startsWith("/docs/") &&
+        !pathname.startsWith("/docs/components") &&
+        pathname !== "/docs/releases"),
+  },
+  {
+    to: "/docs/components",
+    label: UI.navComponents,
+    icon: Package,
+    match: (pathname) =>
+      pathname === "/docs/components" || pathname.startsWith("/docs/components/"),
   },
   {
     to: "/preview",
@@ -56,9 +67,19 @@ const NAV_ITEMS: Array<{
     icon: Layers,
     match: (pathname) => pathname === "/preview" || pathname.startsWith("/preview/"),
   },
+  {
+    to: "/docs/releases",
+    label: UI.navReleases,
+    icon: Clock,
+    match: (pathname) => pathname === "/docs/releases",
+  },
 ];
 
-/** Navbar sticky situs publik: logo, menu utama, toggle bahasa, dan CTA. */
+/** Footer link classes for consistency and a focus ring. */
+const FOOTER_LINK_CLASS =
+  "rounded-sm text-sm text-content-muted transition-colors hover:text-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong";
+
+/** Public site sticky navbar: logo, main menu, language toggle, and CTA. */
 function SiteNavbar() {
   const { pick } = useLanguage();
   const { pathname } = useLocation();
@@ -79,7 +100,7 @@ function SiteNavbar() {
         </Badge>
       </Link>
 
-      <nav aria-label="Navigasi utama" className="ml-3 hidden items-center gap-1 md:flex">
+      <nav aria-label={pick(UI.primaryNavAria)} className="ml-3 hidden items-center gap-1 lg:flex">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = item.match(pathname);
@@ -89,7 +110,7 @@ function SiteNavbar() {
               to={item.to}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "inline-flex h-9 items-center gap-2 rounded-md border-2 px-2.5 font-display text-sm font-semibold transition-colors focus-visible:outline-none",
+                "inline-flex h-9 items-center gap-2 rounded-md border-2 px-2.5 font-display text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong",
                 active
                   ? "border-border-strong bg-accent text-[color:var(--k-color-accent-text)] shadow-pop-sm"
                   : "border-transparent text-content-muted hover:bg-surface-alt hover:text-content",
@@ -107,7 +128,7 @@ function SiteNavbar() {
           href={SITE.npmUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden h-9 items-center rounded-md border-2 border-transparent px-2 font-display text-sm font-semibold text-content-muted transition-colors hover:bg-surface-alt hover:text-content focus-visible:outline-none sm:inline-flex"
+          className="hidden h-9 items-center rounded-md border-2 border-transparent px-2 font-display text-sm font-semibold text-content-muted transition-colors hover:bg-surface-alt hover:text-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong sm:inline-flex"
         >
           npm
         </a>
@@ -115,20 +136,20 @@ function SiteNavbar() {
           href={SITE.repoUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden h-9 items-center rounded-md border-2 border-transparent px-2 font-display text-sm font-semibold text-content-muted transition-colors hover:bg-surface-alt hover:text-content focus-visible:outline-none sm:inline-flex"
+          className="hidden h-9 items-center rounded-md border-2 border-transparent px-2 font-display text-sm font-semibold text-content-muted transition-colors hover:bg-surface-alt hover:text-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong sm:inline-flex"
         >
           GitHub
         </a>
         <LanguageSwitch />
 
-        {/* Menu mobile */}
-        <div className="md:hidden">
+        {/* Mobile menu */}
+        <div className="lg:hidden">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
                 aria-label="Menu"
-                className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-border-strong bg-surface text-content shadow-pop-sm focus-visible:outline-none"
+                className="flex h-9 w-9 items-center justify-center rounded-md border-2 border-border-strong bg-surface text-content shadow-pop-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -159,7 +180,7 @@ function SiteNavbar() {
   );
 }
 
-/** Footer situs publik dengan tautan cepat. */
+/** Public site footer with quick links. */
 function SiteFooter() {
   const { pick } = useLanguage();
   const version = useLatestVersion();
@@ -181,89 +202,104 @@ function SiteFooter() {
       <div className="flex flex-wrap gap-6">
         <div className="flex flex-col gap-1.5">
           <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
-            {pick(UI.navDocs)}
+            {pick(UI.footerDocs)}
           </span>
-          <Link
-            to="/docs"
-            className="text-sm text-content-muted transition-colors hover:text-content"
-          >
-            {pick(UI.navDocs)}
+          <Link to="/docs/getting-started" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerGettingStarted)}
           </Link>
-          <Link
-            to="/docs/components"
-            className="text-sm text-content-muted transition-colors hover:text-content"
-          >
-            Components
+          <Link to="/docs/components" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerComponents)}
           </Link>
-          <Link
-            to="/docs/theming"
-            className="text-sm text-content-muted transition-colors hover:text-content"
-          >
-            Theming
+          <Link to="/docs/tokens" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerTokens)}
           </Link>
-          <Link
-            to="/docs/releases"
-            className="text-sm text-content-muted transition-colors hover:text-content"
-          >
-            Releases
+          <Link to="/docs/theming" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerTheming)}
+          </Link>
+          <Link to="/docs/dark-mode" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerDarkMode)}
+          </Link>
+          <Link to="/docs/localization" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerLocalization)}
+          </Link>
+          <Link to="/docs/releases" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerReleases)}
           </Link>
         </div>
         <div className="flex flex-col gap-1.5">
           <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
-            {pick(UI.navPreview)}
+            {pick(UI.footerPreview)}
           </span>
-          <Link
-            to="/preview"
-            className="text-sm text-content-muted transition-colors hover:text-content"
-          >
-            Dashboard
+          <Link to="/preview" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerDashboard)}
           </Link>
-          <Link
-            to="/preview/transactions"
-            className="text-sm text-content-muted transition-colors hover:text-content"
-          >
-            Transactions
+          <Link to="/preview/transactions" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerTransactions)}
           </Link>
-          <Link
-            to="/preview/analytics"
-            className="text-sm text-content-muted transition-colors hover:text-content"
-          >
-            Analytics
+          <Link to="/preview/analytics" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerAnalytics)}
+          </Link>
+          <Link to="/preview/cms/posts" className={FOOTER_LINK_CLASS}>
+            {pick(UI.footerCms)}
           </Link>
         </div>
         <div className="flex flex-col gap-1.5">
           <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
-            Links
+            {pick(UI.footerProject)}
           </span>
           <a
             href={SITE.repoUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-content-muted transition-colors hover:text-content"
+            className={FOOTER_LINK_CLASS}
           >
-            GitHub
+            {pick(UI.footerRepo)}
           </a>
           <a
             href={SITE.releasesUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-content-muted transition-colors hover:text-content"
+            className={FOOTER_LINK_CLASS}
           >
-            GitHub Releases
+            {pick(UI.footerReleases)}
+          </a>
+          <a
+            href={SITE.issuesUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={FOOTER_LINK_CLASS}
+          >
+            {pick(UI.footerIssues)}
+          </a>
+          <a
+            href={SITE.contributingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={FOOTER_LINK_CLASS}
+          >
+            {pick(UI.footerContributing)}
           </a>
           <a
             href={SITE.npmUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-content-muted transition-colors hover:text-content"
+            className={FOOTER_LINK_CLASS}
           >
-            npm
+            {pick(UI.footerNpm)}
+          </a>
+          <a
+            href={SITE.licenseUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={FOOTER_LINK_CLASS}
+          >
+            {pick(UI.footerLicense)}
           </a>
           <a
             href={SITE.sponsorUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-content-muted transition-colors hover:text-content"
+            className={FOOTER_LINK_CLASS}
           >
             {pick(UI.footerDonate)}
           </a>
@@ -273,7 +309,7 @@ function SiteFooter() {
   );
 }
 
-/** Halaman 404 untuk situs publik. */
+/** 404 page for the public site. */
 export function NotFoundPage() {
   const { pick } = useLanguage();
   return (
@@ -289,10 +325,10 @@ export function NotFoundPage() {
 }
 
 /**
- * Resolver route catch-all situs.
+ * Site catch-all route resolver.
  *
- * Route dashboard lama (sebelum pindah ke `/preview`) diarahkan ulang otomatis
- * agar bookmark lama tetap bekerja; selain itu tampilkan halaman 404.
+ * Old dashboard routes (before moving to `/preview`) are redirected
+ * automatically so old bookmarks keep working; otherwise show the 404 page.
  */
 export function LegacyOrNotFound() {
   const location = useLocation();
@@ -304,10 +340,10 @@ export function LegacyOrNotFound() {
 }
 
 /**
- * Layout situs publik: background `<Scene />`, navbar sticky, konten, footer.
+ * Public site layout: `<Scene />` background, sticky navbar, content, footer.
  *
- * Juga mereset scroll ke atas setiap kali path berubah agar navigasi antar
- * halaman situs terasa seperti pindah halaman biasa.
+ * Also resets scroll to the top whenever the path changes so navigating
+ * between site pages feels like a regular page transition.
  */
 export function SiteLayout() {
   const { pathname } = useLocation();

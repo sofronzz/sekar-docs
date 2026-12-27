@@ -78,12 +78,12 @@ const currency = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 0,
 });
 
-/** Format rupiah tanpa desimal. */
+/** Format rupiah without decimals. */
 function money(value: number): string {
   return currency.format(value);
 }
 
-/** Format tanggal/waktu ISO sesuai bahasa aktif. */
+/** Format an ISO date/time according to the active language. */
 function formatDate(iso: string, lang: Language): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
     dateStyle: "medium",
@@ -91,7 +91,7 @@ function formatDate(iso: string, lang: Language): string {
   }).format(new Date(iso));
 }
 
-/** Badge status transaksi dengan label terlokalisasi. */
+/** Transaction status badge with a localized label. */
 function StatusBadge({
   status,
   t,
@@ -107,10 +107,10 @@ function StatusBadge({
 }
 
 /**
- * Halaman Transactions.
+ * Transactions page.
  *
- * Menampilkan daftar transaksi lengkap (metrik, filter, seleksi, aksi baris)
- * dan berpindah ke detail transaksi saat baris diklik.
+ * Displays the full transaction list (metrics, filters, selection, row actions)
+ * and navigates to transaction details when a row is clicked.
  */
 export function Transactions() {
   const { id: rawId } = useParams<{ id?: string }>();
@@ -404,7 +404,7 @@ export function Transactions() {
   );
 }
 
-/** Kartu ringkasan nominal pada detail transaksi. */
+/** Amount summary card on the transaction detail page. */
 function SummaryCard({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="k-panel flex flex-col gap-1.5 p-5">
@@ -418,7 +418,7 @@ function SummaryCard({ label, value, strong }: { label: string; value: string; s
   );
 }
 
-/** Tampilan detail satu transaksi. */
+/** Single transaction detail view. */
 function TransactionDetail({
   transaction,
   onBack,

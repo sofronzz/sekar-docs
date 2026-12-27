@@ -1,10 +1,10 @@
-/** Role pengguna yang tersedia di user management. */
+/** User roles available in user management. */
 export type UserRole = "owner" | "admin" | "editor" | "viewer";
 
-/** Status akun pengguna. */
+/** User account status. */
 export type UserStatus = "active" | "invited" | "suspended";
 
-/** Data satu pengguna pada halaman management. */
+/** Data for a single user on the management page. */
 export interface ManagedUser {
   id: string;
   name: string;
@@ -13,15 +13,15 @@ export interface ManagedUser {
   role: UserRole;
   status: UserStatus;
   team: string;
-  /** Tanggal bergabung / diundang (ISO). */
+  /** Join / invitation date (ISO). */
   joined: string;
-  /** Aktivitas terakhir (ISO), jika pernah aktif. */
+  /** Last activity (ISO), if the user has ever been active. */
   lastActive?: string;
-  /** Index signature agar kompatibel dengan DataTable generik. */
+  /** Index signature to stay compatible with the generic DataTable. */
   [key: string]: unknown;
 }
 
-/** Dataset pengguna demo untuk halaman management. */
+/** Demo user dataset for the management page. */
 export const managedUsers: ManagedUser[] = [
   {
     id: "USR-1001",

@@ -14,9 +14,9 @@ const GROUP_ICON: Record<PageGroup, React.ComponentType<{ className?: string }>>
 };
 
 /**
- * Galeri seluruh contoh halaman.
+ * Gallery of all page examples.
  *
- * Halaman dikelompokkan per kategori; memilih kartu membuka `PagePreview`.
+ * Pages are grouped by category; selecting a card opens `PagePreview`.
  */
 export function PageGallery() {
   const { t } = useLanguage();
@@ -65,7 +65,7 @@ export function PageGallery() {
   );
 }
 
-/** Kartu satu contoh halaman. */
+/** Card for a single page example. */
 function ExampleCard({
   example,
   onSelect,

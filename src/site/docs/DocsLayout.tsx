@@ -6,17 +6,17 @@ import { UI } from "../content";
 import { DocsSidebar } from "./DocsSidebar";
 
 /**
- * Struktur dokumentasi: sidebar kiri yang bisa di-scroll (sticky di desktop,
- * scroll horizontal di mobile) dan konten di sebelahnya.
+ * Documentation structure: a scrollable left sidebar (sticky on desktop,
+ * horizontal scroll on mobile) and content beside it.
  *
- * Semua chrome (navbar, footer, background) memakai `SiteLayout` yang sama
- * dengan halaman lain.
+ * All chrome (navbar, footer, background) uses the same `SiteLayout` as
+ * other pages.
  */
 export function DocsLayout() {
   const { pick } = useLanguage();
   const { pathname, hash } = useLocation();
 
-  // Dukung deep link `#/docs/<section>#<heading>` untuk menggulir ke heading.
+  // Support deep links `#/docs/<section>#<heading>` to scroll to the heading.
   React.useEffect(() => {
     if (!hash) return;
     const id = hash.replace(/^#/, "");
@@ -51,8 +51,8 @@ export function DocsLayout() {
 }
 
 /**
- * Fallback loading ringan untuk halaman docs yang di-lazy-load, tetap berada
- * di dalam area konten layout docs.
+ * Lightweight loading fallback for lazy-loaded docs pages, kept inside the
+ * docs layout content area.
  */
 export function DocsLoading() {
   const { t } = useLanguage();

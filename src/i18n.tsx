@@ -1,9 +1,9 @@
 import * as React from "react";
 
-/** Bahasa yang didukung saat ini. */
+/** Currently supported languages. */
 export type Language = "id" | "en";
 
-/** Teks dwibahasa untuk data statis (mis. deskripsi komponen). */
+/** Bilingual text for static data (e.g. component descriptions). */
 export interface Localized {
   id: string;
   en: string;
@@ -11,9 +11,9 @@ export interface Localized {
 
 const STORAGE_KEY = "sekar-lang";
 
-/** Himpunan pesan UI untuk bahasa Indonesia & Inggris. */
+/** UI message dictionary for Indonesian & English. */
 const messages = {
-  // Chrome / navigasi
+  // Chrome / navigation
   "nav.home": { id: "Beranda", en: "Home" },
   "nav.docs": { id: "Dokumentasi", en: "Docs" },
   "nav.cms": { id: "CMS", en: "CMS" },
@@ -62,7 +62,7 @@ const messages = {
   "app.switchLanguage": { id: "Ganti bahasa", en: "Switch language" },
   "app.admin": { id: "Admin", en: "Admin" },
 
-  // Halaman Components
+  // Components page
   "components.title": { id: "Komponen", en: "Components" },
   "components.subtitle": {
     id: "{count} komponen lengkap dengan preview interaktif dan contoh pemakaian.",
@@ -77,7 +77,7 @@ const messages = {
   "group.Data": { id: "Data", en: "Data" },
   "group.Feedback": { id: "Feedback", en: "Feedback" },
 
-  // Pages — galeri
+  // Pages — gallery
   "pages.eyebrow": { id: "Contoh halaman", en: "Page examples" },
   "pages.title": { id: "Halaman", en: "Pages" },
   "pages.subtitle": {
@@ -310,7 +310,7 @@ const messages = {
     en: "We'll let you know when it launches.",
   },
 
-  // Umum
+  // Common
   "common.email": { id: "Email", en: "Email" },
   "common.role": { id: "Role", en: "Role" },
   "common.status": { id: "Status", en: "Status" },
@@ -860,7 +860,7 @@ const messages = {
   "icons.searchAria": { id: "Cari ikon", en: "Search icons" },
   "icons.empty": { id: "Tidak ada ikon yang cocok.", en: "No matching icons." },
 
-  // Demo komponen
+  // Component demos
   "demo.fullName": { id: "Nama lengkap", en: "Full name" },
   "demo.fullNamePlaceholder": { id: "Masukkan nama…", en: "Enter your name…" },
   "demo.filledValue": { id: "Nilai terisi", en: "Filled value" },
@@ -1021,7 +1021,7 @@ const messages = {
     en: "The order is complete and received by the customer.",
   },
 
-  // Label bawaan DataTable (dikirim lewat prop `labels`)
+  // Default DataTable labels (passed via the `labels` prop)
   "datatable.all": { id: "Semua {label}", en: "All {label}" },
   "datatable.filterAria": { id: "Filter {label}", en: "Filter {label}" },
   "datatable.reset": { id: "Reset filter", en: "Reset filters" },
@@ -1180,9 +1180,13 @@ const messages = {
   // Theme playground
   "theme.title": { id: "Theme Playground", en: "Theme Playground" },
   "theme.subtitle": {
-    id: "Ganti warna primary, radius, dan font lalu lihat seluruh komponen berubah secara live.",
-    en: "Change the primary color, radius, and fonts and watch every component update live.",
+    id: "Ganti mode terang/gelap/sistem, warna primary, radius, dan font lalu lihat seluruh komponen berubah secara live.",
+    en: "Switch light/dark/system mode, primary color, radius, and font and watch every component update live.",
   },
+  "theme.mode": { id: "Mode tema", en: "Theme mode" },
+  "theme.mode.light": { id: "Terang", en: "Light" },
+  "theme.mode.dark": { id: "Gelap", en: "Dark" },
+  "theme.mode.system": { id: "Sistem", en: "System" },
   "theme.accent": { id: "Warna primary", en: "Primary color" },
   "theme.presets": { id: "Preset", en: "Presets" },
   "theme.customColor": { id: "Warna custom", en: "Custom color" },
@@ -1260,10 +1264,10 @@ const messages = {
   "releases.empty": { id: "Belum ada rilis.", en: "No releases yet." },
 } satisfies Record<string, Localized>;
 
-/** Kunci pesan yang valid. */
+/** Valid message keys. */
 export type MessageKey = keyof typeof messages;
 
-/** Singkatan hari (data chart) untuk bahasa Inggris. */
+/** Short day abbreviations (chart data) for English. */
 const DAY_EN: Record<string, string> = {
   Sen: "Mon",
   Sel: "Tue",
@@ -1274,19 +1278,19 @@ const DAY_EN: Record<string, string> = {
   Min: "Sun",
 };
 
-/** Terjemahkan label hari singkat dari data chart sesuai bahasa aktif. */
+/** Translate short day labels from chart data according to the active language. */
 export function localizeDay(label: string, lang: Language): string {
   return lang === "en" ? (DAY_EN[label] ?? label) : label;
 }
 
 interface LanguageContextValue {
-  /** Bahasa aktif. */
+  /** Active language. */
   lang: Language;
-  /** Ubah bahasa aktif (disimpan di localStorage). */
+  /** Change the active language (persisted in localStorage). */
   setLang: (lang: Language) => void;
-  /** Ambil pesan berdasarkan kunci + interpolasi `{var}`. */
+  /** Get a message by key + interpolate `{var}` placeholders. */
   t: (key: MessageKey, vars?: Record<string, string | number>) => string;
-  /** Pilih teks dari objek dwibahasa. */
+  /** Pick text from a bilingual object. */
   pick: (value: Localized) => string;
 }
 
@@ -1299,10 +1303,10 @@ function readInitialLang(): Language {
 }
 
 /**
- * Provider bahasa untuk seluruh aplikasi preview.
+ * Language provider for the entire preview app.
  *
- * Menyimpan pilihan bahasa di localStorage dan menyediakan helper `t`
- * (kamus pesan) serta `pick` (data dwibahasa).
+ * Persists the language choice in localStorage and provides the `t`
+ * helper (message dictionary) and `pick` (bilingual data).
  */
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = React.useState<Language>(readInitialLang);
@@ -1333,7 +1337,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
-/** Hook untuk mengakses bahasa aktif dan helper terjemahan. */
+/** Hook to access the active language and translation helpers. */
 export function useLanguage(): LanguageContextValue {
   const ctx = React.useContext(LanguageContext);
   if (!ctx) throw new Error("useLanguage harus dipakai di dalam <LanguageProvider>");

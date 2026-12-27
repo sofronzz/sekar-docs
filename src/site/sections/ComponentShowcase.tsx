@@ -1,30 +1,80 @@
+import * as React from "react";
 import {
+  Alert,
   Badge,
+  BarChart,
   Button,
+  DateInput,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
   Input,
   Label,
   Progress,
+  RichTextEditor,
   SearchField,
   Switch,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
+  TimeInput,
   Timeline,
   TimelineItem,
 } from "@sofronzz/sekar-ui";
 import { Plus, Sparkles } from "@sofronzz/sekar-ui";
-import { useLanguage } from "../../i18n";
+import { useLanguage, type Localized } from "../../i18n";
 import { UI } from "../content";
 
+/** Showcase card with a bilingual title & description. */
+function ShowcaseCard({
+  title,
+  description,
+  children,
+}: {
+  title: Localized;
+  description: Localized;
+  children: React.ReactNode;
+}) {
+  const { pick } = useLanguage();
+  return (
+    <div className="k-panel flex flex-col gap-3 p-4">
+      <div className="flex flex-col gap-0.5">
+        <h3 className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
+          {pick(title)}
+        </h3>
+        <p className="text-xs leading-relaxed text-content-muted">{pick(description)}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 /**
- * Showcase komponen live di landing.
+ * Live component showcase on the landing page.
  *
- * Semua yang tampil dirender langsung oleh komponen Sekar UI (bukan gambar)
- * sehingga pengunjung bisa melihat dan mencoba interaksinya.
+ * Everything shown is rendered directly by Sekar UI components (not images)
+ * so visitors can see and try the interactions. Eight representative
+ * categories cover forms, buttons, navigation, overlays, feedback, date &
+ * time, charts, and the rich text editor.
  */
 export function ComponentShowcase() {
   const { pick } = useLanguage();
+
+  const weekData = [
+    { label: pick({ id: "Sen", en: "Mon" }), value: 18 },
+    { label: pick({ id: "Sel", en: "Tue" }), value: 26 },
+    { label: pick({ id: "Rab", en: "Wed" }), value: 22 },
+    { label: pick({ id: "Kam", en: "Thu" }), value: 34 },
+    { label: pick({ id: "Jum", en: "Fri" }), value: 29 },
+    { label: pick({ id: "Sab", en: "Sat" }), value: 41 },
+    { label: pick({ id: "Min", en: "Sun" }), value: 36 },
+  ];
 
   return (
     <section className="flex flex-col gap-3">
@@ -39,11 +89,41 @@ export function ComponentShowcase() {
       </div>
 
       <div className="grid gap-3 md:grid-cols-2">
-        {/* Buttons & badges */}
-        <div className="k-panel flex flex-col gap-4 p-4">
-          <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
-            Button &amp; Badge
-          </span>
+        {/* 1. Form controls */}
+        <ShowcaseCard
+          title={{ id: "Kontrol form", en: "Form controls" }}
+          description={{
+            id: "Label, input, pencarian, dan switch dengan state terkelola.",
+            en: "Labels, inputs, search, and switches with managed state.",
+          }}
+        >
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="landing-email">Email</Label>
+            <Input id="landing-email" placeholder="sofronius@sekar.dev" />
+          </div>
+          <SearchField
+            placeholder={pick({ id: "Cari apa saja…", en: "Search anything…" })}
+            shortcut="⌘K"
+          />
+          <div className="flex items-center gap-3">
+            <Switch
+              defaultChecked
+              aria-label={pick({ id: "Notifikasi", en: "Notifications" })}
+            />
+            <span className="text-sm text-content-muted">
+              {pick({ id: "Notifikasi aktif", en: "Notifications on" })}
+            </span>
+          </div>
+        </ShowcaseCard>
+
+        {/* 2. Buttons & badges */}
+        <ShowcaseCard
+          title={{ id: "Tombol & badge", en: "Buttons & badges" }}
+          description={{
+            id: "Lima varian tombol dan enam varian badge semantik.",
+            en: "Five button variants and six semantic badge variants.",
+          }}
+        >
           <div className="flex flex-wrap items-center gap-2">
             <Button size="sm">
               <Plus className="h-3.5 w-3.5" />
@@ -82,59 +162,16 @@ export function ComponentShowcase() {
               Neutral
             </Badge>
           </div>
-        </div>
+        </ShowcaseCard>
 
-        {/* Form controls */}
-        <div className="k-panel flex flex-col gap-4 p-4">
-          <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
-            Form
-          </span>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="landing-email">Email</Label>
-            <Input id="landing-email" placeholder="sofronius@sekar.dev" />
-          </div>
-          <SearchField placeholder={pick({ id: "Cari apa saja…", en: "Search anything…" })} shortcut="⌘K" />
-          <div className="flex items-center gap-3">
-            <Switch defaultChecked aria-label="Notifications" />
-            <span className="text-sm text-content-muted">
-              {pick({ id: "Notifikasi aktif", en: "Notifications on" })}
-            </span>
-          </div>
-        </div>
-
-        {/* Feedback */}
-        <div className="k-panel flex flex-col gap-4 p-4">
-          <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
-            Progress &amp; Timeline
-          </span>
-          <Progress value={68} showValue />
-          <Timeline>
-            <TimelineItem
-              title="Order created"
-              description="#TRX-78492"
-              tone="success"
-              time="09:41"
-            />
-            <TimelineItem
-              title="Payment confirmed"
-              description="QRIS"
-              tone="default"
-              time="09:43"
-            />
-            <TimelineItem
-              title="Fulfilled"
-              description="Courier pickup"
-              tone="warning"
-              time="10:05"
-            />
-          </Timeline>
-        </div>
-
-        {/* Tabs */}
-        <div className="k-panel flex flex-col gap-4 p-4">
-          <span className="font-display text-[11px] font-semibold uppercase tracking-wider text-content-muted">
-            Tabs
-          </span>
+        {/* 3. Navigation */}
+        <ShowcaseCard
+          title={{ id: "Navigasi", en: "Navigation" }}
+          description={{
+            id: "Tab dengan peran ARIA tab/tabpanel dan navigasi keyboard.",
+            en: "Tabs with ARIA tab/tabpanel roles and keyboard navigation.",
+          }}
+        >
           <Tabs defaultValue="overview">
             <TabsList>
               <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -167,7 +204,133 @@ export function ComponentShowcase() {
               </p>
             </TabsContent>
           </Tabs>
-        </div>
+        </ShowcaseCard>
+
+        {/* 4. Overlay */}
+        <ShowcaseCard
+          title={{ id: "Overlay", en: "Overlay" }}
+          description={{
+            id: "Dialog modal dengan focus trap, Escape untuk menutup, dan label ARIA.",
+            en: "Modal dialog with focus trap, Escape to close, and ARIA labels.",
+          }}
+        >
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button size="sm" variant="secondary" className="w-fit">
+                {pick({ id: "Buka dialog", en: "Open dialog" })}
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>
+                  {pick({ id: "Konfirmasi pesanan", en: "Confirm order" })}
+                </DialogTitle>
+                <DialogDescription>
+                  {pick({
+                    id: "Fokus terkunci di dalam dialog, Escape menutup, dan atribut aria-modal aktif.",
+                    en: "Focus stays inside the dialog, Escape closes it, and aria-modal is set.",
+                  })}
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button size="sm" variant="secondary">
+                    {pick({ id: "Batal", en: "Cancel" })}
+                  </Button>
+                </DialogClose>
+                <DialogClose asChild>
+                  <Button size="sm">{pick({ id: "Lanjutkan", en: "Continue" })}</Button>
+                </DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </ShowcaseCard>
+
+        {/* 5. Feedback */}
+        <ShowcaseCard
+          title={{ id: "Feedback", en: "Feedback" }}
+          description={{
+            id: "Alert, progress, dan timeline untuk status dan riwayat.",
+            en: "Alert, progress, and timeline for status and history.",
+          }}
+        >
+          <Alert
+            variant="success"
+            title={pick({ id: "Pembayaran diterima", en: "Payment received" })}
+            description={pick({ id: "#TRX-78492 · QRIS", en: "#TRX-78492 · QRIS" })}
+          />
+          <Progress value={68} showValue />
+          <Timeline>
+            <TimelineItem
+              title={pick({ id: "Pesanan dibuat", en: "Order created" })}
+              description="#TRX-78492"
+              tone="success"
+              time="09:41"
+            />
+            <TimelineItem
+              title={pick({ id: "Pembayaran terkonfirmasi", en: "Payment confirmed" })}
+              description="QRIS"
+              tone="default"
+              time="09:43"
+            />
+          </Timeline>
+        </ShowcaseCard>
+
+        {/* 6. Date & time */}
+        <ShowcaseCard
+          title={{ id: "Tanggal & waktu", en: "Date & time" }}
+          description={{
+            id: "Input tanggal dan waktu dengan picker kustom yang aksesibel.",
+            en: "Date and time inputs with accessible custom pickers.",
+          }}
+        >
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="landing-date">{pick({ id: "Tanggal", en: "Date" })}</Label>
+              <DateInput id="landing-date" />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="landing-time">{pick({ id: "Waktu", en: "Time" })}</Label>
+              <TimeInput id="landing-time" />
+            </div>
+          </div>
+        </ShowcaseCard>
+
+        {/* 7. Charts */}
+        <ShowcaseCard
+          title={{ id: "Chart", en: "Charts" }}
+          description={{
+            id: "Bar chart SVG tanpa dependensi dengan tooltip dan navigasi keyboard.",
+            en: "Dependency-free SVG bar chart with tooltip and keyboard navigation.",
+          }}
+        >
+          <BarChart
+            data={weekData}
+            height={140}
+            ariaLabel={pick({
+              id: "Grafik batang jumlah transaksi per hari",
+              en: "Bar chart of transactions per day",
+            })}
+          />
+        </ShowcaseCard>
+
+        {/* 8. Rich text editing */}
+        <ShowcaseCard
+          title={{ id: "Rich text editor", en: "Rich text editing" }}
+          description={{
+            id: "Editor HTML dengan toolbar format dan sanitasi bawaan.",
+            en: "HTML editor with formatting toolbar and built-in sanitization.",
+          }}
+        >
+          <RichTextEditor
+            aria-label={pick({ id: "Contoh editor teks kaya", en: "Rich text editor example" })}
+            minHeight={100}
+            defaultValue={pick({
+              id: "<p>Tulis <strong>konten</strong> di sini.</p>",
+              en: "<p>Write <strong>content</strong> here.</p>",
+            })}
+          />
+        </ShowcaseCard>
       </div>
     </section>
   );

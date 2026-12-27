@@ -89,12 +89,12 @@ const currency = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 0,
 });
 
-/** Format rupiah tanpa desimal. */
+/** Format rupiah without decimals. */
 function money(value: number): string {
   return currency.format(value);
 }
 
-/** Format tanggal ISO sesuai bahasa aktif. */
+/** Format an ISO date according to the active language. */
 function formatDate(iso: string, lang: Language): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
     dateStyle: "medium",
@@ -102,7 +102,7 @@ function formatDate(iso: string, lang: Language): string {
   }).format(new Date(iso));
 }
 
-/** Badge status produk. */
+/** Product status badge. */
 function ProductStatusBadge({ status }: { status: ProductStatus }) {
   const { t } = useLanguage();
   return (
@@ -112,7 +112,7 @@ function ProductStatusBadge({ status }: { status: ProductStatus }) {
   );
 }
 
-/** Badge kategori produk. */
+/** Product category badge. */
 function CategoryBadge({ category }: { category: ProductCategory }) {
   const { t } = useLanguage();
   return (
@@ -122,7 +122,7 @@ function CategoryBadge({ category }: { category: ProductCategory }) {
   );
 }
 
-/** Nilai awal form add/edit produk. */
+/** Initial values for the product add/edit form. */
 interface ProductFormValues {
   name: string;
   sku: string;
@@ -134,9 +134,9 @@ interface ProductFormValues {
 }
 
 /**
- * Dialog untuk menambah atau mengedit produk.
+ * Dialog for adding or editing a product.
  *
- * Form demo: submit hanya memperbarui state lokal + toast (tanpa API).
+ * Demo form: submit only updates local state + shows a toast (no API).
  */
 function ProductDialog({
   open,
@@ -305,10 +305,10 @@ function ProductDialog({
 }
 
 /**
- * Halaman management produk.
+ * Product management page.
  *
- * Menampilkan metrik katalog, tabel produk dengan filter kategori/status,
- * aksi add/edit/duplicate/archive/delete, dan detail produk.
+ * Displays catalog metrics, a product table with category/status filters,
+ * add/edit/duplicate/archive/delete actions, and product details.
  */
 export function Products() {
   const { id: rawId } = useParams<{ id?: string }>();
@@ -670,7 +670,7 @@ export function Products() {
   );
 }
 
-/** Detail satu produk. */
+/** Details for a single product. */
 function ProductDetail({
   product,
   onBack,

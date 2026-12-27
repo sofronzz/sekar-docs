@@ -5,9 +5,9 @@ import { useLanguage } from "../../i18n";
 import type { PagePreviewProps } from "./types";
 
 /**
- * Kerangka halaman sistem (error / coming soon).
+ * Shell for system pages (error / coming soon).
  *
- * Menampilkan kode besar, ikon, judul, deskripsi, dan slot aksi di tengah panel.
+ * Renders the large code, icon, title, description, and an actions slot centered in the panel.
  */
 function SystemPage({
   icon,
@@ -37,7 +37,7 @@ function SystemPage({
   );
 }
 
-/** Halaman 404 — halaman tidak ditemukan. */
+/** 404 page — page not found. */
 export function NotFoundPage({ onNavigate }: PagePreviewProps) {
   const { t } = useLanguage();
   return (
@@ -55,7 +55,7 @@ export function NotFoundPage({ onNavigate }: PagePreviewProps) {
   );
 }
 
-/** Halaman 500 — kesalahan server. */
+/** 500 page — server error. */
 export function ServerErrorPage({ onNavigate }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -79,7 +79,7 @@ export function ServerErrorPage({ onNavigate }: PagePreviewProps) {
   );
 }
 
-/** Halaman 503 — layanan dalam pemeliharaan. */
+/** 503 page — service under maintenance. */
 export function MaintenancePage({ onNavigate }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -103,7 +103,7 @@ export function MaintenancePage({ onNavigate }: PagePreviewProps) {
   );
 }
 
-/** Halaman Coming Soon — fitur yang belum rilis. */
+/** Coming Soon page — unreleased feature. */
 export function ComingSoonPage({ onNavigate }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();

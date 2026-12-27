@@ -14,24 +14,24 @@ import {
 } from "./system-pages";
 import type { PageExampleComponent } from "./types";
 
-/** Kelompok contoh halaman di menu Pages. */
+/** Groups of page examples in the Pages menu. */
 export type PageGroup = "Auth" | "Error" | "Other";
 
-/** Satu contoh halaman yang bisa dipreview. */
+/** One previewable page example. */
 export interface PageExample {
-  /** Slug unik. */
+  /** Unique slug. */
   id: string;
-  /** Nama tampilan. */
+  /** Display name. */
   name: Localized;
-  /** Kelompok halaman. */
+  /** Page group. */
   group: PageGroup;
-  /** Deskripsi singkat. */
+  /** Short description. */
   description: Localized;
-  /** Komponen preview halaman. */
+  /** Page preview component. */
   preview: PageExampleComponent;
 }
 
-/** Daftar seluruh contoh halaman. */
+/** List of all page examples. */
 export const PAGE_EXAMPLES: PageExample[] = [
   // Auth
   {
@@ -130,7 +130,7 @@ export const PAGE_EXAMPLES: PageExample[] = [
   },
 ];
 
-/** Cari satu contoh halaman berdasarkan id. */
+/** Find a page example by id. */
 export function findPageExample(id: string): PageExample | undefined {
   return PAGE_EXAMPLES.find((example) => example.id === id);
 }

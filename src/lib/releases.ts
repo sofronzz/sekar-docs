@@ -1,39 +1,39 @@
 import * as React from "react";
 import snapshot from "../generated/releases.json";
 
-/** Data satu rilis Sekar UI hasil normalisasi payload GitHub Releases. */
+/** Normalized Sekar UI release data from the GitHub Releases payload. */
 export interface ReleaseInfo {
   id: number;
-  /** Tag git, mis. `v1.3.0`. */
+  /** Git tag, e.g. `v1.3.0`. */
   tag: string;
-  /** Nama rilis bila diisi di GitHub. */
+  /** Release name if set on GitHub. */
   name: string | null;
-  /** URL halaman rilis di GitHub. */
+  /** URL of the release page on GitHub. */
   url: string;
-  /** Tanggal publikasi ISO 8601. */
+  /** Publication date in ISO 8601. */
   publishedAt: string;
-  /** True untuk pre-release (beta/rc). */
+  /** True for pre-releases (beta/rc). */
   prerelease: boolean;
-  /** Hanya ada di payload API; draft tidak ditampilkan. */
+  /** Only present in the API payload; drafts are not displayed. */
   draft: boolean;
-  /** Catatan rilis dalam format Markdown. */
+  /** Release notes in Markdown. */
   body: string;
 }
 
-/** Status pengambilan data rilis live. */
+/** Status of the live release data fetch. */
 export type ReleasesStatus = "idle" | "loading" | "ready" | "error";
 
-/** State yang dikonsumsi komponen lewat `useReleases`. */
+/** State consumed by components via `useReleases`. */
 export interface ReleasesState {
   releases: ReleaseInfo[];
-  /** `snapshot` = hasil build-time, `live` = hasil fetch browser. */
+  /** `snapshot` = build-time result, `live` = browser fetch result. */
   source: "snapshot" | "live";
   status: ReleasesStatus;
   error: string | null;
   lastCheckedAt: number | null;
 }
 
-/** Endpoint publik GitHub Releases (CORS terbuka, tanpa token). */
+/** Public GitHub Releases endpoint (CORS open, no token). */
 export const GITHUB_RELEASES_API =
   "https://api.github.com/repos/sofronzz/sekar-ui/releases?per_page=30";
 
@@ -43,7 +43,7 @@ const FETCH_TIMEOUT_MS = 8000;
 
 type SnapshotFile = { fetchedAt?: string; releases?: ReleaseInfo[] };
 
-/** Normalisasi satu item payload GitHub Releases menjadi `ReleaseInfo`. */
+/** Normalize a single GitHub Releases payload item into a `ReleaseInfo`. */
 export function normalizeRelease(raw: Record<string, unknown>): ReleaseInfo {
   return {
     id: typeof raw.id === "number" ? raw.id : 0,
@@ -57,15 +57,15 @@ export function normalizeRelease(raw: Record<string, unknown>): ReleaseInfo {
   };
 }
 
-/** Buang awalan `v` dari tag agar menjadi versi semver (`1.3.0`). */
+/** Strip the leading `v` from a tag so it becomes a semver version (`1.3.0`). */
 export function normalizeTag(tag: string): string {
   return tag.replace(/^v/i, "").trim();
 }
 
 /**
- * Bandingkan dua tag/versi semver, termasuk suffix pre-release.
+ * Compare two semver tags/versions, including pre-release suffixes.
  *
- * @returns angka negatif bila `a` lebih lama, positif bila `a` lebih baru.
+ * @returns a negative number if `a` is older, positive if `a` is newer.
  */
 export function compareVersions(a: string, b: string): number {
   const parse = (value: string) => {
@@ -87,7 +87,7 @@ export function compareVersions(a: string, b: string): number {
   return left.pre.localeCompare(right.pre, undefined, { numeric: true });
 }
 
-/** Urutkan rilis dari versi terbaru ke terlama. */
+/** Sort releases from newest version to oldest. */
 export function sortReleases(releases: ReleaseInfo[]): ReleaseInfo[] {
   return [...releases].sort(
     (a, b) =>
@@ -95,19 +95,19 @@ export function sortReleases(releases: ReleaseInfo[]): ReleaseInfo[] {
   );
 }
 
-/** Ambil rilis stabil (bukan pre-release/draft) terbaru. */
+/** Get the latest stable (non-pre-release/draft) release. */
 export function getLatestStableRelease(releases: ReleaseInfo[]): ReleaseInfo | null {
   const sorted = sortReleases(releases.filter((release) => !release.prerelease && !release.draft));
   return sorted[0] ?? null;
 }
 
-/** Ambil versi semver rilis stabil terbaru, atau `null` bila tidak ada. */
+/** Get the latest stable semver version, or `null` if none exists. */
 export function getLatestStableVersion(releases: ReleaseInfo[]): string | null {
   const latest = getLatestStableRelease(releases);
   return latest ? normalizeTag(latest.tag) : null;
 }
 
-/** Potong markdown rilis menjadi ringkasan teks satu paragraf (untuk callout). */
+/** Trim release markdown down to a one-paragraph text summary (for callouts). */
 export function summarizeReleaseBody(body: string): string {
   const firstParagraph = body
     .split(/\n\s*\n/)
@@ -123,7 +123,7 @@ export function summarizeReleaseBody(body: string): string {
     .trim();
 }
 
-/** Format tanggal rilis sesuai locale bahasa aktif. */
+/** Format a release date according to the active language locale. */
 export function formatReleaseDate(iso: string, lang: "id" | "en"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
@@ -151,13 +151,13 @@ const snapshotReleases: ReleaseInfo[] = isReleaseList((snapshot as SnapshotFile)
   ? sortReleases((snapshot as SnapshotFile).releases as ReleaseInfo[])
   : [];
 
-/** Versi stabil terbaru dari snapshot build-time (selalu tersedia synchronous). */
+/** Latest stable version from the build-time snapshot (always available synchronously). */
 export const SNAPSHOT_LATEST_VERSION = getLatestStableVersion(snapshotReleases) ?? "1.3.0";
 
-/** Snapshot rilis hasil build-time. */
+/** Release snapshot generated at build time. */
 export const RELEASES_SNAPSHOT: ReleaseInfo[] = snapshotReleases;
 
-/** Pilih daftar rilis yang versi terbarunya lebih baru. */
+/** Pick the release list whose latest version is newer. */
 function pickNewer(a: ReleaseInfo[], b: ReleaseInfo[] | null): ReleaseInfo[] {
   if (!b || b.length === 0) return a;
   if (a.length === 0) return b;
@@ -198,11 +198,11 @@ function writeCache(releases: ReleaseInfo[]): void {
     const entry: CacheEntry = { timestamp: Date.now(), releases };
     window.sessionStorage.setItem(CACHE_KEY, JSON.stringify(entry));
   } catch {
-    // Cache gagal ditulis (storage penuh/private mode) — abaikan.
+    // Cache write failed (storage full/private mode) — ignore.
   }
 }
 
-/** Fetch rilis langsung dari GitHub API dengan timeout & validasi payload. */
+/** Fetch releases directly from the GitHub API with timeout & payload validation. */
 async function fetchLiveReleases(): Promise<ReleaseInfo[]> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -254,10 +254,10 @@ function getState(): ReleasesState {
 }
 
 /**
- * Segarkan data rilis dari GitHub (best-effort).
+ * Refresh release data from GitHub (best-effort).
  *
- * Memakai cache `sessionStorage` bila masih segar, kecuali `force` bernilai
- * true. Bila fetch gagal, data sebelumnya (snapshot/live) dipertahankan.
+ * Uses the `sessionStorage` cache when still fresh, unless `force` is true.
+ * If the fetch fails, the previous data (snapshot/live) is kept.
  */
 export async function refreshReleases(force = false): Promise<void> {
   if (inflight) return inflight;
@@ -302,8 +302,8 @@ export async function refreshReleases(force = false): Promise<void> {
 }
 
 /**
- * Hook data rilis Sekar UI: render awal memakai snapshot build-time, lalu
- * otomatis refresh ke GitHub API di browser (dengan cache & fallback).
+ * Sekar UI release data hook: initial render uses the build-time snapshot,
+ * then automatically refreshes from the GitHub API in the browser (with cache & fallback).
  */
 export function useReleases(): ReleasesState & { refresh: (force?: boolean) => void } {
   const current = React.useSyncExternalStore(subscribe, getState, getState);
@@ -322,15 +322,15 @@ export function useReleases(): ReleasesState & { refresh: (force?: boolean) => v
 }
 
 /**
- * Hook versi stabil terbaru Sekar UI (dari snapshot lalu di-update live).
- * Dipakai untuk badge versi di navbar/footer dan eyebrow hero.
+ * Hook for the latest stable Sekar UI version (from snapshot, then updated live).
+ * Used for the version badge in the navbar/footer and the hero eyebrow.
  */
 export function useLatestVersion(): string {
   const { releases } = useReleases();
   return getLatestStableVersion(releases) ?? SNAPSHOT_LATEST_VERSION;
 }
 
-/** Hanya untuk test: reset state & cache modul. */
+/** For tests only: reset module state & cache. */
 export function __resetReleasesStateForTests(): void {
   state = {
     releases: snapshotReleases,
@@ -343,7 +343,7 @@ export function __resetReleasesStateForTests(): void {
   for (const listener of listeners) listener();
 }
 
-/** Hanya untuk test: baca state modul saat ini. */
+/** For tests only: read the current module state. */
 export function __getReleasesStateForTests(): ReleasesState {
   return state;
 }

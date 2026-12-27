@@ -31,7 +31,7 @@ import {
 } from "../content";
 import { useLatestVersion, useReleases } from "../../lib/releases";
 
-/** Satu kartu topik di peta dokumentasi. */
+/** One topic card in the documentation map. */
 interface TopicCard {
   id: string;
   to: string;
@@ -40,15 +40,15 @@ interface TopicCard {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-/** Jumlah ikon custom yang dibundel package Sekar UI. */
-const ICON_COUNT = "50+";
+/** Number of custom icons bundled with the Sekar UI package. */
+const ICON_COUNT = "60+";
 
 /**
- * Halaman intro dokumentasi Sekar UI (`/docs`).
+ * Sekar UI documentation intro page (`/docs`).
  *
- * Berfungsi seperti landing page docs library UI lain: memperkenalkan Sekar UI,
- * menampilkan perintah install, statistik singkat package, peta topik
- * dokumentasi, quick start, dan highlight rilis terbaru dari GitHub.
+ * Works like a landing page for other UI library docs: introduces Sekar UI,
+ * shows the install command, brief package stats, the documentation topic map,
+ * a quick start, and latest release highlights from GitHub.
  */
 export function DocsHome() {
   const { pick, lang, t } = useLanguage();
@@ -77,6 +77,10 @@ export function DocsHome() {
       "rich-text-editor": Edit,
       datatable: LayoutDashboard,
       nextjs: Globe,
+      vite: Code,
+      "dark-mode": Sparkles,
+      localization: Globe,
+      composition: Layers,
     };
     const items: TopicCard[] = [];
     if (gettingStarted) {
@@ -117,13 +121,13 @@ export function DocsHome() {
   const stats = [
     { value: String(COMPONENT_DOCS.length), label: t("docsHome.statComponents") },
     { value: ICON_COUNT, label: t("docsHome.statIcons") },
-    { value: "200+", label: t("docsHome.statTokens") },
+    { value: "170+", label: t("docsHome.statTokens") },
     { value: String(stableReleases.length || 1), label: t("docsHome.statReleases") },
   ];
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Hero dokumentasi */}
+      {/* Docs hero */}
       <section className="k-panel grid gap-5 p-5 md:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -217,7 +221,7 @@ export function DocsHome() {
                 href={SITE.releasesUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs text-content-muted underline decoration-2 underline-offset-2 hover:text-content"
+                className="rounded-sm text-xs text-content-muted underline decoration-2 underline-offset-2 hover:text-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
               >
                 GitHub
               </a>
@@ -229,7 +233,7 @@ export function DocsHome() {
         </div>
       </section>
 
-      {/* Peta topik dokumentasi */}
+      {/* Documentation topic map */}
       <section className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <h2 className="font-display text-lg font-bold tracking-tight text-content">

@@ -2,13 +2,13 @@ import type { Localized } from "../../i18n";
 import type { DocBlock } from "../content";
 
 /**
- * Ubah teks menjadi slug yang aman dipakai sebagai `id` HTML.
+ * Turn text into a slug safe to use as an HTML `id`.
  *
- * Slug selalu dihitung dari teks bahasa Inggris agar `id` stabil saat bahasa
- * aktif diganti.
+ * Slugs are always computed from the English text so the `id` stays stable
+ * when the active language changes.
  *
- * @param text Teks judul.
- * @returns Slug huruf kecil dipisah tanda hubung.
+ * @param text Heading text.
+ * @returns Lowercase slug separated by hyphens.
  */
 export function slugify(text: string): string {
   return text
@@ -19,27 +19,27 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Satu heading yang terdaftar beserta indeks bloknya. */
+/** One registered heading together with its block index. */
 export interface CollectedHeading {
-  /** `id` elemen heading tujuan. */
+  /** `id` of the target heading element. */
   id: string;
-  /** Judul yang ditampilkan (dwibahasa). */
+  /** Displayed title (bilingual). */
   title: Localized;
-  /** Kedalaman heading (2 untuk h2, 3 untuk h3). */
+  /** Heading depth (2 for h2, 3 for h3). */
   depth: 2 | 3;
-  /** Indeks blok di array `DocBlock`, dipakai untuk menyuntik `id` saat render. */
+  /** Block index in the `DocBlock` array, used to inject the `id` at render time. */
   blockIndex: number;
 }
 
 /**
- * Kumpulkan seluruh heading (`h2`/`h3`) dari daftar blok docs.
+ * Collect all headings (`h2`/`h3`) from a list of docs blocks.
  *
- * Setiap `id` diberi prefix section agar unik lintas halaman, dan heading
- * dengan teks sama dalam satu halaman diberi suffix angka.
+ * Each `id` is prefixed with the section so it is unique across pages, and
+ * headings with the same text on one page get a numeric suffix.
  *
- * @param blocks Daftar blok konten section.
- * @param prefix Prefix unik (biasanya id section).
- * @returns Heading berurutan sesuai posisi blok.
+ * @param blocks List of section content blocks.
+ * @param prefix Unique prefix (usually the section id).
+ * @returns Headings in order of block position.
  */
 export function collectHeadings(blocks: DocBlock[], prefix: string): CollectedHeading[] {
   const seen = new Map<string, number>();

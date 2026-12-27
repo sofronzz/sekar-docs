@@ -7,10 +7,10 @@ import { findPageExample } from "./registry";
 import { APP_PAGE_PATH, type AppPageId } from "./types";
 
 /**
- * Preview satu contoh halaman.
+ * Preview of a single page example.
  *
- * Menampilkan header (nama, deskripsi, tombol kembali) lalu komponen
- * halaman contoh. `onSelectExample` dipakai untuk lompat antar halaman auth.
+ * Renders the header (name, description, back button) followed by the example
+ * page component. `onSelectExample` is used to jump between auth pages.
  */
 export function PagePreview() {
   const { pageId = "" } = useParams<{ pageId?: string }>();

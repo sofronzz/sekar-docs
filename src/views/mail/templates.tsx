@@ -12,10 +12,10 @@ import { CheckCircle, Download, Lock, Package, SekarLogo } from "@sofronzz/sekar
 import { useLanguage } from "../../i18n";
 
 /**
- * Bingkai email bersama: header brand, area konten, dan footer.
+ * Shared email frame: brand header, content area, and footer.
  *
- * Dipakai semua template agar tampilan preview konsisten. Ini preview visual,
- * bukan HTML email production (tanpa inline style/table layout).
+ * Used by every template so the preview stays consistent. This is a visual
+ * preview, not production email HTML (no inline styles/table layout).
  */
 function EmailLayout({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
@@ -43,7 +43,7 @@ function EmailLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Judul + paragraf pembuka yang dipakai banyak template. */
+/** Title + intro paragraph used by many templates. */
 function Intro({ title, body }: { title: string; body: string }) {
   return (
     <div className="flex flex-col gap-2">
@@ -53,7 +53,7 @@ function Intro({ title, body }: { title: string; body: string }) {
   );
 }
 
-/** Template email selamat datang / onboarding. */
+/** Welcome / onboarding email template. */
 export function WelcomeEmail() {
   const { t } = useLanguage();
   const steps = [
@@ -91,7 +91,7 @@ export function WelcomeEmail() {
   );
 }
 
-/** Template email reset password. */
+/** Password reset email template. */
 export function ResetPasswordEmail() {
   const { t } = useLanguage();
   return (
@@ -122,7 +122,7 @@ export function ResetPasswordEmail() {
   );
 }
 
-/** Template email invoice / receipt. */
+/** Invoice / receipt email template. */
 export function InvoiceEmail() {
   const { t } = useLanguage();
   const items = [
@@ -183,7 +183,7 @@ export function InvoiceEmail() {
   );
 }
 
-/** Template email status pengiriman pesanan. */
+/** Order shipping status email template. */
 export function ShippingEmail() {
   const { t } = useLanguage();
   return (
@@ -231,7 +231,7 @@ export function ShippingEmail() {
   );
 }
 
-/** Template email promo / newsletter. */
+/** Promo / newsletter email template. */
 export function PromoEmail() {
   const { t } = useLanguage();
   const products = [

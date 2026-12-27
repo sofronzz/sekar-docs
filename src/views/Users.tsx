@@ -87,7 +87,7 @@ const ROLE_PERMISSION: Record<UserRole, MessageKey> = {
   viewer: "users.perm.viewer",
 };
 
-/** Format tanggal ISO sesuai bahasa aktif. */
+/** Format an ISO date according to the active language. */
 function formatDate(iso: string | undefined, lang: Language): string {
   if (!iso) return "—";
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
@@ -96,7 +96,7 @@ function formatDate(iso: string | undefined, lang: Language): string {
   }).format(new Date(iso));
 }
 
-/** Badge role pengguna. */
+/** User role badge. */
 function RoleBadge({ role }: { role: UserRole }) {
   const { t } = useLanguage();
   return (
@@ -106,7 +106,7 @@ function RoleBadge({ role }: { role: UserRole }) {
   );
 }
 
-/** Badge status akun pengguna. */
+/** User account status badge. */
 function StatusBadge({ status }: { status: UserStatus }) {
   const { t } = useLanguage();
   return (
@@ -116,7 +116,7 @@ function StatusBadge({ status }: { status: UserStatus }) {
   );
 }
 
-/** Nilai awal form invite / edit. */
+/** Initial values for the invite / edit form. */
 interface UserFormValues {
   name: string;
   email: string;
@@ -125,9 +125,9 @@ interface UserFormValues {
 }
 
 /**
- * Dialog untuk mengundang pengguna baru atau mengedit pengguna.
+ * Dialog for inviting a new user or editing an existing one.
  *
- * Form demo: submit hanya memperbarui state lokal + toast (tanpa API).
+ * Demo form: submit only updates local state + shows a toast (no API).
  */
 function UserDialog({
   open,
@@ -245,10 +245,10 @@ function UserDialog({
 }
 
 /**
- * Halaman management pengguna.
+ * User management page.
  *
- * Berisi ringkasan akun, tabel pengguna dengan filter role/status, aksi
- * invite/edit, suspend/activate, reset password, dan detail pengguna.
+ * Contains an account summary, a user table with role/status filters,
+ * invite/edit, suspend/activate, reset password actions, and user details.
  */
 export function Users() {
   const { id: rawId } = useParams<{ id?: string }>();
@@ -579,7 +579,7 @@ export function Users() {
   );
 }
 
-/** Detail satu pengguna. */
+/** Details for a single user. */
 function UserDetail({
   user,
   onBack,

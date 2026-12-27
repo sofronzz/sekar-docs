@@ -25,7 +25,7 @@ const ComponentDetailPage = React.lazy(() =>
   })),
 );
 
-/** Fallback loading sederhana saat chunk dashboard/docs dimuat. */
+/** Simple loading fallback while the dashboard/docs chunk loads. */
 function LoadingScreen() {
   return (
     <div className="relative z-10 mx-auto max-w-6xl p-4">
@@ -37,8 +37,8 @@ function LoadingScreen() {
 }
 
 /**
- * Root aplikasi: provider global + router situs publik (landing & docs)
- * serta dashboard preview di bawah `/preview`.
+ * Root of the application: global providers + public site router (landing & docs)
+ * plus the preview dashboard under `/preview`.
  */
 export function App() {
   return (

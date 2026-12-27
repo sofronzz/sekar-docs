@@ -1,8 +1,8 @@
 /**
- * Contoh kode pemakaian per komponen (kunci = `ComponentDoc.id`).
+ * Usage code examples per component (key = `ComponentDoc.id`).
  *
- * Ditampilkan di bagian "Cara pakai" pada halaman Components, jadi cukup
- * salin dan sesuaikan props-nya dengan data aplikasi.
+ * Displayed in the "Usage" section on the Components page, so just copy
+ * and adjust the props to match your application data.
  */
 export const COMPONENT_USAGE: Record<string, string> = {
   grid: `import { Grid, GridItem } from "@sofronzz/sekar-ui";
@@ -13,7 +13,7 @@ export const COMPONENT_USAGE: Record<string, string> = {
 </Grid>
 
 // cols: 1 | 2 | 3 | 4 | 6 | 12, gap: "none" | "xs" | "sm" | "md" | "lg" | "xl"
-// GridItem: span, sm, md, lg, xl untuk breakpoint responsif`,
+// GridItem: span, sm, md, lg, xl for responsive breakpoints`,
 
   button: `import { Button } from "@sofronzz/sekar-ui";
 import { Plus } from "@sofronzz/sekar-ui";
@@ -52,7 +52,7 @@ import { Plus } from "@sofronzz/sekar-ui";
 <Label htmlFor="email">Email</Label>
 <Input id="email" placeholder="email@domain.com" />
 
-// Label otomatis huruf kapital + tracking; hubungkan lewat htmlFor = id input.`,
+// Label automatically applies uppercase + tracking; connect it via htmlFor = input id.`,
 
   separator: `import { Separator } from "@sofronzz/sekar-ui";
 
@@ -70,7 +70,7 @@ import { Plus } from "@sofronzz/sekar-ui";
 <Spinner />
 <Spinner size={24} label="Memuat data" />
 
-// Di atas tombol gelap/berwarna: <Spinner size={16} tone="current" />`,
+// On dark/colored buttons: <Spinner size={16} tone="current" />`,
 
   switch: `import { Switch } from "@sofronzz/sekar-ui";
 
@@ -178,7 +178,7 @@ const [checked, setChecked] = React.useState(false);
   </SheetContent>
 </Sheet>`,
 
-  toast: `// Bungkus aplikasi dengan <ToastProvider> sekali di root.
+  toast: `// Wrap the app with <ToastProvider> once at the root.
 import { ToastProvider, useToast, Button } from "@sofronzz/sekar-ui";
 
 function SimpanButton() {
@@ -194,11 +194,11 @@ function SimpanButton() {
   );
 }
 
-// variant: "default" | "success" | "danger", opsional duration (ms)`,
+// variant: "default" | "success" | "danger", optional duration (ms)`,
 
   tooltip: `import { Tooltip, TooltipTrigger, TooltipContent, Button } from "@sofronzz/sekar-ui";
 
-// Bungkus aplikasi dengan <TooltipProvider> sekali di root.
+// Wrap the app with <TooltipProvider> once at the root.
 <Tooltip>
   <TooltipTrigger asChild>
     <Button variant="outline">Arahkan kursor</Button>
@@ -275,18 +275,18 @@ const columns: DataTableColumn<Row>[] = [
     key: "amount",
     header: "Amount",
     align: "right",
-    // accessor numerik agar sorting nominal benar
+    // numeric accessor so amount sorting works correctly
     accessor: (row) => Number(row.amount.replace(/\\D/g, "")),
     render: (row) => row.amount,
   },
 ];
 
 const filters: DataTableFilter<Row>[] = [
-  // 1. Opsi manual
+  // 1. Manual options
   { key: "status", label: "Status", options: ["Success", "Pending"] },
-  // 2. Opsi otomatis dari nilai unik data
+  // 2. Auto-derived options from unique data values
   { key: "role", label: "Role" },
-  // 3. Predikat kustom (mis. rentang nominal)
+  // 3. Custom predicate (e.g. amount range)
   {
     key: "amount",
     label: "Amount",
@@ -314,8 +314,8 @@ const filters: DataTableFilter<Row>[] = [
   emptyMessage="Tidak ada data"
 />
 
-// Mode controlled + server-side: state dipegang parent, baris dari API
-// tidak di-sort/slice/filter ulang oleh DataTable.
+// Controlled + server-side mode: the parent owns state and rows from the API
+// are not re-sorted/sliced/filtered by DataTable.
 const [sort, setSort] = React.useState<DataTableSort | null>(null);
 const [page, setPage] = React.useState(1);
 const [pageSize, setPageSize] = React.useState(10);
@@ -396,7 +396,7 @@ const data = [
   <TabsContent value="activity">Konten aktivitas…</TabsContent>
 </Tabs>
 
-// Terkontrol: <Tabs value={tab} onValueChange={setTab}>`,
+// Controlled: <Tabs value={tab} onValueChange={setTab}>`,
 
   "description-list": `import { DescriptionList, DescriptionItem } from "@sofronzz/sekar-ui";
 
@@ -450,7 +450,7 @@ const [files, setFiles] = useState<File[]>([]);
   maxFiles={5}
 />
 
-// Properti: value, defaultValue, onChange(files), accept, multiple,
+// Props: value, defaultValue, onChange(files), accept, multiple,
 // maxSizeMb, maxFiles, disabled, label, hint, buttonLabel, messages`,
 
   "rich-text-editor": `import { useState } from "react";
@@ -465,12 +465,12 @@ const [html, setHtml] = useState("<p>Halo <strong>Sekar</strong>!</p>");
   minHeight={240}
 />
 
-// Render di luar editor memakai class .k-prose
+// Render outside the editor using the .k-prose class
 <article className="k-prose" dangerouslySetInnerHTML={{ __html: html }} />
 
-// Integrasi Quill / TinyMCE / Summernote: bungkus dengan class
+// Quill / TinyMCE / Summernote integration: wrap with the class
 // .k-editor-quill / .k-editor-tinymce / .k-editor-summernote
-// dan pakai .k-editor-content pada area kontennya.`,
+// and use .k-editor-content on the editable area.`,
 
   textarea: `import { Textarea, Label } from "@sofronzz/sekar-ui";
 
@@ -519,10 +519,10 @@ const [date, setDate] = React.useState("");
 <DateInput
   id="tanggal"
   value={date}
-  onChange={setDate} // nilai ISO: "yyyy-mm-dd"
+  onChange={setDate} // ISO value: "yyyy-mm-dd"
 />
 
-// defaultValue="2026-12-14" untuk mode tidak terkontrol`,
+// defaultValue="2026-12-14" for uncontrolled mode`,
 
   "time-input": `import { TimeInput, Label } from "@sofronzz/sekar-ui";
 
@@ -553,7 +553,7 @@ const [city, setCity] = React.useState("jakarta");
 
   alert: `import { Alert, AlertTitle, AlertDescription, AlertAction } from "@sofronzz/sekar-ui";
 
-// Properti ringkas
+// Compact props
 <Alert
   variant="success"
   title="Tersimpan"
@@ -562,7 +562,7 @@ const [city, setCity] = React.useState("jakarta");
   onClose={() => setClosed(true)}
 />
 
-// Komposisi
+// Composition
 <Alert variant="warning">
   <AlertTitle>Verifikasi diperlukan</AlertTitle>
   <AlertDescription>Verifikasi akun sebelum pencairan dana.</AlertDescription>
@@ -571,7 +571,7 @@ const [city, setCity] = React.useState("jakarta");
   </AlertAction>
 </Alert>
 
-// variant: "info" | "success" | "warning" | "danger"; ada prop icon={false} dan closeLabel`,
+// variant: "info" | "success" | "warning" | "danger"; supports icon={false} and closeLabel`,
 
   accordion: `import {
   Accordion,
@@ -591,7 +591,7 @@ const [city, setCity] = React.useState("jakarta");
   </AccordionItem>
 </Accordion>
 
-// type="multiple" dengan value string[] / defaultValue string[]`,
+// type="multiple" with value string[] / defaultValue string[]`,
 
   collapsible: `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@sofronzz/sekar-ui";
 
@@ -612,7 +612,7 @@ const [city, setCity] = React.useState("jakarta");
   CarouselItem,
 } from "@sofronzz/sekar-ui";
 
-// Mode dengan tombol prev/next + indikator bawah
+// Mode with prev/next buttons + bottom indicators
 <Carousel controls="both" loop>
   <CarouselContent>
     {slides.map((slide) => (
@@ -621,14 +621,14 @@ const [city, setCity] = React.useState("jakarta");
   </CarouselContent>
 </Carousel>
 
-// Mode tanpa tombol, tetap dengan indikator bawah
+// Mode without buttons, still with bottom indicators
 <Carousel controls="dots">
   <CarouselContent>...</CarouselContent>
 </Carousel>
 
 // controls: "none" | "buttons" | "dots" | "both"
-// Kontrol manual juga bisa: <CarouselPrevious />, <CarouselNext />, <CarouselDots />
-// CarouselItem default basis-full; override className="basis-1/2" untuk multi-slide`,
+// Manual controls are also available: <CarouselPrevious />, <CarouselNext />, <CarouselDots />
+// CarouselItem defaults to basis-full; override className="basis-1/2" for multi-slide`,
 
   "code-block": `import { CodeBlock } from "@sofronzz/sekar-ui";
 
@@ -638,7 +638,7 @@ const [city, setCity] = React.useState("jakarta");
   labels={{ copy: "Salin", copied: "Tersalin!", copyAria: "Salin ke clipboard" }}
 />
 
-// variant="flat" untuk gaya border tipis tanpa shadow pop`,
+// variant="flat" for a thin border style without pop shadow`,
 
   avatar: `import { Avatar, AvatarGroup } from "@sofronzz/sekar-ui";
 
@@ -690,16 +690,16 @@ const [city, setCity] = React.useState("jakarta");
   </label>
 </RadioGroup>
 
-// Mendukung name/required untuk form native dan navigasi ArrowUp/Down.`,
+// Supports name/required for native forms and ArrowUp/Down navigation.`,
 
   slider: `import { Slider } from "@sofronzz/sekar-ui";
 
 <Slider defaultValue={[40]} max={100} step={5} onValueChange={setValue} aria-label="Volume" />
 
-// Rentang dengan dua thumb:
+// Range with two thumbs:
 <Slider defaultValue={[20, 80]} max={100} aria-label="Rentang harga" />
 
-// Selalu beri aria-label / aria-labelledby — diteruskan ke setiap thumb.`,
+// Always provide aria-label / aria-labelledby — forwarded to each thumb.`,
 
   popover: `import { Popover, PopoverTrigger, PopoverContent } from "@sofronzz/sekar-ui";
 
@@ -712,7 +712,7 @@ const [city, setCity] = React.useState("jakarta");
   </PopoverContent>
 </Popover>
 
-// Beri accessible name pada PopoverContent (aria-label / aria-labelledby).`,
+// Provide an accessible name on PopoverContent (aria-label / aria-labelledby).`,
 
   "hover-card": `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@sofronzz/sekar-ui";
 
@@ -731,7 +731,7 @@ const [city, setCity] = React.useState("jakarta");
 </ScrollArea>
 
 // orientation: "vertical" (default) | "horizontal" | "both"
-// Primitif low-level juga diekspor: ScrollAreaViewport, ScrollAreaScrollbar, ScrollAreaThumb`,
+// Low-level primitives are also exported: ScrollAreaViewport, ScrollAreaScrollbar, ScrollAreaThumb`,
 
   "context-menu": `import {
   ContextMenu,
@@ -789,7 +789,7 @@ const [city, setCity] = React.useState("jakarta");
   name="period"
 />
 
-// Saat name="period", submit input hidden period-start dan period-end.`,
+// With name="period", submits hidden inputs period-start and period-end.`,
 
   "command-palette": `import { CommandPalette } from "@sofronzz/sekar-ui";
 
@@ -805,7 +805,7 @@ const items = [
   onSelect={(item) => run(item.id)}
 />
 
-// Navigasi: ArrowUp/Down, Home/End, Enter untuk memilih, Escape menutup.`,
+// Navigation: ArrowUp/Down, Home/End, Enter to select, Escape to close.`,
 
   resizable: `import {
   ResizablePanelGroup,
@@ -819,7 +819,7 @@ const items = [
   <ResizablePanel defaultSize={60} minSize={20}>Panel kanan</ResizablePanel>
 </ResizablePanelGroup>
 
-// orientation: "horizontal" | "vertical"; handle bisa di-resize via keyboard Arrow keys.`,
+// orientation: "horizontal" | "vertical"; the handle can be resized via keyboard Arrow keys.`,
 
   "tree-view": `import { TreeView } from "@sofronzz/sekar-ui";
 

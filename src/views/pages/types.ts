@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-/** ID halaman aplikasi yang bisa dipreview dari menu Pages. */
+/** App page IDs that can be previewed from the Pages menu. */
 export type AppPageId =
   | "dashboard"
   | "transactions"
@@ -8,7 +8,7 @@ export type AppPageId =
   | "analytics"
   | "settings";
 
-/** Path route untuk halaman aplikasi (dipakai link dari contoh halaman). */
+/** Route paths for app pages (used by links from page examples). */
 export const APP_PAGE_PATH: Record<AppPageId, string> = {
   dashboard: "/",
   transactions: "/transactions",
@@ -17,13 +17,13 @@ export const APP_PAGE_PATH: Record<AppPageId, string> = {
   settings: "/settings",
 };
 
-/** Props yang diterima setiap halaman contoh. */
+/** Props received by every page example. */
 export interface PagePreviewProps {
-  /** Pindah ke halaman contoh lain (mis. dari Login ke Register). */
+  /** Navigate to another page example (e.g. Login to Register). */
   onSelectExample: (id: string) => void;
-  /** Pindah ke halaman aplikasi asli. */
+  /** Navigate to an actual app page. */
   onNavigate: (page: AppPageId) => void;
 }
 
-/** Tipe komponen halaman contoh. */
+/** Component type for a page example. */
 export type PageExampleComponent = ComponentType<PagePreviewProps>;

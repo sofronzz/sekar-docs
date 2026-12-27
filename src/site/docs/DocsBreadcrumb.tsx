@@ -3,7 +3,7 @@ import { ChevronRight } from "@sofronzz/sekar-ui";
 import { useLanguage } from "../../i18n";
 import { UI } from "../content";
 
-/** Breadcrumb halaman docs: `Docs / <judul halaman>`. */
+/** Docs page breadcrumb: `Docs / <page title>`. */
 export function DocsBreadcrumb({ title }: { title: string }) {
   const { pick } = useLanguage();
   return (

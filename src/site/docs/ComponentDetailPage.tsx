@@ -135,7 +135,7 @@ export function ComponentDetailPage() {
             <DocsBreadcrumb title={doc.name} />
             <Link
               to="/docs/components"
-              className="self-start font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent"
+              className="self-start rounded-sm font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
             >
               {pick(UI.docsDetailBack)}
             </Link>
@@ -153,7 +153,8 @@ export function ComponentDetailPage() {
         <p className="text-sm text-content-muted">{pick(doc.description)}</p>
         <Link
           to={`/preview/components/${doc.id}`}
-          className="self-start font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent"
+          aria-label={`${pick(UI.openInPreview)} — ${doc.name}`}
+          className="self-start rounded-sm font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
         >
           {pick(UI.openInPreview)} →
         </Link>

@@ -1,17 +1,17 @@
 import type { ProductCategory } from "./products";
 
-/** Nilai pendapatan harian (dalam juta rupiah) untuk 30 hari terakhir. */
+/** Daily revenue values (in millions of rupiah) for the last 30 days. */
 export const revenueSeries: number[] = Array.from(
   { length: 30 },
   (_, index) => 28 + ((index * 13 + 7) % 44),
 );
 
-/** Target pendapatan harian (dalam juta rupiah). */
+/** Daily revenue target (in millions of rupiah). */
 export const targetSeries: number[] = revenueSeries.map((value, index) =>
   Math.round(value * (0.72 + ((index % 5) * 0.03))),
 );
 
-/** Distribusi trafik per platform. */
+/** Traffic distribution per platform. */
 export const trafficSources = [
   { key: "web", value: 58 },
   { key: "ios", value: 34 },
@@ -20,7 +20,7 @@ export const trafficSources = [
   { key: "bot", value: 7 },
 ] as const;
 
-/** Pendapatan per kategori produk. */
+/** Revenue per product category. */
 export const categoryRevenue: Array<{ category: ProductCategory; value: number }> = [
   { category: "voucher", value: 42000000 },
   { category: "topup", value: 68000000 },
@@ -29,7 +29,7 @@ export const categoryRevenue: Array<{ category: ProductCategory; value: number }
   { category: "accessories", value: 9000000 },
 ];
 
-/** Langkah funnel konversi. */
+/** Conversion funnel steps. */
 export const funnelSteps = [
   { key: "visits", value: 12480 },
   { key: "signups", value: 3480 },
@@ -37,7 +37,7 @@ export const funnelSteps = [
   { key: "purchase", value: 862 },
 ] as const;
 
-/** Produk terlaris berdasarkan pendapatan. */
+/** Best-selling products by revenue. */
 export const topProducts: Array<{
   id: string;
   name: string;

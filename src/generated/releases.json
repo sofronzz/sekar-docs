@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-12-27T06:14:34.708Z",
+  "fetchedAt": "2026-12-27T06:57:29.665Z",
   "releases": [
+    {
+      "id": 499250352,
+      "tag": "v1.4.1",
+      "name": "v1.4.1",
+      "url": "https://github.com/sofronzz/sekar-ui/releases/tag/v1.4.1",
+      "publishedAt": "2026-12-27T06:28:43Z",
+      "prerelease": false,
+      "draft": false,
+      "body": "## [1.4.1] — 2026-12-27\n\n### Fixed\n\n- **React 19 compatibility** — force-mounted `Tabs`, `Accordion`, and\n  `Collapsible` content now pass the `inert` attribute in a version-appropriate\n  shape (`inert=\"\"` on React 18, boolean `true` on React 19) through\n  `inertProps()`. This removes the React 19 boolean-attribute warning and makes\n  sure inactive panels are actually inert.\n- **CI** — the React 19 compatibility matrix now upgrades React in both\n  `packages/react` and `packages/ui`, so tests run against a single React copy."
+    },
     {
       "id": 499237129,
       "tag": "v1.4.0",

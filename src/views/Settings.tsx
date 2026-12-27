@@ -49,7 +49,7 @@ const INVOICES = [
   { id: "INV-2026-010", date: "2026-10-01", amount: "Rp 499.000", status: "paid" },
 ];
 
-/** Satu baris switch preferensi notifikasi. */
+/** A single notification preference switch row. */
 function PreferenceRow({
   title,
   description,
@@ -73,10 +73,10 @@ function PreferenceRow({
 }
 
 /**
- * Halaman Settings.
+ * Settings page.
  *
- * Berisi pengaturan profil, workspace, notifikasi, keamanan, dan billing
- * dalam tab terpisah. Semua aksi demo memakai toast.
+ * Contains profile, workspace, notification, security, and billing settings
+ * in separate tabs. All demo actions use a toast.
  */
 export function Settings() {
   const { lang, setLang, t } = useLanguage();
@@ -124,7 +124,7 @@ export function Settings() {
           <TabsTrigger value="billing">{t("settings.tabBilling")}</TabsTrigger>
         </TabsList>
 
-        {/* Profil */}
+        {/* Profile */}
         <TabsContent value="profile">
           <div className="grid gap-4 lg:grid-cols-3">
             <Card>
@@ -269,7 +269,7 @@ export function Settings() {
           </Card>
         </TabsContent>
 
-        {/* Notifikasi */}
+        {/* Notifications */}
         <TabsContent value="notifications">
           <Card>
             <CardHeader>
@@ -324,7 +324,7 @@ export function Settings() {
           </Card>
         </TabsContent>
 
-        {/* Keamanan */}
+        {/* Security */}
         <TabsContent value="security">
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>

@@ -1,7 +1,7 @@
-/** Status produk. */
+/** Product status. */
 export type ProductStatus = "active" | "draft" | "archived";
 
-/** Kategori produk. */
+/** Product category. */
 export type ProductCategory =
   | "voucher"
   | "topup"
@@ -9,26 +9,26 @@ export type ProductCategory =
   | "subscription"
   | "accessories";
 
-/** Ambient stok dianggap menipis bila di bawah nilai ini. */
+/** Stock is considered low when below this value. */
 export const LOW_STOCK_THRESHOLD = 10;
 
-/** Data satu produk pada halaman management. */
+/** Data for a single product on the management page. */
 export interface Product {
   id: string;
   name: string;
   sku: string;
   category: ProductCategory;
-  /** Harga satuan (rupiah). */
+  /** Unit price (rupiah). */
   price: number;
   stock: number;
-  /** Total unit terjual. */
+  /** Total units sold. */
   sold: number;
   status: ProductStatus;
   updatedAt: string;
   description: { id: string; en: string };
-  /** Penjualan 7 hari terakhir (unit). */
+  /** Sales for the last 7 days (units). */
   salesHistory: number[];
-  /** Index signature agar kompatibel dengan DataTable generik. */
+  /** Index signature to stay compatible with the generic DataTable. */
   [key: string]: unknown;
 }
 
@@ -246,12 +246,12 @@ const SEEDS: ProductSeed[] = [
   },
 ];
 
-/** Riwayat penjualan 7 hari deterministik per produk. */
+/** Deterministic 7-day sales history per product. */
 function buildSales(seed: number): number[] {
   return Array.from({ length: 7 }, (_, day) => 6 + ((seed * 7 + day * 5) % 38));
 }
 
-/** Dataset produk demo. */
+/** Demo product dataset. */
 export const products: Product[] = SEEDS.map((seed, index) => ({
   ...seed,
   description: CATEGORY_DESCRIPTION[seed.category],

@@ -68,7 +68,7 @@ const browser = await chromium.launch({
 });
 
 for (const shot of shots) {
-  // Page baru per screenshot memastikan initial hash route dimuat bersih.
+  // A fresh page per screenshot ensures the initial hash route loads cleanly.
   const page = await browser.newPage({
     viewport: { width: 1440, height: shot.height },
     deviceScaleFactor: 1,

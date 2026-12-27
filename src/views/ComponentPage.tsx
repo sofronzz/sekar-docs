@@ -5,7 +5,7 @@ import { COMPONENT_DOCS, type ComponentDoc } from "./components/registry";
 import { COMPONENT_USAGE } from "./components/usages";
 import { useLanguage } from "../i18n";
 
-/** Kelompokkan dokumen komponen dengan urutan grup sesuai registry. */
+/** Group component docs into groups ordered as in the registry. */
 function groupDocs(docs: ComponentDoc[]): Array<{ group: string; docs: ComponentDoc[] }> {
   const map = new Map<string, ComponentDoc[]>();
   for (const doc of docs) {
@@ -20,11 +20,11 @@ function groupDocs(docs: ComponentDoc[]): Array<{ group: string; docs: Component
 }
 
 /**
- * Halaman preview seluruh komponen.
+ * Preview page for all components.
  *
- * Semua komponen ditampilkan sekaligus per grup, masing-masing dengan
- * preview interaktif dan bagian "Cara pakai" berisi contoh kode.
- * Param route `componentId` dipakai untuk scroll ke komponen tertentu.
+ * All components are rendered at once per group, each with an
+ * interactive preview and a "Usage" section containing a code example.
+ * The `componentId` route param is used to scroll to a specific component.
  */
 export function ComponentPage() {
   const { componentId } = useParams<{ componentId?: string }>();
@@ -59,7 +59,7 @@ export function ComponentPage() {
         </p>
       </div>
 
-      {/* Daftar lompat cepat */}
+      {/* Quick-jump list */}
       <div className="k-panel flex flex-col gap-3 p-4">
         {groups.map(({ group, docs }) => (
           <div key={group} className="flex flex-wrap items-center gap-1.5">
@@ -83,7 +83,7 @@ export function ComponentPage() {
         ))}
       </div>
 
-      {/* Semua preview per grup */}
+      {/* All previews per group */}
       {groups.map(({ group, docs }) => (
         <section key={group} className="flex flex-col gap-5">
           <div className="flex items-center gap-3">

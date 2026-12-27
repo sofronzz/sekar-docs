@@ -1,15 +1,15 @@
 import * as React from "react";
 
 /**
- * Latar dekoratif (v1 · boxy, single accent).
+ * Decorative background (v1 · boxy, single accent).
  *
- * Terdiri dari:
- *   1. Pola titik halus (`.k-dots`)
- *   2. Blok persegi mengapung — semuanya sudut 0px (konsisten "kotak")
- *   3. Sorotan lembut ungu yang mengikuti kursor
+ * Consists of:
+ *   1. A subtle dot pattern (`.k-dots`)
+ *   2. Floating square blocks — all with 0px corners (consistently "boxy")
+ *   3. A soft purple glow that follows the cursor
  */
 
-/** Satu blok dekoratif. Posisi dalam persen viewport, ukuran dalam px. */
+/** A single decorative block. Position in viewport percent, size in px. */
 interface Block {
   x: number;
   y: number;
@@ -68,10 +68,10 @@ export function Scene() {
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* 1. Pola titik */}
+      {/* 1. Dot pattern */}
       <div className="k-dots" />
 
-      {/* 2. Blok persegi mengapung (radius 0) */}
+      {/* 2. Floating square blocks (radius 0) */}
       {BLOCKS.map((block, index) => (
         <div
           key={index}
@@ -90,7 +90,7 @@ export function Scene() {
         />
       ))}
 
-      {/* 3. Sorotan ungu mengikuti kursor */}
+      {/* 3. Purple glow following the cursor */}
       <div
         className="absolute inset-0"
         style={{

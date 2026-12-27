@@ -21,7 +21,7 @@ import {
 import { useLanguage } from "../../i18n";
 import { DOC_NAV, UI } from "../content";
 
-/** Salin teks ke clipboard dengan fallback bila Clipboard API tidak tersedia. */
+/** Copy text to the clipboard with a fallback when the Clipboard API is unavailable. */
 async function copyText(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {
@@ -29,7 +29,7 @@ async function copyText(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    // Lanjut ke fallback di bawah.
+    // Continue to the fallback below.
   }
   try {
     const area = document.createElement("textarea");
@@ -48,18 +48,18 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /**
- * Aksi halaman docs ala shadcn: tombol "Copy Page" (split button + menu
- * View as Markdown / Open in ChatGPT / Claude / v0 / Scira) serta tombol
- * navigasi Previous/Next cepat.
+ * shadcn-style docs page actions: a "Copy Page" split button (+ menu with
+ * View as Markdown / Open in ChatGPT / Claude / v0 / Scira) plus quick
+ * Previous/Next navigation buttons.
  *
- * Menu AI mengirim isi Markdown halaman langsung di query agar AI bisa
- * membaca dokumentasi tanpa perlu scraping URL.
+ * The AI menu passes the page's Markdown content directly in the query so the
+ * AI can read the docs without scraping the URL.
  */
 export function DocsPageActions({
   markdown,
   className,
 }: {
-  /** Isi Markdown halaman saat ini. */
+  /** Markdown content of the current page. */
   markdown: string;
   className?: string;
 }) {

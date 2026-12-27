@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, cn } from "@sofronzz/sekar-ui";
 import { useLanguage } from "../../i18n";
 import { DOC_NAV, UI, type DocNavEntry } from "../content";
 
-/** Kartu tautan ke halaman sebelumnya/berikutnya. */
+/** Link card to the previous/next page. */
 function PagerLink({ item, dir }: { item: DocNavEntry; dir: "prev" | "next" }) {
   const { pick } = useLanguage();
   const isPrev = dir === "prev";
@@ -32,8 +32,9 @@ function PagerLink({ item, dir }: { item: DocNavEntry; dir: "prev" | "next" }) {
 }
 
 /**
- * Navigasi Previous / Next di bagian bawah halaman docs, mengikuti urutan
- * `DOC_NAV`. Tidak dirender bila path saat ini tidak terdaftar di nav.
+ * Previous / Next navigation at the bottom of docs pages, following the
+ * `DOC_NAV` order. Not rendered when the current path is not registered in
+ * the nav.
  */
 export function DocsPager() {
   const { pick } = useLanguage();

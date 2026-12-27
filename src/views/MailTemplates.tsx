@@ -6,10 +6,10 @@ import { useLanguage } from "../i18n";
 import { findMailTemplate, MAIL_TEMPLATES } from "./mail/registry";
 
 /**
- * Halaman Mail Templates.
+ * Mail Templates page.
  *
- * Menampilkan galeri template email; memilih salah satu membuka preview
- * email lengkap dengan header From/Subject.
+ * Displays the email template gallery; selecting one opens a full email
+ * preview with From/Subject headers.
  */
 export function MailTemplates() {
   const { templateId = "" } = useParams<{ templateId?: string }>();

@@ -2,7 +2,7 @@ import { Switch, cn } from "@sofronzz/sekar-ui";
 import { useLanguage } from "../../i18n";
 import { UI } from "../content";
 
-/** Toggle bahasa ID/EN yang dipakai bersama di navbar situs & docs. */
+/** ID/EN language toggle shared across the site & docs navbar. */
 export function LanguageSwitch() {
   const { lang, setLang, pick } = useLanguage();
   return (

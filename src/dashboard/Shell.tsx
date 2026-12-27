@@ -41,7 +41,7 @@ import { MAIL_TEMPLATES } from "../views/mail/registry";
 import { Scene } from "../components/Scene";
 import { useLanguage, type MessageKey } from "../i18n";
 
-/** Prefix semua route dashboard preview. */
+/** Prefix for all preview dashboard routes. */
 export const PREVIEW_BASE = "/preview";
 
 const Overview = React.lazy(() =>
@@ -93,7 +93,7 @@ const ThemePlayground = React.lazy(() =>
   import("../views/ThemePlayground").then((module) => ({ default: module.ThemePlayground })),
 );
 
-/** Sub-menu CMS: label i18n + path relatif setelah prefix preview. */
+/** CMS sub-menu: i18n label + relative path after the preview prefix. */
 const CMS_ITEMS: Array<{
   path: string;
   labelKey: MessageKey;
@@ -132,7 +132,7 @@ const NAV: {
   { path: `${PREVIEW_BASE}/icons`, labelKey: "nav.icons", icon: Star },
 ];
 
-/** Tombol persegi untuk aksi ikon di topbar. */
+/** Square button for icon actions in the topbar. */
 const IconButton = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement>
@@ -150,7 +150,7 @@ const IconButton = React.forwardRef<
   );
 });
 
-/** Menu akun yang dipakai bersama oleh topbar dan kartu profil sidebar. */
+/** Account menu shared by the topbar and the sidebar profile card. */
 function ProfileMenu({
   children,
   align = "end",
@@ -193,7 +193,7 @@ function ProfileMenu({
   );
 }
 
-/** Shell aplikasi preview: sidebar panel + topbar + konten di atas scene. */
+/** Preview app shell: panel sidebar + topbar + content above the scene. */
 export function Shell() {
   const { lang, setLang, t, pick } = useLanguage();
   const navigate = useNavigate();
@@ -326,7 +326,7 @@ export function Shell() {
               );
             })}
 
-            {/* Menu Components dengan dropdown */}
+            {/* Components menu with dropdown */}
             <button
               type="button"
               onClick={openComponents}
@@ -372,7 +372,7 @@ export function Shell() {
               </div>
             ) : null}
 
-            {/* Menu Pages dengan dropdown */}
+            {/* Pages menu with dropdown */}
             <button
               type="button"
               onClick={openPages}
@@ -418,7 +418,7 @@ export function Shell() {
               </div>
             ) : null}
 
-            {/* Menu Mail Template dengan dropdown */}
+            {/* Mail Templates menu with dropdown */}
             <button
               type="button"
               onClick={openMail}
@@ -464,7 +464,7 @@ export function Shell() {
               </div>
             ) : null}
 
-            {/* Menu CMS dengan dropdown */}
+            {/* CMS menu with dropdown */}
             <button
               type="button"
               onClick={openCms}
@@ -539,7 +539,7 @@ export function Shell() {
         {/* Main */}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           {/* Topbar */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 md:gap-3">
             <div className="md:hidden">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -608,15 +608,16 @@ export function Shell() {
             <SearchField
               placeholder={t("app.searchPlaceholder")}
               shortcut="⌘K"
-              containerClassName="max-w-md flex-1"
+              containerClassName="min-w-0 flex-1 max-w-md"
               aria-label={t("app.globalSearch")}
             />
 
-            <div
-              className="k-panel ml-auto flex items-center gap-2 px-2 py-1"
-              role="group"
-              aria-label={t("app.switchLanguage")}
-            >
+            <div className="ml-auto flex items-center gap-2">
+              <div
+                className="k-panel flex items-center gap-2 px-2 py-1"
+                role="group"
+                aria-label={t("app.switchLanguage")}
+              >
               <span
                 className={cn(
                   "font-display text-xs font-bold uppercase",
@@ -715,16 +716,17 @@ export function Shell() {
                   S
                 </button>
               </ProfileMenu>
+              </div>
             </div>
           </div>
 
           {/* Content */}
-          <main className="flex flex-col gap-4 pb-10">
+          <main className="flex min-w-0 flex-col gap-4 pb-10">
             <React.Suspense
               fallback={<ContentState state="loading" title={t("app.loadingPage")} />}
             >
               <Routes>
-                {/* Path relatif terhadap route induk `/preview/*`. */}
+                {/* Paths are relative to the parent route `/preview/*`. */}
                 <Route path="/" element={<Overview />} />
                 <Route path="/transactions" element={<Transactions />} />
                 <Route path="/transactions/:id" element={<Transactions />} />

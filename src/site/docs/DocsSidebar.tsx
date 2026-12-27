@@ -4,17 +4,17 @@ import { useLanguage } from "../../i18n";
 import { COMPONENT_DOCS_SORTED } from "../../views/components/registry";
 import { DOC_NAV, DOC_NAV_GROUPS, type DocNavEntry } from "../content";
 
-/** Apakah item nav docs sedang aktif untuk pathname saat ini. */
+/** Whether a docs nav item is active for the current pathname. */
 function isNavActive(item: DocNavEntry, pathname: string): boolean {
   return item.to === "/docs" ? pathname === "/docs" : pathname === item.to;
 }
 
 /**
- * Daftar navigasi dokumentasi di sidebar kiri.
+ * Documentation navigation list in the left sidebar.
  *
- * Memakai komponen `NavigationItem` dari Sekar UI agar gaya item sama dengan
- * navigasi Sekar lainnya. Di bawah item "Components" ditampilkan seluruh
- * komponen sebagai sub-daftar yang bisa di-scroll (desktop).
+ * Uses the `NavigationItem` component from Sekar UI so item styling matches
+ * other Sekar navigation. Under the "Components" item, all components are
+ * shown as a scrollable sub-list (desktop).
  */
 export function DocsSidebar() {
   const { pick } = useLanguage();
@@ -23,7 +23,7 @@ export function DocsSidebar() {
 
   return (
     <>
-      {/* Desktop: item bergrup, dapat di-scroll dari dalam panel */}
+      {/* Desktop: grouped items, scrollable inside the panel */}
       <div className="hidden flex-col gap-4 lg:flex">
         {DOC_NAV_GROUPS.map((group) => {
           const items = DOC_NAV.filter((item) => item.group === group.id);
@@ -69,7 +69,7 @@ export function DocsSidebar() {
         })}
       </div>
 
-      {/* Mobile: baris scroll horizontal */}
+      {/* Mobile: horizontal scrolling row */}
       <div className="flex gap-1 lg:hidden">
         {DOC_NAV.map((item) => (
           <NavigationItem

@@ -1,13 +1,13 @@
-/** Status transaksi yang dikenal UI. */
+/** Transaction statuses known to the UI. */
 export type TransactionStatus = "success" | "pending" | "failed" | "refunded";
 
-/** Metode pembayaran. */
+/** Payment method. */
 export type PaymentMethod = "qris" | "bank_transfer" | "credit_card" | "ewallet";
 
-/** Channel asal transaksi. */
+/** Channel the transaction originated from. */
 export type TxChannel = "web" | "ios" | "android";
 
-/** Jenis event pada timeline transaksi. */
+/** Kind of event in the transaction timeline. */
 export type TxEventKind =
   | "created"
   | "paid"
@@ -17,23 +17,23 @@ export type TxEventKind =
   | "refunded"
   | "retry";
 
-/** Satu item yang dibeli pada transaksi. */
+/** A single item purchased in a transaction. */
 export interface TxItem {
   name: string;
   sku: string;
   qty: number;
-  /** Harga satuan dalam rupiah. */
+  /** Unit price in rupiah. */
   price: number;
 }
 
-/** Satu event riwayat transaksi. */
+/** A single transaction history event. */
 export interface TxEvent {
   kind: TxEventKind;
-  /** Waktu ISO. */
+  /** ISO timestamp. */
   time: string;
 }
 
-/** Data lengkap satu transaksi. */
+/** Full data for a single transaction. */
 export interface Transaction {
   id: string;
   customer: {
@@ -44,20 +44,20 @@ export interface Transaction {
   status: TransactionStatus;
   method: PaymentMethod;
   channel: TxChannel;
-  /** Nomor referensi gateway. */
+  /** Gateway reference number. */
   reference: string;
-  /** Waktu dibuat (ISO). */
+  /** Creation time (ISO). */
   createdAt: string;
-  /** Waktu dibayar (ISO), jika ada. */
+  /** Payment time (ISO), if any. */
   paidAt?: string;
-  /** Biaya layanan (rupiah). */
+  /** Service fee (rupiah). */
   fee: number;
-  /** Total yang dibayar customer (rupiah). */
+  /** Total paid by the customer (rupiah). */
   amount: number;
   items: TxItem[];
   events: TxEvent[];
   note?: { id: string; en: string };
-  /** Index signature agar kompatibel dengan DataTable generik. */
+  /** Index signature to stay compatible with the generic DataTable. */
   [key: string]: unknown;
 }
 
@@ -119,12 +119,12 @@ const NOTES = [
   },
 ];
 
-/** Format ISO dari jam dasar dikurangi sejumlah jam. */
+/** ISO timestamp for a base time minus the given number of hours. */
 function isoHoursAgo(hours: number): string {
   return new Date(Date.UTC(2026, 11, 11, 14, 20) - hours * 3_600_000).toISOString();
 }
 
-/** Buat event timeline sesuai status transaksi. */
+/** Build timeline events based on the transaction status. */
 function buildEvents(status: TransactionStatus, createdAt: string, paidAt?: string): TxEvent[] {
   const events: TxEvent[] = [{ kind: "created", time: createdAt }];
   if (status === "success") {
@@ -144,7 +144,7 @@ function buildEvents(status: TransactionStatus, createdAt: string, paidAt?: stri
   return events;
 }
 
-/** Dataset transaksi demo (±24 baris). */
+/** Demo transaction dataset (about 24 rows). */
 export const transactions: Transaction[] = Array.from({ length: 24 }, (_, index) => {
   const customer = CUSTOMERS[index % CUSTOMERS.length]!;
   const status = STATUSES[index % STATUSES.length]!;

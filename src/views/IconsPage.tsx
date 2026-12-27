@@ -4,17 +4,98 @@ import { useLanguage } from "../i18n";
 
 type IconComponent = React.ComponentType<{ className?: string }>;
 
-/** Ambil semua komponen ikon dari namespace `@sofronzz/sekar-ui`. */
-const ICON_ENTRIES = Object.entries(Icons).filter(
-  ([, value]) => typeof value === "function",
-) as Array<[string, IconComponent]>;
+/**
+ * List of icon names exported by `@sofronzz/sekar-ui`.
+ *
+ * The package also exports components, providers, and other helpers as functions;
+ * this explicit list ensures the Icons page only renders real SVG icons.
+ */
+const ICON_NAMES = [
+  "LayoutDashboard",
+  "ArrowLeftRight",
+  "Users",
+  "Package",
+  "BarChart3",
+  "Settings",
+  "FileText",
+  "Layers",
+  "Bell",
+  "Home",
+  "Menu",
+  "Wallet",
+  "CreditCard",
+  "Percent",
+  "TrendingUp",
+  "TrendingDown",
+  "Receipt",
+  "Calendar",
+  "Clock",
+  "ArrowUpRight",
+  "ChevronDown",
+  "ChevronUp",
+  "ChevronLeft",
+  "ChevronRight",
+  "Search",
+  "Plus",
+  "Minus",
+  "X",
+  "Check",
+  "MoreHorizontal",
+  "Refresh",
+  "Download",
+  "Upload",
+  "Trash",
+  "Edit",
+  "Copy",
+  "Filter",
+  "Info",
+  "AlertTriangle",
+  "AlertCircle",
+  "CheckCircle",
+  "XCircle",
+  "Eye",
+  "Lock",
+  "Mail",
+  "Star",
+  "Heart",
+  "Sparkles",
+  "LogOut",
+  "LinkIcon",
+  "Globe",
+  "Sun",
+  "Moon",
+  "Bold",
+  "Italic",
+  "Underline",
+  "Strikethrough",
+  "List",
+  "ListOrdered",
+  "Quote",
+  "Code",
+  "Undo",
+  "Redo",
+  "Heading2",
+  "Heading3",
+  "RemoveFormatting",
+  "Image",
+  "Tag",
+] as const;
+
+/** Collect only the icon components registered in the `@sofronzz/sekar-ui` namespace. */
+const ICON_ENTRIES = ICON_NAMES.reduce<Array<[string, IconComponent]>>((entries, name) => {
+  const value = (Icons as unknown as Record<string, unknown>)[name];
+  if (typeof value === "function") {
+    entries.push([name, value as IconComponent]);
+  }
+  return entries;
+}, []);
 
 /**
- * Halaman daftar ikon Sekar.
+ * Sekar icon list page.
  *
- * Menampilkan seluruh ikon dari `@sofronzz/sekar-ui` dalam grid panel, memakai
- * gaya boxy-pop yang sama dengan komponen lain (tile lavender, border ink,
- * shadow pop).
+ * Displays all icons from `@sofronzz/sekar-ui` in a panel grid, using the same
+ * boxy-pop style as the other components (lavender tile, ink border,
+ * pop shadow).
  */
 export function IconsPage() {
   const { t } = useLanguage();

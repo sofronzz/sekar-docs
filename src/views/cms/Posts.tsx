@@ -39,23 +39,23 @@ const STATUS_VARIANT: Record<PostStatus, BadgeProps["variant"]> = {
   scheduled: "info",
 };
 
-/** Format tanggal sesuai bahasa aktif. */
+/** Format a date according to the active language. */
 function formatDate(iso: string, lang: Language): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
     dateStyle: "medium",
   }).format(new Date(iso));
 }
 
-/** Format jumlah tampilan dengan pemisah ribuan. */
+/** Format view counts with a thousands separator. */
 function formatNumber(value: number, lang: Language): string {
   return new Intl.NumberFormat(lang === "en" ? "en-US" : "id-ID").format(value);
 }
 
 /**
- * Halaman daftar artikel CMS.
+ * CMS article list page.
  *
- * Menampilkan metrik ringkas, DataTable dengan pencarian & filter status,
- * aksi baris (edit/lihat/hapus), dan tombol untuk menulis artikel baru.
+ * Displays summary metrics, a DataTable with search & status filters,
+ * row actions (edit/view/delete), and a button to write a new article.
  */
 export function CmsPosts() {
   const { t, pick, lang } = useLanguage();

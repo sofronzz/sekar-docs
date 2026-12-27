@@ -11,10 +11,10 @@ import transactions from "../../docs/screenshots/transactions.png";
 import users from "../../docs/screenshots/users.png";
 
 /**
- * Peta screenshot preview dashboard.
+ * Dashboard preview screenshot map.
  *
- * Di-import lewat Vite agar ikut di-hash & di-optimasi saat build; galeri
- * landing memuatnya secara lazy agar initial load tetap ringan.
+ * Imported through Vite so they are hashed & optimized at build time; the
+ * landing gallery loads them lazily to keep initial load light.
  */
 export const SCREENSHOTS = {
   analytics,

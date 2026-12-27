@@ -10,10 +10,10 @@ import { collectHeadings } from "./slug";
 import { sectionToMarkdown } from "./markdown";
 
 /**
- * Halaman dokumentasi untuk section berbasis konten (`getting-started`,
+ * Documentation page for content-based sections (`getting-started`,
  * `tokens`, `theming`, `icons`, `rich-text-editor`, `datatable`, `nextjs`).
  *
- * Parameter route `sectionId` kosong berarti section default
+ * An empty `sectionId` route param means the default section
  * (`getting-started`).
  */
 export function DocsPage() {

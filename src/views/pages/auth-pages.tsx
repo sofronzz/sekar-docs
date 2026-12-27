@@ -13,7 +13,8 @@ import { useLanguage } from "../../i18n";
 import type { PagePreviewProps } from "./types";
 
 /**
- * Kolom field dengan label + input dan slot aksi kanan (mis. toggle password).
+ * Field column with label + input and an optional trailing action slot
+ * (e.g. a password toggle).
  */
 function Field({
   id,
@@ -49,7 +50,7 @@ function Field({
   );
 }
 
-/** Tombol ikon mata untuk menampilkan/menyembunyikan password (demo). */
+/** Eye icon button to show/hide the password (demo). */
 function PasswordToggle({
   visible,
   onToggle,
@@ -76,9 +77,9 @@ function PasswordToggle({
 }
 
 /**
- * Layout dua panel untuk halaman auth: brand di kiri, form di kanan.
+ * Two-panel layout for auth pages: brand on the left, form on the right.
  *
- * Di layar kecil panel brand disembunyikan dan form memenuhi lebar.
+ * On small screens the brand panel is hidden and the form spans full width.
  */
 function AuthLayout({
   title,
@@ -138,7 +139,7 @@ function AuthLayout({
   );
 }
 
-/** Tautan teks untuk pindah antar halaman auth. */
+/** Text link for switching between auth pages. */
 function TextLink({
   children,
   onClick,
@@ -157,7 +158,7 @@ function TextLink({
   );
 }
 
-/** Halaman demo Login. */
+/** Login demo page. */
 export function LoginPage({ onSelectExample }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -225,7 +226,7 @@ export function LoginPage({ onSelectExample }: PagePreviewProps) {
   );
 }
 
-/** Halaman demo Register. */
+/** Register demo page. */
 export function RegisterPage({ onSelectExample }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -302,7 +303,7 @@ export function RegisterPage({ onSelectExample }: PagePreviewProps) {
   );
 }
 
-/** Halaman demo Forgot Password. */
+/** Forgot Password demo page. */
 export function ForgotPasswordPage({ onSelectExample }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -335,7 +336,7 @@ export function ForgotPasswordPage({ onSelectExample }: PagePreviewProps) {
   );
 }
 
-/** Halaman demo Reset Password. */
+/** Reset Password demo page. */
 export function ResetPasswordPage({ onSelectExample }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
@@ -383,7 +384,7 @@ export function ResetPasswordPage({ onSelectExample }: PagePreviewProps) {
   );
 }
 
-/** Halaman demo Verify Email. */
+/** Verify Email demo page. */
 export function VerifyEmailPage({ onSelectExample }: PagePreviewProps) {
   const { t } = useLanguage();
   const { toast } = useToast();

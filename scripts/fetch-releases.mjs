@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Fetch rilis GitHub Sekar UI lalu tulis snapshot ke `src/generated/releases.json`.
+ * Fetch Sekar UI GitHub releases and write a snapshot to `src/generated/releases.json`.
  *
- * Dipakai saat build (dan di CI sebelum `bun run build`) supaya situs docs
- * selalu punya data rilis terbaru tanpa bergantung pada API GitHub saat runtime.
+ * Used at build time (and in CI before `bun run build`) so the docs site
+ * always has the latest release data without depending on the GitHub API at runtime.
  *
- * Perilaku gagal-aman: bila fetch gagal (offline/rate limit) tetapi snapshot
- * lama sudah ada, script mencatat warning dan exit 0 agar build tetap jalan.
+ * Fail-safe behavior: when the fetch fails (offline/rate limit) but an old
+ * snapshot exists, the script logs a warning and exits 0 so the build still runs.
  */
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -21,7 +21,7 @@ const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outPath = resolve(rootDir, "src/generated/releases.json");
 
 /**
- * Normalisasi payload release GitHub ke bentuk yang dipakai UI.
+ * Normalize the GitHub release payload into the shape used by the UI.
  * @param {Record<string, unknown>} raw
  */
 function normalizeRelease(raw) {
@@ -38,7 +38,7 @@ function normalizeRelease(raw) {
 }
 
 /**
- * Bandingkan versi semver (termasuk suffix pre-release) untuk urutan rilis.
+ * Compare semver versions (including pre-release suffixes) for release ordering.
  * @param {string} a
  * @param {string} b
  */

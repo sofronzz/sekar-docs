@@ -3,10 +3,10 @@ import { CodeBlock } from "@sofronzz/sekar-ui";
 import { useLanguage } from "../../i18n";
 import { UI } from "../content";
 
-/** Token inline Markdown yang didukung: code, bold, italic, link. */
+/** Inline Markdown tokens supported: code, bold, italic, link. */
 const INLINE_PATTERN_SOURCE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*\n]+\*)|(\[[^\]]+\]\([^)]+\))/.source;
 
-/** Validasi URL agar hanya http/https yang boleh dirender sebagai tautan. */
+/** Validate the URL so only http/https can be rendered as a link. */
 function safeHref(url: string): string | null {
   try {
     const parsed = new URL(url);
@@ -17,11 +17,11 @@ function safeHref(url: string): string | null {
 }
 
 /**
- * Render inline Markdown (`code`, **bold**, *italic*, [link](url)) menjadi
- * elemen React — tanpa `dangerouslySetInnerHTML` sehingga aman dari XSS.
+ * Render inline Markdown (`code`, **bold**, *italic*, [link](url)) into React
+ * elements — without `dangerouslySetInnerHTML` so it is safe from XSS.
  */
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
-  // Regex dibuat per pemanggilan agar `lastIndex` tidak tertimpa rekursi.
+  // Create the regex per call so `lastIndex` is not clobbered by recursion.
   const pattern = new RegExp(INLINE_PATTERN_SOURCE, "g");
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -84,7 +84,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
   return nodes;
 }
 
-/** Renderer Markdown ringan untuk catatan rilis GitHub (tanpa dependency baru). */
+/** Lightweight Markdown renderer for GitHub release notes (no new dependencies). */
 export function ReleaseMarkdown({ markdown }: { markdown: string }) {
   const { pick } = useLanguage();
   const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
@@ -110,7 +110,7 @@ export function ReleaseMarkdown({ markdown }: { markdown: string }) {
         codeLines.push(lines[index] ?? "");
         index += 1;
       }
-      index += 1; // lewati fence penutup
+      index += 1; // skip closing fence
       elements.push(
         <CodeBlock
           key={blockKey}
@@ -169,7 +169,7 @@ export function ReleaseMarkdown({ markdown }: { markdown: string }) {
           items.push(current.replace(/^[-*]\s+/, ""));
           index += 1;
         } else if (current && !/^(#{1,6}\s|```|>)/.test(current) && items.length > 0) {
-          // Baris lanjutan dari bullet sebelumnya.
+          // Continuation line of the previous bullet.
           items[items.length - 1] = `${items[items.length - 1]} ${current}`;
           index += 1;
         } else {
@@ -209,7 +209,7 @@ export function ReleaseMarkdown({ markdown }: { markdown: string }) {
       continue;
     }
 
-    // Paragraf
+    // Paragraph
     const paragraphLines: string[] = [trimmed];
     index += 1;
     while (index < lines.length) {

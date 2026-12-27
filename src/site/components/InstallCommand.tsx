@@ -4,8 +4,8 @@ import { useLanguage } from "../../i18n";
 import { UI } from "../content";
 
 /**
- * Salin teks ke clipboard dengan fallback bila Clipboard API tidak tersedia
- * (mis. konteks non-secure atau browser lama).
+ * Copy text to the clipboard with a fallback when the Clipboard API is
+ * unavailable (e.g. non-secure context or older browser).
  */
 async function copyToClipboard(text: string): Promise<boolean> {
   try {
@@ -14,7 +14,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    // Lanjut ke fallback di bawah.
+    // Fall through to the fallback below.
   }
   try {
     const area = document.createElement("textarea");
@@ -32,7 +32,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-/** Hook kecil untuk tombol copy: menampilkan status "Tersalin" sementara. */
+/** Small hook for the copy button: temporarily shows the "Copied" status. */
 function useCopy(text: string, timeout = 1600) {
   const [copied, setCopied] = React.useState(false);
   const timer = React.useRef<number | undefined>(undefined);
@@ -55,10 +55,10 @@ function useCopy(text: string, timeout = 1600) {
 }
 
 /**
- * Baris perintah install yang bisa langsung disalin.
+ * Install command line that can be copied directly.
  *
- * Ditampilkan di hero landing dengan gaya terminal sederhana yang konsisten
- * dengan bahasa visual Sekar.
+ * Shown in the landing hero with a simple terminal style consistent
+ * with Sekar's visual language.
  */
 export function InstallCommand({ command }: { command: string }) {
   const { pick } = useLanguage();
@@ -73,10 +73,12 @@ export function InstallCommand({ command }: { command: string }) {
         type="button"
         onClick={() => void copy()}
         aria-label={pick(UI.copyAria)}
-        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border-2 border-border-strong bg-accent px-2.5 font-display text-micro font-semibold text-[color:var(--k-color-accent-text)] shadow-pop-sm transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-md focus-visible:outline-none"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border-2 border-border-strong bg-accent px-2.5 font-display text-micro font-semibold text-[color:var(--k-color-accent-text)] shadow-pop-sm transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
       >
         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-        <span>{copied ? pick(UI.copied) : pick(UI.copy)}</span>
+        <span role="status" aria-live="polite">
+          {copied ? pick(UI.copied) : pick(UI.copy)}
+        </span>
       </button>
     </div>
   );

@@ -6,12 +6,12 @@ import { useLanguage } from "../../i18n";
 import { LIVE_PREVIEW_TABS, UI } from "../content";
 
 /**
- * Section Live Preview di landing page.
+ * Live Preview section on the landing page.
  *
- * Menyematkan preview dashboard interaktif lewat `<iframe>` yang memuat route
- * hash app ini (dashboard, CMS, editor, atau theme playground). Tab mengganti
- * route di dalam iframe; tombol reload memuat ulang frame; tombol layar penuh
- * bernavigasi ke route preview aslinya.
+ * Embeds an interactive dashboard preview via an `<iframe>` loading this
+ * app's hash route (dashboard, CMS, editor, or theme playground). Tabs switch
+ * the route inside the iframe; the reload button reloads the frame; the full
+ * screen button navigates to the actual preview route.
  */
 export function LivePreview() {
   const { pick } = useLanguage();
@@ -36,6 +36,12 @@ export function LivePreview() {
           {pick(UI.liveTitle)}
         </h2>
         <p className="max-w-2xl text-sm text-content-muted">{pick(UI.liveSubtitle)}</p>
+        <p className="max-w-2xl text-xs leading-relaxed text-content-muted">
+          {pick({
+            id: "Semua layar di dalam preview ini dibangun memakai komponen Sekar UI yang sama dengan yang kamu pasang dari package.",
+            en: "Every screen inside this preview is built with the same Sekar UI components you install from the package.",
+          })}
+        </p>
       </div>
 
       <div className="k-panel flex flex-col gap-3 p-3 md:p-4">
@@ -56,7 +62,7 @@ export function LivePreview() {
             <button
               type="button"
               onClick={() => setReloadKey((key) => key + 1)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border-2 border-border-strong bg-surface px-2.5 font-display text-xs font-semibold text-content shadow-pop-sm transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border-2 border-border-strong bg-surface px-2.5 font-display text-xs font-semibold text-content shadow-pop-sm transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
             >
               <Refresh className="h-3.5 w-3.5" />
               {pick(UI.liveReload)}
@@ -74,7 +80,7 @@ export function LivePreview() {
           </div>
         </div>
 
-        {/* Bingkai browser dekoratif */}
+        {/* Decorative browser frame */}
         <div className="k-panel-inset overflow-hidden rounded-lg p-1.5">
           <div className="flex items-center gap-2 px-2 py-1.5">
             <span className="h-2.5 w-2.5 rounded-sm border-2 border-border-strong bg-accent" />

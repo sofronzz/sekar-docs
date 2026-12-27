@@ -93,7 +93,7 @@ const recentTx = [
   { id: "#TRX-78489", amount: "Rp 75.000", status: "Success", minutes: 10 },
 ];
 
-/** Halaman ringkasan dashboard — disusun dari komponen default tanpa style custom. */
+/** Dashboard overview page — built from default components with no custom styles. */
 export function Overview() {
   const { lang, t } = useLanguage();
   const [page, setPage] = React.useState(1);
@@ -193,7 +193,7 @@ export function Overview() {
       </div>
 
       {/* Table */}
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-content">{t("overview.transactions")}</h2>
           <span className="text-sm text-content-muted">

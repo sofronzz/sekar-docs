@@ -134,21 +134,21 @@ import {
 import { Bell, Layers, Package, Wallet } from "@sofronzz/sekar-ui";
 import { localizeDay, useLanguage, type Localized } from "../../i18n";
 
-/** Definisi satu komponen untuk halaman preview. */
+/** Definition of a single component for the preview page. */
 export interface ComponentDoc {
-  /** Slug unik (dipakai di state halaman). */
+  /** Unique slug (used in page state). */
   id: string;
-  /** Nama tampilan. */
+  /** Display name. */
   name: string;
-  /** Kelompok (Primitive, Kontrol, Overlay, Data, Feedback). */
+  /** Group (Primitive, Control, Overlay, Data, Feedback). */
   group: string;
-  /** Penjelasan singkat (dwibahasa). */
+  /** Short description (bilingual). */
   description: Localized;
-  /** Komponen demo yang menampilkan semua varian/state. */
+  /** Demo component that renders all variants/states. */
   demo: React.ComponentType;
 }
 
-/** Baris contoh tabel. */
+/** Sample table row. */
 type Row = { id: string; user: string; role: string; amount: string; status: string; [key: string]: unknown };
 
 const ROWS: Row[] = [
@@ -182,7 +182,7 @@ const COLUMNS: DataTableColumn<Row>[] = [
     key: "amount",
     header: "Amount",
     align: "right",
-    // accessor numerik agar sorting nominal benar (bukan urut string).
+    // numeric accessor so amount sorting is correct (not string order).
     accessor: (row) => Number(row.amount.replace(/\D/g, "")),
     render: (row) => row.amount,
   },
@@ -203,11 +203,11 @@ const COLUMNS: DataTableColumn<Row>[] = [
 ];
 
 const FILTERS: DataTableFilter<Row>[] = [
-  // Opsi manual.
+  // Manual options.
   { key: "status", label: "Status", options: ["Success", "Pending", "Failed"] },
-  // Opsi otomatis dari nilai unik kolom di data.
+  // Options derived automatically from unique column values in the data.
   { key: "role", label: "Role" },
-  // Predikat kustom (filter rentang nominal).
+  // Custom predicate (amount range filter).
   {
     key: "amount",
     label: "Amount",
@@ -279,7 +279,7 @@ const DONUT = [
   { label: "API", value: 40 },
 ];
 
-/** Demo RichTextEditor: edit HTML lalu lihat hasil render `.k-prose`. */
+/** RichTextEditor demo: edit HTML then see the rendered `.k-prose` result. */
 function RichTextEditorDemo() {
   const [html, setHtml] = React.useState(
     "<h2>Judul artikel</h2><p>Halo <strong>Sekar</strong>! Tulis konten di sini lalu lihat <em>preview</em> di bawah.</p><ul><li>Editor tanpa dependency</li><li>Gaya konten <code>.k-prose</code></li></ul>",
@@ -303,7 +303,7 @@ function RichTextEditorDemo() {
   );
 }
 
-/** Demo FileUpload dengan file awal, batas ukuran, dan daftar hapus. */
+/** FileUpload demo with initial files, size limit, and removable file list. */
 function FileUploadDemo() {
   const initial = React.useMemo(
     () => [
@@ -332,7 +332,7 @@ function FileUploadDemo() {
   );
 }
 
-/* ============================ Demo per komponen ============================ */
+/* ============================ Per-component demos ============================ */
 
 function ButtonDemo() {
   const { t } = useLanguage();
@@ -463,7 +463,7 @@ function InputDemo() {
   );
 }
 
-/** Demo grid: kontrol interaktif untuk jumlah kolom dan gap. */
+/** Grid demo: interactive controls for column count and gap. */
 function GridDemo() {
   const { t } = useLanguage();
   const [cols, setCols] = React.useState("3");
@@ -1618,7 +1618,7 @@ function TreeViewDemo() {
 
 /* ============================ Registry ============================ */
 
-/** Daftar seluruh komponen yang punya halaman preview. */
+/** List of all components that have a preview page. */
 export const COMPONENT_DOCS: ComponentDoc[] = [
   {
     id: "grid",
@@ -2129,12 +2129,12 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
 ];
 
-/** Daftar komponen terurut alfabetis berdasarkan nama (untuk daftar navigasi). */
+/** Components sorted alphabetically by name (for the navigation list). */
 export const COMPONENT_DOCS_SORTED: ComponentDoc[] = [...COMPONENT_DOCS].sort((a, b) =>
   a.name.localeCompare(b.name),
 );
 
-/** Cari satu dokumen berdasarkan id. */
+/** Find a single doc by id. */
 export function findComponentDoc(id: string): ComponentDoc | undefined {
   return COMPONENT_DOCS.find((doc) => doc.id === id);
 }

@@ -3,12 +3,12 @@ import type { DocBlock, DocSection } from "../content";
 import { COMPONENT_DOCS, type ComponentDoc } from "../../views/components/registry";
 import { COMPONENT_USAGE } from "../../views/components/usages";
 
-/** Ambil teks sesuai bahasa aktif. */
+/** Pick text according to the active language. */
 function localize(value: Localized, lang: Language): string {
   return value[lang];
 }
 
-/** Render tabel markdown dari blok tabel docs. */
+/** Render a markdown table from a docs table block. */
 function tableToMarkdown(
   head: Localized[],
   rows: Localized[][],
@@ -22,7 +22,7 @@ function tableToMarkdown(
   return [header, divider, ...body];
 }
 
-/** Render satu blok konten docs menjadi potongan markdown. */
+/** Render a single docs content block into markdown chunks. */
 function blockToMarkdown(block: DocBlock, lang: Language): string[] {
   switch (block.kind) {
     case "h2":
@@ -50,11 +50,11 @@ function blockToMarkdown(block: DocBlock, lang: Language): string[] {
 }
 
 /**
- * Konversi satu section docs menjadi Markdown siap tempel untuk AI/editor.
+ * Convert a docs section into Markdown ready to paste into an AI/editor.
  *
- * @param section Section docs yang akan dikonversi.
- * @param lang Bahasa aktif yang dipakai untuk teks.
- * @returns String Markdown lengkap halaman tersebut.
+ * @param section Docs section to convert.
+ * @param lang Active language used for the text.
+ * @returns Full Markdown string for the page.
  */
 export function sectionToMarkdown(section: DocSection, lang: Language): string {
   const lines: string[] = [
@@ -74,7 +74,7 @@ export function sectionToMarkdown(section: DocSection, lang: Language): string {
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
-/** Kelompokkan komponen dengan urutan grup dan urutan alfabetis per grup. */
+/** Group components by group order and alphabetical order within each group. */
 function groupComponents(docs: ComponentDoc[]): Array<{ group: string; docs: ComponentDoc[] }> {
   const map = new Map<string, ComponentDoc[]>();
   for (const doc of docs) {
@@ -89,11 +89,11 @@ function groupComponents(docs: ComponentDoc[]): Array<{ group: string; docs: Com
 }
 
 /**
- * Konversi halaman referensi Components menjadi Markdown (semua komponen,
- * deskripsi, dan contoh kode pemakaian).
+ * Convert the Components reference page into Markdown (all components,
+ * descriptions, and usage code examples).
  *
- * @param lang Bahasa aktif yang dipakai untuk teks.
- * @returns String Markdown lengkap halaman Components.
+ * @param lang Active language used for the text.
+ * @returns Full Markdown string for the Components page.
  */
 export function componentsToMarkdown(lang: Language): string {
   const lines: string[] = [

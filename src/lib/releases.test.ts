@@ -14,7 +14,7 @@ import {
   type ReleaseInfo,
 } from "./releases";
 
-/** Buat fixture release ringkas. */
+/** Create a compact release fixture. */
 function makeRelease(
   tag: string,
   overrides: Partial<ReleaseInfo> = {},
@@ -122,7 +122,7 @@ describe("refreshReleases", () => {
     expect(state.source).toBe("live");
     expect(state.releases[0]?.tag).toBe("v9.9.9");
 
-    // Cache terisi agar kunjungan berikutnya dalam 30 menit tidak fetch ulang.
+    // Cache is populated so the next visit within 30 minutes does not refetch.
     const cached = window.sessionStorage.getItem("sekar:releases:v1");
     expect(cached).toBeTruthy();
     expect(cached).toContain("v9.9.9");

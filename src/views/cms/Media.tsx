@@ -35,20 +35,20 @@ const KIND_TONE: Record<MediaKind, string> = {
   video: "bg-surface-inset",
 };
 
-/** Format ukuran file KB/MB. */
+/** Format file size in KB/MB. */
 function formatSize(sizeKb: number): string {
   if (sizeKb >= 1024) return `${(sizeKb / 1024).toFixed(1)} MB`;
   return `${sizeKb} KB`;
 }
 
-/** Format tanggal medium sesuai bahasa aktif. */
+/** Format a medium date according to the active language. */
 function formatDate(iso: string, lang: Language): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
     dateStyle: "medium",
   }).format(new Date(iso));
 }
 
-/** Tentukan jenis media dari MIME type file. */
+/** Determine the media kind from the file's MIME type. */
 function kindFromFile(file: File): MediaKind {
   if (file.type.startsWith("image/")) return "image";
   if (file.type.startsWith("video/")) return "video";
@@ -56,10 +56,10 @@ function kindFromFile(file: File): MediaKind {
 }
 
 /**
- * Halaman media library CMS.
+ * CMS media library page.
  *
- * Menampilkan grid aset (gambar/dokumen/video) dengan filter tipe, aksi salin
- * URL, dan dialog upload memakai komponen `FileUpload` dari library.
+ * Displays a grid of assets (images/documents/videos) with a type filter,
+ * copy URL action, and an upload dialog using the `FileUpload` component from the library.
  */
 export function CmsMedia() {
   const { t, lang } = useLanguage();
@@ -78,7 +78,7 @@ export function CmsMedia() {
     try {
       await navigator.clipboard?.writeText(item.url);
     } catch {
-      // Abaikan kegagalan clipboard pada demo.
+      // Ignore clipboard failures in the demo.
     }
     toast({ title: t("cms.media.copiedToast") });
   };

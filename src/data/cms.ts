@@ -1,19 +1,19 @@
 import type { Localized } from "../i18n";
 
-/** Status publikasi artikel CMS. */
+/** CMS article publication status. */
 export type PostStatus = "published" | "draft" | "scheduled";
 
-/** Kategori artikel (dipakai di CMS & filter posts). */
+/** Article categories (used in CMS & post filters). */
 export interface CmsCategory {
   id: string;
   name: Localized;
   slug: string;
   description: Localized;
-  /** Index signature agar kompatibel dengan DataTable generik. */
+  /** Index signature to stay compatible with the generic DataTable. */
   [key: string]: unknown;
 }
 
-/** Artikel blog dengan konten HTML dwibahasa. */
+/** Blog post with bilingual HTML content. */
 export interface CmsPost {
   id: string;
   title: Localized;
@@ -25,14 +25,14 @@ export interface CmsPost {
   status: PostStatus;
   views: number;
   updatedAt: string;
-  /** Index signature agar kompatibel dengan DataTable generik. */
+  /** Index signature to stay compatible with the generic DataTable. */
   [key: string]: unknown;
 }
 
-/** Tipe file pada media library. */
+/** File type in the media library. */
 export type MediaKind = "image" | "document" | "video";
 
-/** Item media library demo. */
+/** Demo media library item. */
 export interface CmsMedia {
   id: string;
   name: string;
@@ -40,11 +40,11 @@ export interface CmsMedia {
   sizeKb: number;
   url: string;
   createdAt: string;
-  /** Index signature agar kompatibel dengan DataTable generik. */
+  /** Index signature to stay compatible with the generic DataTable. */
   [key: string]: unknown;
 }
 
-/** Urutan status yang dipakai filter/tab CMS. */
+/** Status order used by CMS filters/tabs. */
 export const POST_STATUSES: PostStatus[] = ["published", "draft", "scheduled"];
 
 export const CATEGORIES: CmsCategory[] = [
@@ -239,12 +239,12 @@ export const MEDIA: CmsMedia[] = [
   { id: "med-8", name: "logo-mark.svg", kind: "image", sizeKb: 12, url: "/media/logo-mark.svg", createdAt: "2026-12-05T10:00:00Z" },
 ];
 
-/** Cari post berdasarkan ID. */
+/** Find a post by ID. */
 export function findPost(id?: string): CmsPost | undefined {
   return POSTS.find((post) => post.id === id);
 }
 
-/** Cari kategori berdasarkan ID. */
+/** Find a category by ID. */
 export function findCategory(id: string): CmsCategory | undefined {
   return CATEGORIES.find((category) => category.id === id);
 }

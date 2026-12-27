@@ -1,22 +1,26 @@
 import { Hero } from "./sections/Hero";
-import { Features } from "./sections/Features";
+import { DesignPhilosophy } from "./sections/DesignPhilosophy";
+import { Differentiators } from "./sections/Differentiators";
 import { ComponentShowcase } from "./sections/ComponentShowcase";
 import { LivePreview } from "./sections/LivePreview";
-import { PreviewGallery } from "./sections/PreviewGallery";
-import { DocsTeaser } from "./sections/DocsTeaser";
-import { Donate } from "./sections/Donate";
+import { UseCases } from "./sections/UseCases";
+import { DeveloperExperience } from "./sections/DeveloperExperience";
+import { OpenSource } from "./sections/OpenSource";
+import { FinalCta } from "./sections/FinalCta";
 
-/** Halaman landing pengenalan Sekar UI. */
+/** Sekar UI intro landing page. */
 export function LandingPage() {
   return (
     <div className="flex flex-col gap-8">
       <Hero />
-      <Features />
+      <DesignPhilosophy />
+      <Differentiators />
       <ComponentShowcase />
       <LivePreview />
-      <PreviewGallery />
-      <DocsTeaser />
-      <Donate />
+      <UseCases />
+      <DeveloperExperience />
+      <OpenSource />
+      <FinalCta />
     </div>
   );
 }

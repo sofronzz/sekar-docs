@@ -11,7 +11,7 @@ afterEach(() => {
   cleanup();
 });
 
-/** Render app pada hash route tertentu. */
+/** Render the app at a given hash route. */
 function renderAt(hash: string) {
   window.location.hash = hash;
   return render(<App />);
@@ -62,7 +62,7 @@ describe("smoke test routing", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: /Components/ }, { timeout: 5000 }),
     ).toBeTruthy();
-    // Daftar komponen ada di sidebar kiri dan setiap artikel punya anchor.
+    // The component list lives in the left sidebar and each article has an anchor.
     expect(
       (await screen.findAllByRole("button", { name: "Button" }, { timeout: 5000 })).length,
     ).toBeGreaterThan(0);

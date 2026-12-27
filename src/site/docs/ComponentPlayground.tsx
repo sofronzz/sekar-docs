@@ -1,5 +1,9 @@
 import * as React from "react";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Alert,
   Avatar,
   Badge,
@@ -8,14 +12,27 @@ import {
   CodeBlock,
   Input,
   Label,
+  Pagination,
   Progress,
   RadioGroup,
   RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Slider,
   Spinner,
   Switch,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
   ToggleButton,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from "@sofronzz/sekar-ui";
 import { useLanguage } from "../../i18n";
 import { UI } from "../content";
@@ -313,6 +330,125 @@ const CONFIGS: Record<string, PlaygroundConfig> = {
     ),
     code: (state) =>
       `import { Slider } from "@sofronzz/sekar-ui";\n\n<Slider\n  defaultValue={[${num(state, "value")}]}\n  max={100}\n  step={5}${bool(state, "disabled") ? "\n  disabled" : ""}\n  aria-label="Volume"\n/>`,
+  },
+  select: {
+    controls: [
+      { name: "value", type: "select", options: ["id", "en"], defaultValue: "id" },
+      { name: "disabled", type: "checkbox", defaultValue: false },
+    ],
+    render: (state) => (
+      <div className="w-full max-w-xs">
+        <Select
+          key={str(state, "value")}
+          defaultValue={str(state, "value")}
+          disabled={bool(state, "disabled")}
+        >
+          <SelectTrigger aria-label="Bahasa">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="id">Bahasa Indonesia</SelectItem>
+            <SelectItem value="en">English</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+    ),
+    code: (state) =>
+      `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@sofronzz/sekar-ui";\n\n<Select defaultValue="${str(state, "value")}"${bool(state, "disabled") ? " disabled" : ""}>\n  <SelectTrigger aria-label="Bahasa">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="id">Bahasa Indonesia</SelectItem>\n    <SelectItem value="en">English</SelectItem>\n  </SelectContent>\n</Select>`,
+  },
+  tabs: {
+    controls: [
+      {
+        name: "tab",
+        type: "select",
+        options: ["overview", "activity"],
+        defaultValue: "overview",
+      },
+      {
+        name: "orientation",
+        type: "select",
+        options: ["horizontal", "vertical"],
+        defaultValue: "horizontal",
+      },
+    ],
+    render: (state) => (
+      <div className="w-full max-w-md">
+        <Tabs
+          key={`${str(state, "tab")}-${str(state, "orientation")}`}
+          defaultValue={str(state, "tab")}
+          orientation={str(state, "orientation") as "horizontal"}
+        >
+          <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+          </TabsList>
+          <TabsContent value="overview">Konten overview…</TabsContent>
+          <TabsContent value="activity">Konten aktivitas…</TabsContent>
+        </Tabs>
+      </div>
+    ),
+    code: (state) =>
+      `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@sofronzz/sekar-ui";\n\n<Tabs defaultValue="${str(state, "tab")}"${str(state, "orientation") !== "horizontal" ? ` orientation="${str(state, "orientation")}"` : ""}>\n  <TabsList>\n    <TabsTrigger value="overview">Overview</TabsTrigger>\n    <TabsTrigger value="activity">Activity</TabsTrigger>\n  </TabsList>\n  <TabsContent value="overview">Konten overview…</TabsContent>\n  <TabsContent value="activity">Konten aktivitas…</TabsContent>\n</Tabs>`,
+  },
+  accordion: {
+    controls: [
+      {
+        name: "defaultItem",
+        type: "select",
+        options: ["shipping", "returns"],
+        defaultValue: "shipping",
+      },
+      { name: "collapsible", type: "checkbox", defaultValue: true },
+    ],
+    render: (state) => (
+      <div className="w-full max-w-md">
+        <Accordion
+          key={`${str(state, "defaultItem")}-${bool(state, "collapsible")}`}
+          type="single"
+          collapsible={bool(state, "collapsible")}
+          defaultValue={str(state, "defaultItem")}
+        >
+          <AccordionItem value="shipping">
+            <AccordionTrigger>Shipping</AccordionTrigger>
+            <AccordionContent>Orders ship within 1-2 business days.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Returns</AccordionTrigger>
+            <AccordionContent>Items can be returned within 14 days.</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    ),
+    code: (state) =>
+      `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@sofronzz/sekar-ui";\n\n<Accordion type="single"${bool(state, "collapsible") ? " collapsible" : ""} defaultValue="${str(state, "defaultItem")}">\n  <AccordionItem value="shipping">\n    <AccordionTrigger>Shipping</AccordionTrigger>\n    <AccordionContent>Orders ship within 1-2 business days.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="returns">\n    <AccordionTrigger>Returns</AccordionTrigger>\n    <AccordionContent>Items can be returned within 14 days.</AccordionContent>\n  </AccordionItem>\n</Accordion>`,
+  },
+  pagination: {
+    controls: [
+      { name: "page", type: "range", min: 1, max: 10, step: 1, defaultValue: 3 },
+      { name: "totalPages", type: "select", options: ["5", "10", "25"], defaultValue: "10" },
+    ],
+    render: (state) => (
+      <Pagination
+        page={Math.min(num(state, "page"), num(state, "totalPages"))}
+        totalPages={num(state, "totalPages")}
+        onPageChange={() => undefined}
+      />
+    ),
+    code: (state) =>
+      `import { Pagination } from "@sofronzz/sekar-ui";\n\n<Pagination\n  page={${Math.min(num(state, "page"), num(state, "totalPages"))}}\n  totalPages={${num(state, "totalPages")}}\n  onPageChange={setPage}\n/>`,
+  },
+  tooltip: {
+    controls: [{ name: "label", type: "text", defaultValue: "Ini tooltip" }],
+    render: (state) => (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="outline">Hover saya</Button>
+        </TooltipTrigger>
+        <TooltipContent>{str(state, "label")}</TooltipContent>
+      </Tooltip>
+    ),
+    code: (state) =>
+      `import { Tooltip, TooltipTrigger, TooltipContent, Button } from "@sofronzz/sekar-ui";\n\n<Tooltip>\n  <TooltipTrigger asChild>\n    <Button variant="outline">Hover saya</Button>\n  </TooltipTrigger>\n  <TooltipContent>${str(state, "label")}</TooltipContent>\n</Tooltip>`,
   },
 };
 

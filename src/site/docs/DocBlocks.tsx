@@ -5,10 +5,10 @@ import type { DocBlock } from "../content";
 import { UI } from "../content";
 
 /**
- * Tautan anchor kecil di samping heading docs.
+ * Small anchor link next to docs headings.
  *
- * Memperbarui hash route (`#/docs/<section>#<id>`) lalu menggulir ke heading
- * tanpa mengubah pathname.
+ * Updates the route hash (`#/docs/<section>#<id>`) then scrolls to the heading
+ * without changing the pathname.
  */
 function HeadingAnchor({ id }: { id: string }) {
   const { pick } = useLanguage();
@@ -28,14 +28,14 @@ function HeadingAnchor({ id }: { id: string }) {
 }
 
 /**
- * Renderer generik untuk blok konten dokumentasi (`DocBlock`).
+ * Generic renderer for documentation content blocks (`DocBlock`).
  *
- * Memisahkan struktur konten (data dwibahasa di `content.ts`) dari detail
- * tampilan sehingga penambahan section docs cukup mengubah data.
+ * Separates content structure (bilingual data in `content.ts`) from display
+ * details so adding docs sections only requires changing the data.
  *
- * @param props.blocks Daftar blok konten section.
- * @param props.headingIds Peta `indeks blok -> id heading` (dari
- *   `collectHeadings`) agar heading mendapat `id` yang sama dengan daftar TOC.
+ * @param props.blocks List of section content blocks.
+ * @param props.headingIds Map `block index -> heading id` (from
+ *   `collectHeadings`) so headings get the same `id` as the TOC list.
  */
 export function DocBlocks({
   blocks,

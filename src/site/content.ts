@@ -7,21 +7,25 @@ import {
   summarizeReleaseBody,
 } from "../lib/releases";
 
-/** Helper singleton untuk membuat teks dwibahasa. */
+/** Singleton helper for creating bilingual text. */
 const L = (id: string, en: string): Localized => ({ id, en });
 
-/** Versi stabil terbaru dari snapshot rilis GitHub (fallback build-time). */
+/** Latest stable version from the GitHub release snapshot (build-time fallback). */
 const LATEST_VERSION = SNAPSHOT_LATEST_VERSION;
 
-/** Rilis stabil terbaru (bila snapshot tersedia). */
+/** Latest stable release (when the snapshot is available). */
 const LATEST_RELEASE = getLatestStableRelease(RELEASES_SNAPSHOT);
 
 /**
- * Ringkasan dwibahasa untuk rilis terbaru. Dirancang per versi; bila versi
- * baru belum punya ringkasan manual, dipakai paragraf pertama catatan rilis
- * GitHub agar callout tetap ikut update otomatis.
+ * Bilingual summary for the latest release. Authored per version; when a new
+ * version has no manual summary yet, the first paragraph of the GitHub release
+ * notes is used so the callout keeps updating automatically.
  */
 const RELEASE_HIGHLIGHTS: Record<string, Localized> = {
+  "1.4.1": L(
+    "Perbaikan kompatibilitas React 19: atribut inert pada konten Tabs, Accordion, dan Collapsible kini dikirim dalam bentuk yang sesuai versi React. Tidak ada perubahan API publik.",
+    "React 19 compatibility fix: the inert attribute on Tabs, Accordion, and Collapsible content now uses the React-version-appropriate shape. No public API changes.",
+  ),
   "1.4.0": L(
     "Rilis besar: 14 komponen baru (Avatar, Breadcrumb, RadioGroup, Slider, Popover, HoverCard, ScrollArea, ContextMenu, Menubar, DateCalendar, DateRangePicker, CommandPalette, Resizable, TreeView), tema dark/system, localization en-US/id-ID, DataTable multi-sort/kolom/virtualization, chart yang lebih aksesibel, tree-shaking ~30 kB, serta quality gate lengkap (SSR, axe, multi-browser, visual regression).",
     "A big release: 14 new components (Avatar, Breadcrumb, RadioGroup, Slider, Popover, HoverCard, ScrollArea, ContextMenu, Menubar, DateCalendar, DateRangePicker, CommandPalette, Resizable, TreeView), dark/system themes, en-US/id-ID localization, DataTable multi-sort/columns/virtualization, more accessible charts, tree-shaking ~30 kB, and complete quality gates (SSR, axe, multi-browser, visual regression).",
@@ -43,7 +47,7 @@ const LATEST_HIGHLIGHT: Localized = RELEASE_HIGHLIGHTS[LATEST_VERSION] ??
         );
   })();
 
-/** Metadata package publik Sekar UI. */
+/** Public Sekar UI package metadata. */
 export const SITE = {
   name: "Sekar UI",
   packageName: "@sofronzz/sekar-ui",
@@ -52,11 +56,14 @@ export const SITE = {
   npmUrl: "https://www.npmjs.com/package/@sofronzz/sekar-ui",
   repoUrl: "https://github.com/sofronzz/sekar-ui",
   releasesUrl: "https://github.com/sofronzz/sekar-ui/releases",
-  /** Link donasi utama (Ko-fi). */
+  issuesUrl: "https://github.com/sofronzz/sekar-ui/issues",
+  contributingUrl: "https://github.com/sofronzz/sekar-ui/blob/main/CONTRIBUTING.md",
+  licenseUrl: "https://github.com/sofronzz/sekar-ui/blob/main/LICENSE",
+  /** Main donation link (Ko-fi). */
   sponsorUrl: "https://ko-fi.com/sofronzz",
 } as const;
 
-/** Tab live preview yang di-embed di landing page. */
+/** Live preview tabs embedded on the landing page. */
 export const LIVE_PREVIEW_TABS: Array<{ id: string; route: string; label: Localized }> = [
   { id: "dashboard", route: "/preview", label: L("Dashboard", "Dashboard") },
   { id: "cms", route: "/preview/cms/posts", label: L("CMS · Artikel", "CMS · Posts") },
@@ -75,186 +82,429 @@ export const HERO = {
     `v${LATEST_VERSION} · MIT License · React 18+`,
     `v${LATEST_VERSION} · MIT License · React 18+`,
   ),
-  titleLead: L("Bangun admin dashboard", "Build polished admin"),
-  titleHighlight: L("Sekar UI", "Sekar UI"),
-  titleTail: L("tanpa ribet setup.", "dashboards without the setup."),
-  description: L(
-    "Satu package berisi komponen React, 50+ ikon custom, design tokens, font, dan CSS siap pakai. Cukup import stylesheet, dan mulai susun dashboard yang rapi dengan gaya cream + ink + satu aksen ungu.",
-    "One package ships React components, 50+ custom icons, design tokens, fonts, and compiled CSS. Import the stylesheet once and start composing clean dashboards with a cream + ink palette and a single purple accent.",
+  titleLead: L("Bangun antarmuka admin", "Build better admin"),
+  titleHighlight: L("yang lebih rapi.", "interfaces."),
+  titleTail: L(
+    "Tanpa membangun semuanya dari nol.",
+    "Without building everything from scratch.",
   ),
-  ctaDocs: L("Mulai dari Docs", "Get Started"),
-  ctaPreview: L("Lihat Preview Dashboard", "Open Dashboard Preview"),
+  description: L(
+    "Sekar UI adalah library UI React untuk admin dashboard modern. Komponen yang bisa dipakai ulang, design tokens, ikon custom, data table, chart, dan pola dashboard lengkap bekerja bersama dalam satu design system yang konsisten.",
+    "Sekar UI is a React UI library built for modern admin dashboards. Reusable components, design tokens, custom icons, data tables, charts, and complete dashboard patterns work together in one consistent design system.",
+  ),
+  ctaGetStarted: L("Mulai dari instalasi", "Get Started"),
+  ctaComponents: L("Jelajahi komponen", "Explore Components"),
+  ctaPreview: L("Buka live preview", "Live Preview"),
   heroCardLabel: L("Pendapatan bulan ini", "Revenue this month"),
   heroCardValue: "Rp 125.400.000",
   heroCardTrend: "12.5%",
   heroBadge: L("Live preview", "Live preview"),
+  visualDashboard: L("Dashboard", "Dashboard"),
+  visualRevenue: L("Pendapatan", "Revenue"),
+  visualTransactions: L("Transaksi", "Transactions"),
+  visualActiveUsers: L("Pengguna aktif", "Active users"),
 } as const;
 
-export interface FeatureItem {
+/* ============================ Design Philosophy ============================ */
+
+export interface PhilosophyItem {
   id: string;
-  icon: "package" | "layers" | "sparkles" | "palette" | "accessibility" | "next";
   title: Localized;
   description: Localized;
 }
 
-export const FEATURES: FeatureItem[] = [
-  {
-    id: "single-package",
-    icon: "package",
-    title: L("Satu package, nol setup", "Single package, zero setup"),
-    description: L(
-      "Import @sofronzz/sekar-ui/styles.css untuk font, token, reset, panel surface, dan utility komponen yang sudah terkompilasi. Tidak perlu Tailwind kalau tidak mau.",
-      "Import @sofronzz/sekar-ui/styles.css to get bundled fonts, tokens, base styles, panel surfaces, and compiled component utilities. No Tailwind setup required.",
-    ),
-  },
-  {
-    id: "complete-kit",
-    icon: "layers",
-    title: L("Admin kit lengkap", "Complete admin kit"),
-    description: L(
-      "Button, form, DataTable (sorting, filter, seleksi, pagination), chart, Accordion, Alert, Carousel, Collapsible, CodeBlock, dialog, sheet, dropdown, tab, timeline, toast, dan banyak lagi.",
-      "Buttons, forms, DataTable (sorting, filters, selection, pagination), charts, Accordion, Alert, Carousel, Collapsible, CodeBlock, dialogs, sheets, dropdowns, tabs, timelines, toasts, and more.",
-    ),
-  },
-  {
-    id: "icons",
-    icon: "sparkles",
-    title: L("Icon set custom", "Custom icon set"),
-    description: L(
-      "50+ ikon SVG buatan sendiri plus maskot Sekar (ilustrasi vector wanita Jawa full-color), tanpa dependency ikon eksternal.",
-      "50+ hand-tuned SVG icons plus the Sekar mascot (a full-color Javanese woman illustration), with no external icon dependency.",
-    ),
-  },
-  {
-    id: "themeable",
-    icon: "palette",
-    title: L("Mudah di-theme", "Themeable by design"),
-    description: L(
-      "Override variabel CSS --k-* atau kirim objek tema ke SekarProvider: font, aksen, surface, radius, dan shadow.",
-      "Override --k-* CSS variables or pass a theme object to SekarProvider: fonts, accent, surfaces, radius, and shadow.",
-    ),
-  },
-  {
-    id: "accessible",
-    icon: "accessibility",
-    title: L("Accessible", "Accessible"),
-    description: L(
-      "Markup semantik, label ARIA, navigasi keyboard, dan focus state yang jelas di seluruh komponen overlay maupun form.",
-      "Semantic markup, ARIA labels, keyboard navigation, and visible focus states across overlay and form components.",
-    ),
-  },
-  {
-    id: "nextjs",
-    icon: "next",
-    title: L("Siap Next.js", "Next.js ready"),
-    description: L(
-      "Entry package sudah memakai \"use client\" sehingga komponen bisa langsung dipakai di App Router ataupun Pages Router.",
-      "The package entry starts with \"use client\", so components work directly in App Router or Pages Router.",
-    ),
-  },
-];
+export const DESIGN_PHILOSOPHY = {
+  eyebrow: L("Filosofi desain", "Design philosophy"),
+  title: L(
+    "Cream, ink, ungu, dan shadow yang tegas",
+    "Cream, ink, purple, and hard shadows",
+  ),
+  subtitle: L(
+    "Sekar UI sengaja dirancang dengan satu bahasa visual: latar cream yang hangat, tipografi dan border ink, satu aksen ungu, sudut 10px, dan shadow pop yang tegas. Tujuannya sederhana — dashboard terasa rapi, konsisten, dan mudah dikenali.",
+    "Sekar UI is deliberately designed around one visual language: a warm cream canvas, ink typography and borders, a single purple accent, 10px corners, and hard pop shadows. The goal is simple — dashboards that feel tidy, consistent, and recognizable.",
+  ),
+  items: [
+    {
+      id: "palette",
+      title: L("Cream + ink + ungu", "Cream + ink + purple"),
+      description: L(
+        "Latar cream hangat, teks dan border ink, serta satu aksen ungu yang konsisten di seluruh komponen.",
+        "Warm cream background, ink text and borders, and one purple accent used consistently across every component.",
+      ),
+    },
+    {
+      id: "shadows",
+      title: L("Hard offset shadows", "Hard offset shadows"),
+      description: L(
+        "Shadow pop dengan offset tegas (bukan blur generik) memberi karakter 'boxy' yang khas pada panel, tombol, dan kartu.",
+        "Pop shadows with a hard offset (not generic blur) give panels, buttons, and cards their characteristic boxy feel.",
+      ),
+    },
+    {
+      id: "typography",
+      title: L("Fredoka + Plus Jakarta Sans", "Fredoka + Plus Jakarta Sans"),
+      description: L(
+        "Fredoka untuk display dan Plus Jakarta Sans untuk body, langsung dibundel bersama package dalam satu import.",
+        "Fredoka for display and Plus Jakarta Sans for body, bundled with the package in a single import.",
+      ),
+    },
+    {
+      id: "geometry",
+      title: L("Radius dan spacing konsisten", "Consistent radii and spacing"),
+      description: L(
+        "Semua radius memakai skala 10px dan spacing mengikuti token yang sama, sehingga komponen terasa berasal dari satu sistem.",
+        "Every radius uses a 10px scale and spacing follows the same tokens, so components feel like they belong to one system.",
+      ),
+    },
+    {
+      id: "consistency",
+      title: L("Satu sistem di semua komponen", "One system across components"),
+      description: L(
+        "Token warna, border, fokus, dan shadow dipakai bersama oleh komponen form, overlay, data, hingga chart.",
+        "Color, border, focus, and shadow tokens are shared by form, overlay, data, and chart components alike.",
+      ),
+    },
+    {
+      id: "mascot",
+      title: L("Maskot Sekar", "The Sekar mascot"),
+      description: L(
+        "Maskot wanita Jawa full-color menjadi identitas visual yang membedakan Sekar UI dari library generik.",
+        "The full-color Javanese woman mascot is the visual identity that sets Sekar UI apart from generic libraries.",
+      ),
+    },
+  ] satisfies PhilosophyItem[],
+} as const;
 
-export interface GalleryItem {
+/* ============================ Differentiators ============================ */
+
+export interface DifferentiatorItem {
   id: string;
-  /** Screenshot opsional; kartu memakai tile dekoratif bila tidak diisi. */
+  icon: "layers" | "table" | "theme" | "globe" | "icons" | "playground";
+  title: Localized;
+  description: Localized;
+}
+
+export const DIFFERENTIATORS = {
+  eyebrow: L("Kenapa Sekar UI", "Why Sekar UI"),
+  title: L(
+    "Dibangun untuk pekerjaan admin sehari-hari",
+    "Built for everyday admin work",
+  ),
+  subtitle: L(
+    "Bukan sekadar kumpulan tombol: komponen data, theming, lokalisasi, dan tooling developer dirancang untuk saling bekerja sama.",
+    "Not just a pile of buttons: data components, theming, localization, and developer tooling are designed to work together.",
+  ),
+  items: [
+    {
+      id: "ecosystem",
+      icon: "layers",
+      title: L("Ekosistem komponen admin", "An admin-focused component ecosystem"),
+      description: L(
+        "50+ komponen siap pakai untuk form, navigasi, overlay, data, feedback, chart, tanggal, dan rich text editor dalam satu package.",
+        "50+ ready-made components for forms, navigation, overlays, data, feedback, charts, dates, and rich text editing in one package.",
+      ),
+    },
+    {
+      id: "datatable",
+      icon: "table",
+      title: L("DataTable tingkat lanjut", "Advanced DataTable"),
+      description: L(
+        "Sorting, pencarian, filter kolom, seleksi baris, pagination, mode controlled & server-side, multi-sort, kontrol kolom, dan virtualization opsional.",
+        "Sorting, search, column filters, row selection, pagination, controlled & server-side modes, multi-sort, column controls, and optional virtualization.",
+      ),
+    },
+    {
+      id: "theming",
+      icon: "theme",
+      title: L("Tema terang, gelap, dan system", "Light, dark, and system themes"),
+      description: L(
+        "Pilih mode lewat SekarProvider atau data-sekar-theme, lalu sesuaikan aksen, radius, font, dan surface dengan token atau objek tema.",
+        "Pick a mode via SekarProvider or data-sekar-theme, then customize accent, radius, fonts, and surfaces with tokens or a theme object.",
+      ),
+    },
+    {
+      id: "localization",
+      icon: "globe",
+      title: L("Lokalisasi dan RTL", "Localization and RTL"),
+      description: L(
+        "Katalog locale bawaan en-US dan id-ID, format angka/tanggal via Intl, serta arah teks RTL otomatis untuk ar, he, fa, dan ur.",
+        "Built-in en-US and id-ID locale catalogs, Intl number/date formatting, and automatic RTL text direction for ar, he, fa, and ur.",
+      ),
+    },
+    {
+      id: "icons",
+      icon: "icons",
+      title: L("Ikon SVG custom", "Custom SVG icons"),
+      description: L(
+        "60+ ikon SVG yang digambar sendiri plus maskot Sekar, tanpa dependency ikon eksternal.",
+        "60+ hand-drawn SVG icons plus the Sekar mascot, with no external icon dependency.",
+      ),
+    },
+    {
+      id: "playground",
+      icon: "playground",
+      title: L("Playground dan preview interaktif", "Playground and interactive previews"),
+      description: L(
+        "Coba komponen langsung di playground, jelajahi referensi API yang dihasilkan dari tipe package, dan buka dashboard preview yang dibangun dengan Sekar UI.",
+        "Try components in the playground, browse an API reference generated from the package types, and open a dashboard preview built with Sekar UI.",
+      ),
+    },
+  ] satisfies DifferentiatorItem[],
+} as const;
+
+/* ============================ Use Cases ============================ */
+
+export interface UseCaseItem {
+  id: string;
   screenshot?: ScreenshotKey;
   route: string;
   title: Localized;
   description: Localized;
 }
 
-export const GALLERY: GalleryItem[] = [
+export const USE_CASES = {
+  eyebrow: L("Use case", "Use cases"),
+  title: L("Apa yang bisa kamu bangun", "What you can build"),
+  subtitle: L(
+    "Semua contoh di bawah adalah halaman nyata dari preview interaktif yang dibangun dengan komponen Sekar UI.",
+    "Every example below is a real page from the interactive preview, built with Sekar UI components.",
+  ),
+  items: [
+    {
+      id: "analytics",
+      screenshot: "analytics",
+      route: "/preview/analytics",
+      title: L("Analytics dashboard", "Analytics dashboard"),
+      description: L(
+        "Metrik utama, area chart, funnel, dan komposisi traffic dalam satu layar.",
+        "Key metrics, area charts, funnels, and traffic composition in one view.",
+      ),
+    },
+    {
+      id: "cms",
+      screenshot: "cmsPosts",
+      route: "/preview/cms/posts",
+      title: L("CMS application", "CMS application"),
+      description: L(
+        "Kelola artikel dengan tabel, filter status, kategori, media, dan editor konten.",
+        "Manage posts with tables, status filters, categories, media, and a content editor.",
+      ),
+    },
+    {
+      id: "transactions",
+      screenshot: "transactions",
+      route: "/preview/transactions",
+      title: L("Transaction management", "Transaction management"),
+      description: L(
+        "DataTable transaksi dengan filter, seleksi baris, bulk action, dan halaman detail.",
+        "A transaction DataTable with filters, row selection, bulk actions, and detail pages.",
+      ),
+    },
+    {
+      id: "users",
+      screenshot: "users",
+      route: "/preview/users",
+      title: L("User management", "User management"),
+      description: L(
+        "Kelola pengguna, peran, status, dan aktivitas dengan aksi per baris dan halaman detail.",
+        "Manage users, roles, statuses, and activity with row actions and detail pages.",
+      ),
+    },
+    {
+      id: "internal",
+      screenshot: "products",
+      route: "/preview/products",
+      title: L("Internal business applications", "Internal business applications"),
+      description: L(
+        "Inventori dan operasional internal dengan metrik, status stok, dan pengelolaan data.",
+        "Inventory and internal operations with metrics, stock status, and data management.",
+      ),
+    },
+    {
+      id: "admin",
+      screenshot: "dashboard",
+      route: "/preview",
+      title: L("Admin panels", "Admin panels"),
+      description: L(
+        "Dashboard admin lengkap dengan sidebar, topbar, ringkasan metrik, dan halaman-halaman utama.",
+        "A full admin dashboard with sidebar, topbar, metric summaries, and core pages.",
+      ),
+    },
+  ] satisfies UseCaseItem[],
+} as const;
+
+/* ============================ Developer Experience ============================ */
+
+export interface DevExperienceItem {
+  id: string;
+  title: Localized;
+  description: Localized;
+  to: string;
+}
+
+export const DEV_EXPERIENCE = {
+  eyebrow: L("Developer experience", "Developer experience"),
+  title: L("Terpasang dalam hitungan detik", "Up and running in seconds"),
+  subtitle: L(
+    "Satu package, satu import CSS, dan dokumentasi yang menjelaskan setiap langkah dari instalasi sampai theming.",
+    "One package, one CSS import, and documentation that explains every step from installation to theming.",
+  ),
+  items: [
+    {
+      id: "install",
+      title: L("Instalasi satu perintah", "One-command installation"),
+      description: L(
+        "Install lewat bun, npm, atau pnpm lalu import stylesheet sekali di entry aplikasi.",
+        "Install with bun, npm, or pnpm, then import the stylesheet once in your app entry.",
+      ),
+      to: "/docs/getting-started",
+    },
+    {
+      id: "exports",
+      title: L("Satu package, banyak export", "Single package, multiple exports"),
+      description: L(
+        "Komponen, ikon, provider, helper tema, preset Tailwind, serta CSS terkompilasi (styles.css atau entry split) dari package yang sama.",
+        "Components, icons, providers, theme helpers, Tailwind preset, and compiled CSS (styles.css or split entries) from one package.",
+      ),
+      to: "/docs/getting-started",
+    },
+    {
+      id: "typescript",
+      title: L("Dukungan TypeScript", "TypeScript support"),
+      description: L(
+        "Package menyertakan deklarasi tipe, dan referensi API di docs dihasilkan langsung dari tipe package.",
+        "The package ships type declarations, and the API reference in the docs is generated directly from the package types.",
+      ),
+      to: "/docs/components",
+    },
+    {
+      id: "tailwind",
+      title: L("Tailwind preset", "Tailwind preset"),
+      description: L(
+        "Pakai CSS terkompilasi tanpa Tailwind, atau daftarkan preset Sekar untuk memperluas utility di aplikasimu.",
+        "Use the compiled CSS without Tailwind, or register the Sekar preset to extend utilities in your app.",
+      ),
+      to: "/docs/theming",
+    },
+    {
+      id: "nextjs",
+      title: L("Integrasi Next.js", "Next.js integration"),
+      description: L(
+        "Entry package memakai \"use client\" sehingga komponen bisa dipakai di App Router maupun Pages Router.",
+        "The package entry uses \"use client\", so components work in both App Router and Pages Router.",
+      ),
+      to: "/docs/nextjs",
+    },
+    {
+      id: "docs",
+      title: L("Docs dan playground interaktif", "Docs and interactive playground"),
+      description: L(
+        "Setiap komponen punya preview live, contoh kode, referensi API, catatan aksesibilitas, dan perilaku responsif; playground props interaktif tersedia untuk komponen yang terus bertambah.",
+        "Every component has a live preview, code example, API reference, accessibility notes, and responsive behavior; an interactive props playground is available for a growing set of components.",
+      ),
+      to: "/docs/components",
+    },
+  ] satisfies DevExperienceItem[],
+} as const;
+
+/* ============================ Open Source ============================ */
+
+export interface OpenSourceLink {
+  id: string;
+  label: Localized;
+  description: Localized;
+  href: string;
+}
+
+export const OPEN_SOURCE = {
+  eyebrow: L("Open source", "Open source"),
+  title: L("Terbuka, gratis, dan siap dibangun bersama", "Open, free, and ready to build together"),
+  subtitle: L(
+    "Sekar UI dirilis dengan lisensi MIT. Kamu bisa memakai, memodifikasi, dan mendistribusikannya — termasuk untuk produk komersial.",
+    "Sekar UI is released under the MIT license. You can use, modify, and distribute it — including in commercial products.",
+  ),
+  supportTitle: L("Dukung Sekar UI", "Support Sekar UI"),
+  supportSubtitle: L(
+    "Kalau library ini membantu pekerjaanmu, dukunganmu membantu biaya pengembangan, dokumentasi, dan komponen baru.",
+    "If this library helps your work, your support funds development, documentation, and new components.",
+  ),
+  supportCta: L("Traktir kopi via Ko-fi", "Buy me a coffee on Ko-fi"),
+  supportNote: L(
+    "Dukungan sepenuhnya opsional — library tetap gratis dan open source.",
+    "Support is entirely optional — the library stays free and open source.",
+  ),
+} as const;
+
+export const OPEN_SOURCE_LINKS: OpenSourceLink[] = [
   {
-    id: "dashboard",
-    screenshot: "dashboard",
-    route: "/preview",
-    title: L("Dashboard", "Dashboard"),
+    id: "license",
+    label: L("Lisensi MIT", "MIT License"),
     description: L(
-      "Metrik utama, chart pendapatan, dan transaksi terbaru dalam satu layar.",
-      "Key metrics, revenue chart, and recent transactions in one view.",
+      "Bebas dipakai untuk proyek pribadi maupun komersial.",
+      "Free to use in both personal and commercial projects.",
     ),
+    href: SITE.licenseUrl,
   },
   {
-    id: "transactions",
-    screenshot: "transactions",
-    route: "/preview/transactions",
-    title: L("Transaksi", "Transactions"),
+    id: "repo",
+    label: L("Repository GitHub", "GitHub repository"),
     description: L(
-      "DataTable dengan pencarian, filter kolom, seleksi baris, dan pagination.",
-      "DataTable with search, column filters, row selection, and pagination.",
+      "Source code, dokumentasi library, dan riwayat commit lengkap.",
+      "Source code, library docs, and full commit history.",
     ),
+    href: SITE.repoUrl,
   },
   {
-    id: "users",
-    screenshot: "users",
-    route: "/preview/users",
-    title: L("Pengguna", "Users"),
+    id: "releases",
+    label: L("Rilis", "Releases"),
     description: L(
-      "Tabel pengguna dengan aksi per baris, bulk action, dan halaman detail.",
-      "User table with row actions, bulk actions, and detail pages.",
+      "Catatan rilis setiap versi, termasuk pre-release.",
+      "Release notes for every version, including pre-releases.",
     ),
+    href: SITE.releasesUrl,
   },
   {
-    id: "analytics",
-    screenshot: "analytics",
-    route: "/preview/analytics",
-    title: L("Analitik", "Analytics"),
+    id: "issues",
+    label: L("Lapor bug & request fitur", "Report bugs & request features"),
     description: L(
-      "Area chart, funnel, dan komposisi traffic memakai chart SVG ringan.",
-      "Area charts, funnels, and traffic composition built with lightweight SVG charts.",
+      "Buka issue di GitHub untuk laporan bug atau usulan fitur.",
+      "Open an issue on GitHub for bug reports or feature ideas.",
     ),
+    href: SITE.issuesUrl,
   },
   {
-    id: "components",
-    screenshot: "components",
-    route: "/preview/components/button",
-    title: L("Komponen", "Components"),
+    id: "contributing",
+    label: L("Panduan kontribusi", "Contribution guide"),
     description: L(
-      "Preview interaktif seluruh komponen beserta contoh cara pakainya.",
-      "Interactive previews of every component with usage examples.",
+      "Cara menyiapkan environment, menjalankan test, dan mengirim perubahan.",
+      "How to set up the environment, run tests, and submit changes.",
     ),
+    href: SITE.contributingUrl,
   },
   {
-    id: "mail",
-    screenshot: "mailWelcome",
-    route: "/preview/mail/welcome",
-    title: L("Template Email", "Mail Templates"),
+    id: "npm",
+    label: L("Package di npm", "Package on npm"),
     description: L(
-      "Template email transaksional: welcome, invoice, reset password, dan promo.",
-      "Transactional email templates: welcome, invoice, password reset, and promo.",
+      "@sofronzz/sekar-ui beserta versi dan metadata package.",
+      "@sofronzz/sekar-ui with its versions and package metadata.",
     ),
-  },
-  {
-    id: "cms-posts",
-    screenshot: "cmsPosts",
-    route: "/preview/cms/posts",
-    title: L("CMS · Artikel", "CMS · Posts"),
-    description: L(
-      "Kelola artikel blog dengan metrik, filter status, dan aksi baris.",
-      "Manage blog posts with metrics, status filters, and row actions.",
-    ),
-  },
-  {
-    id: "cms-editor",
-    screenshot: "cmsEditor",
-    route: "/preview/cms/posts/post-1",
-    title: L("CMS · Editor Artikel", "CMS · Post Editor"),
-    description: L(
-      "Editor artikel dengan RichTextEditor, pengaturan status, kategori, dan preview konten.",
-      "Post editor with RichTextEditor, status and category settings, and content preview.",
-    ),
-  },
-  {
-    id: "theme-playground",
-    screenshot: "themePlayground",
-    route: "/preview/theme",
-    title: L("Theme Playground", "Theme Playground"),
-    description: L(
-      "Ganti warna primary, radius, dan font lalu lihat komponen berubah live.",
-      "Change the primary color, radius, and fonts and watch components update live.",
-    ),
+    href: SITE.npmUrl,
   },
 ];
+
+/* ============================ Final CTA ============================ */
+
+export const FINAL_CTA = {
+  eyebrow: L("Siap mulai?", "Ready when you are"),
+  title: L(
+    "Pasang Sekar UI dan mulai bangun dashboard berikutnya",
+    "Install Sekar UI and start your next dashboard",
+  ),
+  subtitle: L(
+    "Satu perintah install, satu import CSS, lalu susun antarmuka admin yang konsisten dengan komponen dan token Sekar.",
+    "One install command, one CSS import, then compose consistent admin interfaces with Sekar components and tokens.",
+  ),
+} as const;
 
 export const QUICK_START_SNIPPET = `import "@sofronzz/sekar-ui/styles.css";
 import { Badge, Button, Card, CardContent, MetricCard } from "@sofronzz/sekar-ui";
@@ -355,8 +605,29 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
           [
             L("@sofronzz/sekar-ui/styles.css", "@sofronzz/sekar-ui/styles.css"),
             L(
-              "Font + tokens + base + surface + utility terkompilasi",
-              "Fonts + tokens + base + surfaces + compiled utilities",
+              "Bundle lengkap: font + tokens + base + surface + utility terkompilasi",
+              "Full bundle: fonts + tokens + base + surfaces + compiled utilities",
+            ),
+          ],
+          [
+            L("@sofronzz/sekar-ui/tokens.css", "@sofronzz/sekar-ui/tokens.css"),
+            L(
+              "Hanya design token --k-* (light, dark, dan system)",
+              "Only the --k-* design tokens (light, dark, and system)",
+            ),
+          ],
+          [
+            L("@sofronzz/sekar-ui/base.css", "@sofronzz/sekar-ui/base.css"),
+            L(
+              "Font, reset, dan gaya dasar elemen",
+              "Fonts, reset, and base element styles",
+            ),
+          ],
+          [
+            L("@sofronzz/sekar-ui/utilities.css", "@sofronzz/sekar-ui/utilities.css"),
+            L(
+              "Utility komponen dan surface yang sudah terkompilasi",
+              "Compiled component and surface utilities",
             ),
           ],
           [
@@ -373,8 +644,8 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
         tone: "info",
         title: L("Butuh provider?", "Need providers?"),
         text: L(
-          "Komponen overlay (Dialog, DropdownMenu, Sheet) dan toast membutuhkan provider di root. ToastProvider dan TooltipProvider sudah tersedia di @sofronzz/sekar-ui.",
-          "Overlay components (Dialog, DropdownMenu, Sheet) and toasts require providers at the app root. ToastProvider and TooltipProvider are available from @sofronzz/sekar-ui.",
+          "Komponen overlay (Dialog, DropdownMenu, Sheet) dan toast membutuhkan provider di root aplikasi: ToastProvider dan TooltipProvider. Untuk theming runtime atau mode light/dark/system gunakan SekarProvider; untuk locale dan RTL gunakan SekarLocaleProvider. Semuanya diekspor dari @sofronzz/sekar-ui.",
+          "Overlay components (Dialog, DropdownMenu, Sheet) and toasts require providers at your app root: ToastProvider and TooltipProvider. For runtime theming or light/dark/system mode use SekarProvider; for locale and RTL use SekarLocaleProvider. All are exported from @sofronzz/sekar-ui.",
         ),
       },
     ],
@@ -383,8 +654,8 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
     id: "tokens",
     title: L("Design Tokens", "Design Tokens"),
     description: L(
-      "Semua warna, radius, tipografi, dan shadow berasal dari variabel CSS --k-* yang sama di seluruh komponen.",
-      "All colors, radii, typography, and shadows come from the same --k-* CSS variables across components.",
+      "Semua warna, radius, tipografi, dan shadow berasal dari variabel CSS --k-* yang sama di seluruh komponen, dengan palet semantik untuk mode terang dan gelap.",
+      "All colors, radii, typography, and shadows come from the same --k-* CSS variables across components, with semantic palettes for light and dark modes.",
     ),
     blocks: [
       {
@@ -399,8 +670,8 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
         kind: "list",
         items: [
           L(
-            "color — palet light-only: cream background, ink text/border, ungu aksen, surface, status tones",
-            "color — light-only palette: cream background, ink text/border, purple accent, surfaces, status tones",
+            "color — palet semantik light & dark: cream/ink/ungu di mode terang, surface gelap di mode gelap; nama variabel --k-* tetap sama",
+            "color — semantic light & dark palettes: cream/ink/purple in light mode, dark surfaces in dark mode; --k-* variable names stay the same",
           ),
           L("radius — semua 10px (termasuk full)", "radius — 10px everywhere (including full)"),
           L("space — skala spacing", "space — spacing scale"),
@@ -415,7 +686,7 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
           L("gradient — gradien aksen & background", "gradient — accent and background gradients"),
         ],
       },
-      { kind: "h2", text: L("Warna utama", "Color highlights") },
+      { kind: "h2", text: L("Warna utama (mode terang)", "Color highlights (light mode)") },
       {
         kind: "table",
         head: [L("Token", "Token"), L("Nilai", "Value")],
@@ -435,6 +706,13 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
           [L("--k-color-warning", "--k-color-warning"), L("#FFCB1F", "#FFCB1F")],
         ],
       },
+      {
+        kind: "p",
+        text: L(
+          "Mode gelap memakai nama variabel yang sama dengan nilai semantik gelap (mis. --k-color-bg #141021, --k-color-surface #1F1A33, --k-color-text #F7F3FF). Semua di-override otomatis lewat atribut data-sekar-theme=\"dark\" atau prefers-color-scheme saat mode system aktif.",
+          "Dark mode uses the same variable names with dark semantic values (e.g. --k-color-bg #141021, --k-color-surface #1F1A33, --k-color-text #F7F3FF). They are switched automatically via data-sekar-theme=\"dark\" or prefers-color-scheme when system mode is active.",
+        ),
+      },
       { kind: "h2", text: L("Surface classes", "Surface classes") },
       {
         kind: "list",
@@ -451,10 +729,28 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
     id: "theming",
     title: L("Theming", "Theming"),
     description: L(
-      "Sekar light-only secara default, tapi warna, font, radius, dan shadow bisa di-override lewat CSS variable atau SekarProvider.",
-      "Sekar is light-only by default, but colors, fonts, radius, and shadow can be overridden via CSS variables or SekarProvider.",
+      "Default terang, dengan mode terang, gelap, dan system. Warna, font, radius, dan shadow bisa di-override lewat CSS variable atau SekarProvider.",
+      "Light by default, with light, dark, and system modes. Colors, fonts, radius, and shadows can be overridden via CSS variables or SekarProvider.",
     ),
     blocks: [
+      { kind: "h2", text: L("Mode light, dark, dan system", "Light, dark, and system modes") },
+      {
+        kind: "p",
+        text: L(
+          "Pilih mode lewat SekarProvider (mode=\"light\" | \"dark\" | \"system\") atau atribut data-sekar-theme pada <html>. Mode system mengikuti prefers-color-scheme; semua nama variabel --k-* dipertahankan dan hanya token semantik warna yang ditimpa. Detail SSR tanpa flash ada di panduan Dark Mode.",
+          "Pick a mode via SekarProvider (mode=\"light\" | \"dark\" | \"system\") or the data-sekar-theme attribute on <html>. System mode follows prefers-color-scheme; all --k-* variable names are preserved and only semantic color tokens are overridden. See the Dark Mode guide for no-flash SSR details.",
+        ),
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `import "@sofronzz/sekar-ui/styles.css";
+import { SekarProvider } from "@sofronzz/sekar-ui";
+
+<SekarProvider mode="system">
+  <App />
+</SekarProvider>`,
+      },
       { kind: "h2", text: L("CSS variables", "CSS variables") },
       {
         kind: "p",
@@ -483,29 +779,26 @@ pnpm add @sofronzz/sekar-ui react react-dom`,
       {
         kind: "p",
         text: L(
-          "Untuk theming runtime di React, bungkus aplikasi (atau subtree) dengan SekarProvider dan kirim objek tema.",
-          "For runtime theming in React, wrap your app (or a subtree) with SekarProvider and pass a theme object.",
+          "Untuk theming runtime di React, bungkus aplikasi (atau subtree) dengan SekarProvider dan kirim objek tema. Untuk contoh paling singkat, cukup kirim satu warna accent.",
+          "For runtime theming in React, wrap your app (or a subtree) with SekarProvider and pass a theme object. For the shortest example, pass only an accent color.",
         ),
       },
       {
         kind: "code",
         lang: "tsx",
         code: `import "@sofronzz/sekar-ui/styles.css";
-import { SekarProvider } from "@sofronzz/sekar-ui";
+import { SekarProvider, createSekarTheme } from "@sofronzz/sekar-ui";
+
+const theme = createSekarTheme({
+  accent: "#2563eb",
+  radius: 12,
+  fontDisplay: '"Inter", sans-serif',
+  fontBody: '"Inter Variable", sans-serif',
+});
 
 export function Root() {
   return (
-    <SekarProvider
-      theme={{
-        fontDisplay: '"Inter", sans-serif',
-        fontBody: '"Inter Variable", sans-serif',
-        accent: "#2563eb",
-        accentStrong: "#3b82f6",
-        accentAlt: "#1d4ed8",
-        accentSoft: "#dbeafe",
-        radius: 12,
-      }}
-    >
+    <SekarProvider theme={theme} mode="system">
       <App />
     </SekarProvider>
   );
@@ -525,9 +818,40 @@ export function Root() {
         tone: "info",
         title: L("Key yang didukung", "Supported keys"),
         text: L(
-          "fontDisplay, fontBody, fontMono, accent, accentStrong, accentAlt, accentSoft, accentText, accentHover, ring, switchOnBg, switchOffBg, switchThumb, background, surface, surfaceAlt, surfaceInset, text, textMuted, border, borderStrong, shadow, dan radius. Tersedia juga themeToCssVars(theme), createSekarTheme, dan deriveAccentTokens.",
-          "fontDisplay, fontBody, fontMono, accent, accentStrong, accentAlt, accentSoft, accentText, accentHover, ring, switchOnBg, switchOffBg, switchThumb, background, surface, surfaceAlt, surfaceInset, text, textMuted, border, borderStrong, shadow, and radius. themeToCssVars(theme), createSekarTheme, and deriveAccentTokens are also exported.",
+          "fontDisplay, fontBody, fontMono, accent, accentStrong, accentAlt, accentSoft, accentText, accentHover, ring, switchOnBg, switchOffBg, switchThumb, background, surface, surfaceAlt, surfaceInset, text, textMuted, border, borderStrong, shadow, dan radius. mode (light/dark/system) dikirim ke SekarProvider, bukan ke objek tema. Tersedia juga themeToCssVars(theme), createSekarTheme, dan deriveAccentTokens.",
+          "fontDisplay, fontBody, fontMono, accent, accentStrong, accentAlt, accentSoft, accentText, accentHover, ring, switchOnBg, switchOffBg, switchThumb, background, surface, surfaceAlt, surfaceInset, text, textMuted, border, borderStrong, shadow, and radius. mode (light/dark/system) is passed to SekarProvider, not the theme object. themeToCssVars(theme), createSekarTheme, and deriveAccentTokens are also exported.",
         ),
+      },
+      {
+        kind: "callout",
+        tone: "info",
+        title: L("Mode gelap", "Dark mode"),
+        text: L(
+          "Panduan terpisah untuk mode terang/gelap/system, atribut data-sekar-theme, scope tema lokal, dan skrip init SSR (getThemeInitScript) tersedia di halaman Dark Mode.",
+          "A separate guide for light/dark/system mode, the data-sekar-theme attribute, local theme scope, and the SSR init script (getThemeInitScript) is available on the Dark Mode page.",
+        ),
+      },
+      { kind: "h2", text: L("Kustomisasi praktis", "Practical customization") },
+      {
+        kind: "list",
+        items: [
+          L(
+            "Ganti aksen: cukup kirim accent ke createSekarTheme atau timpa --k-color-accent.",
+            "Change the accent: pass accent to createSekarTheme or override --k-color-accent.",
+          ),
+          L(
+            "Ganti radius: kirim radius di objek tema atau timpa --k-radius-md dan turunannya.",
+            "Change the radius: pass radius in the theme object or override --k-radius-md and its scale.",
+          ),
+          L(
+            "Ganti font: timpa --k-font-display / --k-font-sans dan muat font pengganti sendiri.",
+            "Change fonts: override --k-font-display / --k-font-sans and load the replacement fonts yourself.",
+          ),
+          L(
+            "Pilih mode: SekarProvider mode=\"light\" | \"dark\" | \"system\".",
+            "Pick a mode: SekarProvider mode=\"light\" | \"dark\" | \"system\".",
+          ),
+        ],
       },
       { kind: "h2", text: L("Tailwind preset", "Tailwind preset") },
       {
@@ -550,8 +874,8 @@ export default {
     id: "icons",
     title: L("Icons", "Icons"),
     description: L(
-      "50+ ikon SVG custom (24×24, stroke 2, currentColor) plus SekarLogo — maskot wanita Jawa full-color, diekspor dari package yang sama.",
-      "50+ custom SVG icons (24×24, stroke 2, currentColor) plus SekarLogo — a full-color Javanese woman mascot, exported from the same package.",
+      "60+ ikon SVG custom (24×24, stroke 2, currentColor) plus SekarLogo — maskot wanita Jawa full-color, diekspor dari package yang sama.",
+      "60+ custom SVG icons (24×24, stroke 2, currentColor) plus SekarLogo — a full-color Javanese woman mascot, exported from the same package.",
     ),
     blocks: [
       {
@@ -707,6 +1031,13 @@ export function ArticleBody() {
         ),
       },
       {
+        kind: "p",
+        text: L(
+          "Sejak 1.4, DataTable juga mendukung multi-sort, visibilitas/urutan/resize kolom, row expansion, sticky columns, dan virtualization opsional (memerlukan maxHeight agar container punya tinggi scroll).",
+          "Since 1.4, DataTable also supports multi-sort, column visibility/ordering/resizing, row expansion, sticky columns, and optional virtualization (requires maxHeight so the container has a scroll height).",
+        ),
+      },
+      {
         kind: "code",
         lang: "tsx",
         code: `import { DataTable, type DataTableColumn } from "@sofronzz/sekar-ui";
@@ -806,7 +1137,7 @@ const [pageSize, setPageSize] = React.useState(10);
 const [search, setSearch] = React.useState("");
 const [filterValues, setFilterValues] = React.useState<DataTableFilterValues>({});
 
-// data sudah difilter, diurutkan, dan dipotong oleh server
+// data is already filtered, sorted, and paginated by the server
 <DataTable
   columns={columns}
   data={rows}
@@ -878,8 +1209,8 @@ const [filterValues, setFilterValues] = React.useState<DataTableFilterValues>({}
       {
         kind: "p",
         text: L(
-          "Import CSS sekali di root layout, lalu gunakan komponen dari client component atau page.",
-          "Import the CSS once in your root layout, then use components from client components or pages.",
+          "Import CSS sekali di root layout, lalu gunakan komponen dari client component atau page. Package entry sudah memakai directive \"use client\", tetapi provider yang butuh state (theme, toast, locale) tetap perlu dirender dari client component.",
+          "Import the CSS once in your root layout, then use components from client components or pages. The package entry already has a \"use client\" directive, but stateful providers (theme, toast, locale) still need to render from a client component.",
         ),
       },
       {
@@ -887,12 +1218,49 @@ const [filterValues, setFilterValues] = React.useState<DataTableFilterValues>({}
         lang: "tsx",
         code: `// app/layout.tsx
 import "@sofronzz/sekar-ui/styles.css";
+import { getThemeInitScript } from "@sofronzz/sekar-ui";
+import { Providers } from "./providers";
+
+const themeInit = getThemeInitScript({
+  storageKey: "sekar-theme",
+  defaultMode: "system",
+});
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
+  );
+}`,
+      },
+      {
+        kind: "code",
+        lang: "tsx",
+        code: `// app/providers.tsx
+"use client";
+
+import {
+  SekarLocaleProvider,
+  SekarProvider,
+  ToastProvider,
+  TooltipProvider,
+} from "@sofronzz/sekar-ui";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <SekarProvider mode="system">
+      <SekarLocaleProvider locale="id-ID">
+        <TooltipProvider delayDuration={200}>
+          <ToastProvider>{children}</ToastProvider>
+        </TooltipProvider>
+      </SekarLocaleProvider>
+    </SekarProvider>
   );
 }`,
       },
@@ -914,6 +1282,15 @@ export default function DashboardPage() {
     </Card>
   );
 }`,
+      },
+      {
+        kind: "callout",
+        tone: "info",
+        title: L("Provider mana yang dipakai?", "Which providers do you need?"),
+        text: L(
+          "ToastProvider dan TooltipProvider dibutuhkan untuk komponen terkait. SekarProvider opsional untuk theming/mode, dan SekarLocaleProvider opsional untuk locale/RTL. Lihat panduan Dark Mode dan Localization untuk detailnya.",
+          "ToastProvider and TooltipProvider are required for their related components. SekarProvider is optional for theming/mode, and SekarLocaleProvider is optional for locale/RTL. See the Dark Mode and Localization guides for details.",
+        ),
       },
       {
         kind: "callout",
@@ -1102,6 +1479,15 @@ function Price({ amount }: { amount: number }) {
           [L("Arah teks", "Text direction"), L("dir otomatis RTL untuk ar/he/fa/ur", "dir auto RTL for ar/he/fa/ur")],
         ],
       },
+      {
+        kind: "callout",
+        tone: "info",
+        title: L("RTL di layout aplikasi", "RTL in app layouts"),
+        text: L(
+          "useSekarLocale() mengembalikan dir (ltr/rtl) sesuai locale. Teruskan nilai dir ke container root aplikasimu (mis. <html dir={dir}>) agar layout dan komponen pihak ketiga ikut menyesuaikan arah teks.",
+          "useSekarLocale() returns dir (ltr/rtl) based on the locale. Pass that dir value to your app root container (e.g. <html dir={dir}>) so layouts and third-party components follow the text direction.",
+        ),
+      },
     ],
   },
   {
@@ -1156,6 +1542,15 @@ function Price({ amount }: { amount: number }) {
   <PopoverContent aria-label="Detail akun">…</PopoverContent>
 </Popover>`,
       },
+      {
+        kind: "callout",
+        tone: "info",
+        title: L("Status pengujian", "Testing status"),
+        text: L(
+          "Library menjalankan pemeriksaan axe-core dan uji browser Playwright sebagai bagian dari test suite, tetapi dokumentasi ini tidak mengklaim sertifikasi kepatuhan WCAG formal. Lakukan audit aksesibilitas sendiri untuk aplikasimu.",
+          "The library runs axe-core checks and Playwright browser tests as part of its test suite, but this documentation does not claim formal WCAG conformance certification. Run your own accessibility audit for your application.",
+        ),
+      },
     ],
   },
   {
@@ -1201,8 +1596,8 @@ function Price({ amount }: { amount: number }) {
             "NavigationItem, BreadcrumbLink, PopoverTrigger, and other triggers support asChild so they can render a router Link without losing styles.",
           ),
           L(
-            "Semua komponen meneruskan className dan atribut HTML native; gunakan cn() untuk merge class aman.",
-            "All components forward className and native HTML attributes; use cn() for safe class merging.",
+            "Komponen meneruskan className; banyak di antaranya juga meneruskan atribut HTML standar. Gunakan cn() untuk merge class aman.",
+            "Components forward className; many also forward standard HTML attributes. Use cn() to merge classes safely.",
           ),
           L(
             "Komposisi lintas komponen diperbolehkan selama pemilik landmark/heading jelas (mis. Card berisi DataTable).",
@@ -1259,6 +1654,14 @@ function Price({ amount }: { amount: number }) {
             "The unused internal @radix-ui/react-slot dependency was removed; public API is unaffected.",
           ),
         ],
+      },
+      { kind: "h2", text: L("Dari 1.4.0 ke 1.4.1", "From 1.4.0 to 1.4.1") },
+      {
+        kind: "p",
+        text: L(
+          "1.4.1 berisi perbaikan kompatibilitas React 19: konten Tabs, Accordion, dan Collapsible yang di-mount kini mengirim atribut inert dalam bentuk yang sesuai versi React (string kosong di React 18, boolean true di React 19). Tidak ada perubahan API publik.",
+          "1.4.1 is a React 19 compatibility fix: force-mounted Tabs, Accordion, and Collapsible content now pass the inert attribute in a React-version-appropriate shape (empty string on React 18, boolean true on React 19). There are no public API changes.",
+        ),
       },
       {
         kind: "callout",
@@ -1355,7 +1758,7 @@ function Price({ amount }: { amount: number }) {
   },
 ];
 
-/** Section virtual yang dirender sebagai referensi komponen live. */
+/** Virtual section rendered as the live component reference. */
 export const DOCS_COMPONENTS_ITEM = {
   id: "components",
   to: "/docs/components",
@@ -1366,14 +1769,14 @@ export const DOCS_COMPONENTS_ITEM = {
   ),
 } as const;
 
-/** Halaman intro dokumentasi (docs home). */
+/** Documentation intro page (docs home). */
 export const DOCS_OVERVIEW_ITEM = {
   id: "overview",
   to: "/docs",
   title: L("Overview", "Overview"),
 } as const;
 
-/** Halaman riwayat rilis yang diambil dari GitHub Releases. */
+/** Release history page fetched from GitHub Releases. */
 export const DOCS_RELEASES_ITEM = {
   id: "releases",
   to: "/docs/releases",
@@ -1384,17 +1787,26 @@ export const DOCS_RELEASES_ITEM = {
   ),
 } as const;
 
-/** Kelompok navigasi sidebar docs. */
-export type DocNavGroupId = "start" | "guides" | "reference";
+/** Documentation sidebar navigation groups. */
+export type DocNavGroupId =
+  | "start"
+  | "design"
+  | "data"
+  | "integration"
+  | "quality"
+  | "reference";
 
-/** Label kelompok navigasi docs (urutan tampil). */
+/** Documentation navigation group labels (display order). */
 export const DOC_NAV_GROUPS: Array<{ id: DocNavGroupId; title: Localized }> = [
   { id: "start", title: L("Memulai", "Getting started") },
-  { id: "guides", title: L("Panduan", "Guides") },
-  { id: "reference", title: L("Components", "Components") },
+  { id: "design", title: L("Desain", "Design") },
+  { id: "data", title: L("Data & Editor", "Data & Editor") },
+  { id: "integration", title: L("Integrasi", "Integration") },
+  { id: "quality", title: L("Kualitas & Panduan", "Quality & Guides") },
+  { id: "reference", title: L("Referensi", "Reference") },
 ];
 
-/** Satu entri navigasi docs. */
+/** A single documentation navigation entry. */
 export interface DocNavEntry {
   id: string;
   to: string;
@@ -1402,30 +1814,46 @@ export interface DocNavEntry {
   group: DocNavGroupId;
 }
 
-/** Daftar navigasi sidebar docs (urutan tampil, juga dipakai prev/next). */
+/** Build a nav entry from an existing content section. */
+function sectionNav(id: string, group: DocNavGroupId): DocNavEntry {
+  const section = DOC_SECTIONS.find((item) => item.id === id);
+  return {
+    id,
+    to: `/docs/${id}`,
+    title: section?.title ?? L(id, id),
+    group,
+  };
+}
+
+/** Documentation sidebar navigation list (display order, also used for prev/next). */
 export const DOC_NAV: DocNavEntry[] = [
   { id: "overview", to: "/docs", title: DOCS_OVERVIEW_ITEM.title, group: "start" },
-  {
-    id: "getting-started",
-    to: "/docs/getting-started",
-    title: DOC_SECTIONS[0]!.title,
-    group: "start",
-  },
-  ...DOC_SECTIONS.slice(1).map((section) => ({
-    id: section.id,
-    to: `/docs/${section.id}`,
-    title: section.title,
-    group: "guides" as const,
-  })),
-  { id: "releases", to: "/docs/releases", title: DOCS_RELEASES_ITEM.title, group: "guides" },
+  sectionNav("getting-started", "start"),
+  sectionNav("tokens", "design"),
+  sectionNav("theming", "design"),
+  sectionNav("dark-mode", "design"),
+  sectionNav("icons", "design"),
+  sectionNav("rich-text-editor", "data"),
+  sectionNav("datatable", "data"),
+  sectionNav("nextjs", "integration"),
+  sectionNav("vite", "integration"),
+  sectionNav("localization", "integration"),
+  sectionNav("accessibility", "quality"),
+  sectionNav("composition", "quality"),
+  sectionNav("migration", "quality"),
+  sectionNav("troubleshooting", "quality"),
+  { id: "releases", to: "/docs/releases", title: DOCS_RELEASES_ITEM.title, group: "reference" },
   { id: "components", to: "/docs/components", title: DOCS_COMPONENTS_ITEM.title, group: "reference" },
 ];
 
-/** Label umum UI situs (dwibahasa). */
+/** General site UI labels (bilingual). */
 export const UI = {
   navHome: L("Beranda", "Home"),
   navDocs: L("Docs", "Docs"),
   navPreview: L("Preview", "Preview"),
+  navComponents: L("Komponen", "Components"),
+  navReleases: L("Rilis", "Releases"),
+  primaryNavAria: L("Navigasi utama", "Primary navigation"),
   openPreview: L("Buka live preview", "Open live preview"),
   copy: L("Salin", "Copy"),
   copied: L("Tersalin!", "Copied!"),
@@ -1508,9 +1936,34 @@ export const UI = {
   ),
   footerDocs: L("Dokumentasi", "Documentation"),
   footerPreview: L("Preview Dashboard", "Dashboard Preview"),
+  footerProject: L("Proyek", "Project"),
+  footerGettingStarted: L("Mulai", "Getting Started"),
+  footerComponents: L("Komponen", "Components"),
+  footerTokens: L("Design Tokens", "Design Tokens"),
+  footerTheming: L("Theming", "Theming"),
+  footerDarkMode: L("Dark & System Mode", "Dark & System Mode"),
+  footerLocalization: L("Localization & RTL", "Localization & RTL"),
+  footerReleases: L("Releases", "Releases"),
+  footerDashboard: L("Dashboard", "Dashboard"),
+  footerTransactions: L("Transaksi", "Transactions"),
+  footerAnalytics: L("Analitik", "Analytics"),
+  footerCms: L("CMS", "CMS"),
+  footerIssues: L("Issues", "Issues"),
+  footerContributing: L("Contributing", "Contributing"),
+  footerLicense: L("Lisensi MIT", "MIT License"),
   footerRepo: L("GitHub", "GitHub"),
   footerNpm: L("npm", "npm"),
-  footerDonate: L("Donasi", "Donate"),
+  footerDonate: L("Dukung proyek", "Support"),
+  finalCtaGetStarted: L("Mulai dari instalasi", "Get Started"),
+  finalCtaComponents: L("Jelajahi komponen", "Explore Components"),
+  finalCtaPreview: L("Buka live preview", "Live Preview"),
+  philoPalette: L("Cream", "Cream"),
+  philoInk: L("Ink", "Ink"),
+  philoPurple: L("Purple", "Purple"),
+  philoPanel: L("Panel + pop shadow", "Panel + pop shadow"),
+  philoDisplay: L("Fredoka", "Fredoka"),
+  philoBody: L("Plus Jakarta Sans", "Plus Jakarta Sans"),
+  docsComponentsTitle: L("Komponen", "Components"),
   notFoundTitle: L("Halaman tidak ditemukan", "Page not found"),
   notFoundDesc: L(
     "Tautan yang kamu buka tidak tersedia. Coba kembali ke beranda atau buka dokumentasi.",

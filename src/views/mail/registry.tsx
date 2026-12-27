@@ -8,17 +8,17 @@ import {
   WelcomeEmail,
 } from "./templates";
 
-/** Satu contoh template email. */
+/** A single email template example. */
 export interface MailTemplate {
   id: string;
   name: Localized;
   description: Localized;
-  /** Subject email (ditampilkan di atas preview). */
+  /** Email subject (shown above the preview). */
   subject: Localized;
   preview: ComponentType;
 }
 
-/** Daftar template email demo. */
+/** List of demo email templates. */
 export const MAIL_TEMPLATES: MailTemplate[] = [
   {
     id: "welcome",
@@ -87,7 +87,7 @@ export const MAIL_TEMPLATES: MailTemplate[] = [
   },
 ];
 
-/** Cari template email berdasarkan id. */
+/** Find an email template by id. */
 export function findMailTemplate(id: string): MailTemplate | undefined {
   return MAIL_TEMPLATES.find((template) => template.id === id);
 }

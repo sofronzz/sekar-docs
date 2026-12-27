@@ -22,7 +22,7 @@ import { UI } from "../content";
 import { DocsBreadcrumb } from "./DocsBreadcrumb";
 import { ReleaseMarkdown } from "./ReleaseMarkdown";
 
-/** Kartu satu rilis di dalam accordion riwayat rilis. */
+/** Card for a single release in the release history accordion. */
 function ReleaseEntry({
   release,
   isLatest,
@@ -84,10 +84,11 @@ function ReleaseEntry({
 }
 
 /**
- * Halaman riwayat rilis Sekar UI (`/docs/releases`).
+ * Sekar UI release history page (`/docs/releases`).
  *
- * Data berasal dari snapshot build-time lalu di-refresh dari GitHub Releases
- * API di browser (cache 30 menit, fallback ke snapshot bila gagal/offline).
+ * Data comes from a build-time snapshot then refreshes from the GitHub Releases
+ * API in the browser (30-minute cache, falls back to the snapshot on
+ * failure/offline).
  */
 export function DocsReleasesPage() {
   const { t, pick } = useLanguage();
@@ -96,7 +97,7 @@ export function DocsReleasesPage() {
   const latestStable = React.useMemo(() => getLatestStableRelease(releases), [releases]);
   const [openValues, setOpenValues] = React.useState<string[] | null>(null);
 
-  // Buka rilis terbaru secara default (sekali, setelah data tersedia).
+  // Open the latest release by default (once, after data is available).
   const defaultValue = React.useMemo(
     () => (latestStable ? [latestStable.tag] : []),
     [latestStable],

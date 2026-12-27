@@ -24,7 +24,7 @@ import { Edit, MoreHorizontal, Plus, Tag, Trash } from "@sofronzz/sekar-ui";
 import { CATEGORIES, POSTS, type CmsCategory } from "../../data/cms";
 import { useLanguage, type Localized } from "../../i18n";
 
-/** Buat slug URL dari teks. */
+/** Build a URL slug from text. */
 function slugify(value: string): string {
   return value
     .toLowerCase()
@@ -35,7 +35,7 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Dialog tambah/edit kategori. */
+/** Add/edit category dialog. */
 function CategoryDialog({
   open,
   onOpenChange,
@@ -126,10 +126,10 @@ function CategoryDialog({
 }
 
 /**
- * Halaman kategori CMS.
+ * CMS categories page.
  *
- * CRUD sederhana dalam state lokal: daftar kategori + jumlah artikel per
- * kategori, dialog tambah/edit, dan aksi hapus.
+ * Simple CRUD kept in local state: category list + article count per
+ * category, add/edit dialog, and delete action.
  */
 export function CmsCategories() {
   const { t, pick } = useLanguage();

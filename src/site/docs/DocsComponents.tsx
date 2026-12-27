@@ -17,7 +17,7 @@ import { DocsBreadcrumb } from "./DocsBreadcrumb";
 import { DocsPageActions } from "./DocsPageActions";
 import { componentsToMarkdown } from "./markdown";
 
-/** Kelompokkan dokumen komponen dengan urutan group sesuai registry. */
+/** Group component docs with the group order matching the registry. */
 function groupDocs(docs: ComponentDoc[]): Array<{ group: string; docs: ComponentDoc[] }> {
   const map = new Map<string, ComponentDoc[]>();
   for (const doc of docs) {
@@ -31,12 +31,12 @@ function groupDocs(docs: ComponentDoc[]): Array<{ group: string; docs: Component
   }));
 }
 
-/** Id anchor artikel komponen di halaman referensi. */
+/** Anchor id for a component article on the reference page. */
 function componentAnchorId(id: string): string {
   return `docs-component-${id}`;
 }
 
-/** Satu artikel referensi komponen: judul, preview interaktif, dan kode. */
+/** One component reference article: title, interactive preview, and code. */
 function ComponentArticle({ doc }: { doc: ComponentDoc }) {
   const { pick } = useLanguage();
   const Demo = doc.demo;
@@ -67,13 +67,15 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
         <div className="flex shrink-0 flex-wrap items-center gap-3">
           <Link
             to={`/docs/components/${doc.id}`}
-            className="font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent"
+            aria-label={`${pick(UI.docsDetailViewProps)} — ${doc.name}`}
+            className="rounded-sm font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
           >
             {pick(UI.docsDetailViewProps)} →
           </Link>
           <Link
             to={`/preview/components/${doc.id}`}
-            className="font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent"
+            aria-label={`${pick(UI.openInPreview)} — ${doc.name}`}
+            className="rounded-sm font-display text-xs font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
           >
             {pick(UI.openInPreview)} →
           </Link>
@@ -99,11 +101,11 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
 }
 
 /**
- * Halaman referensi komponen publik di docs.
+ * Public component reference page in docs.
  *
- * Memakai ulang registry demo & contoh kode dari preview dashboard, dengan
- * fitur pencarian nama/deskripsi. Daftar seluruh komponen berada di sidebar
- * kiri (lihat `DocsSidebar`).
+ * Reuses the demo registry & code examples from the preview dashboard, with
+ * name/description search. The full component list lives in the left sidebar
+ * (see `DocsSidebar`).
  */
 export function DocsComponents() {
   const { t, pick, lang } = useLanguage();
@@ -129,11 +131,11 @@ export function DocsComponents() {
       <div className="k-panel flex flex-col gap-3 p-4 md:p-6">
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <DocsBreadcrumb title="Components" />
+            <DocsBreadcrumb title={pick(UI.docsComponentsTitle)} />
             <DocsPageActions markdown={markdown} />
           </div>
           <h1 className="text-xl font-bold tracking-tight text-content md:text-2xl">
-            {pick(UI.navDocs)} · Components
+            {pick(UI.docsComponentsTitle)}
           </h1>
           <p className="text-sm text-content-muted">
             {t("components.subtitle", { count: COMPONENT_DOCS.length })}

@@ -24,6 +24,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  ToggleButton,
   createSekarTheme,
   parseColor,
   type SekarTheme,
@@ -48,23 +49,33 @@ const FONT_OPTIONS: Array<{ id: "default" | "sans" | "mono"; value?: string }> =
   { id: "mono", value: "ui-monospace, SFMono-Regular, Menlo, monospace" },
 ];
 
+type ThemeMode = "light" | "dark" | "system";
+
+const MODE_OPTIONS: ReadonlyArray<{ id: ThemeMode; labelKey: "theme.mode.light" | "theme.mode.dark" | "theme.mode.system" }> = [
+  { id: "light", labelKey: "theme.mode.light" },
+  { id: "dark", labelKey: "theme.mode.dark" },
+  { id: "system", labelKey: "theme.mode.system" },
+];
+
 const SPARK_DATA = [8, 12, 10, 16, 14, 20, 18, 24].map((value, index) => ({
   label: String(index),
   value,
 }));
 
 /**
- * Theme Playground: ubah warna primary, radius, dan font display lalu lihat
- * komponen Sekar berubah secara live lewat `SekarProvider`.
+ * Theme Playground: change the color mode (light/dark/system), primary color,
+ * radius, and display font, then watch Sekar components update live via
+ * `SekarProvider`.
  *
- * Warna primary menjadi satu-satunya input warna; token turunan (strong, alt,
- * soft, ring, switch, teks kontras) dihitung otomatis oleh library.
+ * The primary color is the only color input; derived tokens (strong, alt,
+ * soft, ring, switch, contrast text) are computed automatically by the library.
  */
 export function ThemePlayground() {
   const { t, pick } = useLanguage();
   const [accent, setAccent] = React.useState("#7c4dff");
   const [radius, setRadius] = React.useState(10);
   const [fontId, setFontId] = React.useState<"default" | "sans" | "mono">("default");
+  const [mode, setMode] = React.useState<ThemeMode>("light");
 
   const fontDisplay = FONT_OPTIONS.find((option) => option.id === fontId)?.value;
 
@@ -79,6 +90,7 @@ export function ThemePlayground() {
   );
 
   const reset = () => {
+    setMode("light");
     setAccent("#7c4dff");
     setRadius(10);
     setFontId("default");
@@ -91,12 +103,12 @@ const theme = createSekarTheme({
   radius: ${radius},${fontDisplay ? `\n  fontDisplay: '${fontDisplay}',` : ""}
 });
 
-<SekarProvider theme={theme}>
+<SekarProvider theme={theme} mode="${mode}">
   <App />
 </SekarProvider>`;
 
   return (
-    <SekarProvider theme={theme}>
+    <SekarProvider theme={theme} mode={mode}>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -110,8 +122,29 @@ const theme = createSekarTheme({
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">
-          {/* Panel kontrol */}
+          {/* Control panel */}
           <div className="k-panel flex flex-col gap-5 p-4 lg:sticky lg:top-4">
+            <div className="flex flex-col gap-2">
+              <Label id="theme-mode-label">{t("theme.mode")}</Label>
+              <div
+                role="group"
+                aria-labelledby="theme-mode-label"
+                className="flex flex-wrap gap-2"
+              >
+                {MODE_OPTIONS.map((option) => (
+                  <ToggleButton
+                    key={option.id}
+                    pressed={mode === option.id}
+                    onPressedChange={() => setMode(option.id)}
+                    aria-label={t(option.labelKey)}
+                    className="focus-visible:ring-2 focus-visible:ring-[var(--k-color-accent)] focus-visible:ring-offset-2"
+                  >
+                    {t(option.labelKey)}
+                  </ToggleButton>
+                ))}
+              </div>
+            </div>
+
             <div className="flex flex-col gap-2">
               <Label htmlFor="theme-accent">{t("theme.accent")}</Label>
               <div className="flex flex-wrap gap-2">

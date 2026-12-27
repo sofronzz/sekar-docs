@@ -29,7 +29,7 @@ import {
 } from "../../data/cms";
 import { useLanguage, type Localized, type MessageKey } from "../../i18n";
 
-/** Buat slug URL dari teks judul. */
+/** Build a URL slug from the title text. */
 function slugify(value: string): string {
   return value
     .toLowerCase()
@@ -40,17 +40,17 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Ambil teks polos dari HTML untuk hitungan karakter. */
+/** Extract plain text from HTML for character counting. */
 function plainText(html: string): string {
   return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
 /**
- * Halaman editor artikel CMS.
+ * CMS article editor page.
  *
- * Mendukung mode "baru" (`/preview/cms/posts/new`) dan edit
- * (`/preview/cms/posts/:postId`). Konten ditulis memakai `RichTextEditor`
- * dari library dan dipreview langsung dengan class `.k-prose`.
+ * Supports "new" mode (`/preview/cms/posts/new`) and edit mode
+ * (`/preview/cms/posts/:postId`). Content is written using the library's
+ * `RichTextEditor` and previewed directly with the `.k-prose` class.
  */
 export function CmsPostEditor() {
   const { postId } = useParams<{ postId?: string }>();
@@ -158,7 +158,7 @@ export function CmsPostEditor() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-        {/* Kolom utama */}
+        {/* Main column */}
         <div className="k-panel flex flex-col gap-4 p-4 md:p-5">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="cms-post-title">{t("cms.editor.titleLabel")}</Label>
@@ -218,7 +218,7 @@ export function CmsPostEditor() {
           </div>
         </div>
 
-        {/* Kolom samping */}
+        {/* Side column */}
         <div className="flex flex-col gap-4">
           <Card>
             <CardHeader>
